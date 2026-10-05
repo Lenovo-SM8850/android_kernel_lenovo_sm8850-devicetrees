@@ -1885,6 +1885,7 @@
 			LENOVO_CANOE_QUPV3_SE6_I2C_PROPERTIES;
 			haptic_hv_l@5A {
 				LENOVO_CANOE_QUPV3_SE6_I2C_HAPTIC_HV_L_5A_PROPERTIES;
+				lenovo,fixed-gain-waveform = <5 3>;
 				LENOVO_CANOE_QUPV3_SE6_I2C_HAPTIC_HV_L_5A_PROPERTIES_2;
 				irq-gpio = <&tlmm 0x63 0x0>;
 				reset-gpio = <&tlmm 0xd8 0x0>;
