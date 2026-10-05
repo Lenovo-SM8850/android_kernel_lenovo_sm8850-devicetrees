@@ -148,6 +148,7 @@
 			LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_B600_PROPERTIES;
 
 			usb_mode: usb-mode@50 {
+				reg = <0x50 0x01>;
 			};
 		};
 
@@ -727,6 +728,13 @@
 
 			eusb2_reset_ctrl {
 
+				eusb2_reset_ctrl_default: eusb2_reset_ctrl_default {
+					LENOVO_CANOE_SPMI0_BUS_PMH0110_5_PINCTRL_8800_EUSB2_RESET_CTRL_EUSB2_RESET_CTRL_DEFAULT_PROPERTIES;
+					function = PMIC_GPIO_FUNC_NORMAL;
+					LENOVO_CANOE_SPMI0_BUS_PMH0110_5_PINCTRL_8800_EUSB2_RESET_CTRL_EUSB2_RESET_CTRL_DEFAULT_PROPERTIES_2;
+					power-source = <0x01>;
+					qcom,drive-strength = <PMIC_GPIO_STRENGTH_MED>;
+				};
 			};
 
 			sde_disp0_rst_1p2_active: sde-disp0-rst-1p2-active-state {
@@ -1006,6 +1014,8 @@
 		};
 
 		pmih010x_eusb2_repeater: eusb2-repeater@fd00 {
+			LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_EUSB2_REPEATER_FD00_PROPERTIES;
+			qcom,param-override-seq = <0x02 0x54>;
 		};
 
 		pmih010x_haptics: qcom,hv-haptics@f000 {
@@ -1190,10 +1200,19 @@
 			#interrupt-cells = <0x02>;
 
 			bt_en: bt_en {
+				power-source = <0x01>;
 				bias-disable;
+				output-enable;
+				input-disable;
+				function = PMIC_GPIO_FUNC_NORMAL;
+				pins = "gpio5";
 			};
 
 			bt_fmd_clk_en: bt_fmd_clk_en {
+				power-source = <0x01>;
+				LENOVO_CANOE_SPMI1_BUS_PMH0104_9_PINCTRL_8800_BT_FMD_CLK_EN_PROPERTIES;
+				function = PMIC_GPIO_FUNC_NORMAL;
+				LENOVO_CANOE_SPMI1_BUS_PMH0104_9_PINCTRL_8800_BT_FMD_CLK_EN_PROPERTIES_2;
 			};
 		};
 	};
@@ -2002,6 +2021,8 @@
 };
 
 &pcie {
+	power-domains = <&gcc 0x01>;
+	LENOVO_CANOE_PCIE_PROPERTIES;
 };
 
 &ufsphy_mem {
@@ -2016,6 +2037,7 @@
 };
 
 &usb_qmp_dp_phy {
+	LENOVO_CANOE_USB_QMP_DP_PHY_BODY;
 };
 
 &usb0 {
@@ -2030,6 +2052,8 @@
 
 		port@1 {
 
+			usb_port1: endpoint {
+			};
 		};
 	};
 };
@@ -2037,32 +2061,42 @@
 &ucsi {
 
 	connector {
+		compatible = "usb-c-connector";
 
 		ports {
 			#address-cells = <0x01>;
 			#size-cells = <0x00>;
 
 			port@0 {
+				reg = <0x00>;
 
 				usb_port0_connector: endpoint {
+					remote-endpoint = <&usb_port0>;
 				};
 			};
 
 			port@1 {
+				reg = <0x01>;
 
 			};
 		};
 	};
 
 	connector1 {
+		compatible = "usb-c-connector";
 
 		ports {
 
 			port@0 {
+				reg = <0x00>;
 
+				usb_port1_connector: endpoint {
+					remote-endpoint = <&usb_port1>;
+				};
 			};
 
 			port@1 {
+				reg = <0x01>;
 
 			};
 		};
@@ -2090,6 +2124,16 @@
 	#size-cells = <0x00>;
 
 	nxp_eusb2_repeater: eusb2_repeater@4f {
+		status = "ok";
+		compatible = "nxp,eusb2-repeater";
+		reg = <0x4f>;
+		vdd18-supply = <&L15B_E0>;
+		vdd3-supply = <&L5B_E0>;
+		reset-gpio = <&pmh0110_f_gpios 0x0e GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&eusb2_reset_ctrl_default>;
+		qcom,param-override-seq-c1 = <0x30 0x06 0x22 0x07 0x66 0x08 0x03 0x0a>;
+		qcom,param-override-seq-c2 = <0x30 0x06 0x22 0x07 0x66 0x08 0x03 0x0a>;
 	};
 };
 
@@ -2097,6 +2141,8 @@
 };
 
 &eusb2_phy0 {
+	dummy-supply = <&nxp_eusb2_repeater>;
+	usb-repeater = <&nxp_eusb2_repeater>;
 };
 
 &tlmm {
@@ -2504,42 +2550,60 @@
 		cnss_wlan_en_active: cnss_wlan_en_active {
 
 			mux {
+				function = "gpio";
+				pins = "gpio16";
 			};
 
 			config {
 				bias-pull-up;
+				output-high;
+				drive-strength = <0x10>;
+				pins = "gpio16";
 			};
 		};
 
 		cnss_wlan_en_sleep: cnss_wlan_en_sleep {
 
 			mux {
+				function = "gpio";
+				pins = "gpio16";
 			};
 
 			config {
 				bias-pull-down;
+				output-low;
+				drive-strength = <0x02>;
+				pins = "gpio16";
 			};
 		};
 
 		cnss_wlan_sw_ctrl: cnss_wlan_sw_ctrl {
 
 			mux {
+				function = "wcn_sw_ctrl";
+				pins = "gpio18";
 			};
 		};
 
 		cnss_wlan_sw_ctrl_wl_cx: cnss_wlan_sw_ctrl_wl_cx {
 
 			mux {
+				function = "wcn_sw";
+				pins = "gpio19";
 			};
 		};
 
 		cnss_host_sol_default: cnss_host_sol_default {
 
 			mux {
+				function = "gpio";
+				pins = "gpio204";
 			};
 
 			config {
 				bias-pull-down;
+				drive-strength = <0x04>;
+				pins = "gpio204";
 			};
 		};
 	};
@@ -2548,20 +2612,83 @@
 &reserved_memory {
 
 	cnss_wlan_mem: cnss_wlan_region {
+		size = <0x00 0x2000000>;
+		alignment = <0x00 0x400000>;
+		reusable;
+		alloc-ranges = <0x00 0x00 0x00 0xffffffff>;
+		compatible = "shared-dma-pool";
 	};
 };
 
 &soc {
 
 	wlan_peach: qcom,cnss-peach@b0000000 {
+		wcal-pbs-supply = <&WCAL_PBS>;
+		nvmem-cell-names = "xo_calib_reg";
+		nvmem-cells = <&xo_calib_data>;
+		wlan-txrx-intr-cpumask = <0x03 0x30>;
+		qcom,pdc_mode_vote_table = " {class: wlan_pdc, ss: rf, res: L3K1.m, enable: 1}\0 {class: wlan_pdc, ss: rf, res: L3K1.m, dwnval: 2}";
+		qcom,pmu_vreg_map = "VDDD_AON_0P9\0S2J1\0VDDA_RFA_0P9\0S2J1\0VDDA_RFA_1P9\0S8F0\0VDDA_RFA_1P3\0S7F0\0VDDD_WLMX_0P9\0S2J1\0VDDD_WLCX_0P9\0S1J1\0VDDD_BTCX_0P9\0S2J1\0VDDD_BTCMX_0P9\0S2J1\0VDDA_PCIE_0P9\0S7F0\0VDDA_PCIE_1P2\0S7F0";
+		qcom,vreg_pdc_map = "S1J1\0bb\0S2J1\0rf\0S7F0\0rf\0S8F0\0rf";
+		qcom,bus-bw-cfg = <0x00 0x00 0x8ca 0x4b320 0x1d4c 0x4b320 0x7530 0x4b320 0x186a0 0x4b320 0x2ab98 0x30fb10 0x4c4b4 0x30fb10 0x8f6ec 0x626b50 0x1d4c 0x189110 0x00 0x00 0x8ca 0x216600 0x1d4c 0x216600 0x7530 0x216600 0x186a0 0x216600 0x2ab98 0x5eec00 0x4c4b4 0x7faf80 0x8f6ec 0xc35000 0x1d4c 0x216600>;
+		qcom,bus-bw-cfg-count = <0x09>;
+		qcom,icc-path-count = <0x02>;
+		interconnect-names = "pcie_to_memnoc\0memnoc_to_ddr";
+		interconnects = <&pcie_noc 0x35 &pcie_noc 0x232 &gem_noc 0x1e &mc_virt 0x200>;
+		qcom,vdd-wlan-ant-share-config = <0x124f80 0x124f80 0x19 0x00 0x01>;
+		vdd-wlan-ant-share-supply = <&L3K>;
+		qcom,vdd-wlan-rfa2-config = <0x144380 0x147260 0x00 0x00 0x01>;
+		vdd-wlan-rfa2-supply = <&S7F>;
+		qcom,vdd-wlan-rfa1-config = <0x1ca020 0x1e8480 0x00 0x00 0x01>;
+		vdd-wlan-rfa1-supply = <&S8F>;
+		qcom,vdd-wlan-dig-config = <0xd9c60 0xf4240 0x00 0x00 0x01>;
+		vdd-wlan-dig-supply = <&S2J>;
+		qcom,vdd-wlan-cx-config = <0xd9c60 0xf4240 0x00 0x00 0x01>;
+		vdd-wlan-cx-supply = <&S1J>;
+		qcom,vdd-wlan-io12-config = <0x124f80 0x124f80 0x7530 0x00 0x01>;
+		vdd-wlan-io12-supply = <&L3G>;
+		qcom,vdd-wlan-aon-config = <0x1b7740 0x1b7740 0x7530 0x00 0x01>;
+		vdd-wlan-aon-supply = <&L2G>;
+		platform-name-required;
+		msix-match-addr = <0x3000>;
+		qcom,qmp = <&aoss_qmp>;
+		qcom,same-dt-multi-dev;
+		use-pm-domain;
+		qcom,wlan-cbc-enabled;
+		cnss-enable-self-recovery;
 		qcom,wlan-ramdump-dynamic = <0x780000>;
+		qcom,wlan-rc-num = <0x00>;
+		qcom,wlan;
+		pinctrl-4 = <&cnss_host_sol_default>;
+		pinctrl-3 = <&cnss_wlan_sw_ctrl_wl_cx>;
+		pinctrl-2 = <&cnss_wlan_sw_ctrl>;
+		pinctrl-1 = <&cnss_wlan_en_sleep>;
+		pinctrl-0 = <&cnss_wlan_en_active>;
+		pinctrl-names = "wlan_en_active\0wlan_en_sleep\0sw_ctrl\0sw_ctrl_wl_cx\0sol_default";
+		mpm_wake_set_gpios = <0x12 0x13>;
+		wlan-dev-sol-gpio = <&tlmm 0xcd GPIO_ACTIVE_HIGH>;
+		wlan-host-sol-gpio = <&tlmm 0xcc GPIO_ACTIVE_HIGH>;
+		qcom,sw-ctrl-gpio = <&tlmm 0x12 GPIO_ACTIVE_HIGH>;
+		qcom,bt-en-gpio = <&pmh0104_gpios 0x05 GPIO_ACTIVE_HIGH>;
+		wlan-en-gpio = <&tlmm 0x10 GPIO_ACTIVE_HIGH>;
+		supported-ids = <0x110e>;
+		qcom,wlan-sw-ctrl-gpio = <&tlmm 0x13 GPIO_ACTIVE_HIGH>;
+		reg-names = "smmu_iova_ipa";
+		reg = <0x00 0xb0000000 0x00 0x10000>;
+		compatible = "qcom,cnss-peach";
 	};
 
 	wlan_direct_link: qcom,cnss-direct-link {
+		dma-coherent;
+		memory-region = <&direct_link_iommu_region_partition>;
+		qcom,iommu-group = <&cnss_audio_iommu_group0>;
+		iommus = <&apps_smmu 0x100f 0x00>;
 		#size-cells = <0x02>;
 		#address-cells = <0x02>;
+		compatible = "qcom,cnss-direct-link";
 
 		direct_link_iommu_region_partition: direct_link_iommu_region_partition {
+			iommu-addresses = <&wlan_direct_link 0x00 0x00 0x00 0x18000000 &wlan_direct_link 0x00 0xb0000000 0x00 0x50000000>;
 		};
 	};
 };
@@ -2571,8 +2698,12 @@
 	#address-cells = <0x03>;
 
 	cnss_pci0: cnss_pci0 {
+		memory-region = <&cnss_wlan_mem &cnss_pci0_iommu_region_partition>;
+		qcom,iommu-group = <&cnss_audio_iommu_group0>;
+		reg = <0x00 0x00 0x00 0x00 0x00>;
 
 		cnss_pci0_iommu_region_partition: cnss_pci0_iommu_region_partition {
+			iommu-addresses = <&cnss_pci0 0x00 0x00 0x00 0x00 0x18000000 &cnss_pci0 0x00 0x00 0xb0000000 0x00 0x50000000>;
 		};
 	};
 };
@@ -12515,6 +12646,8 @@
 	cnss_bt_sw_ctrl: cnss_wlan_sw_ctrl {
 
 		mux {
+			function = "wcn_sw_ctrl";
+			pins = "gpio18";
 		};
 	};
 };
@@ -12522,6 +12655,41 @@
 &soc {
 
 	bluetooth: wcn786x {
+		qcom,pdc_init_table = "{class: wlan_pdc, ss: rf, res: S2J1.m, enable: 1}\0{class: wlan_pdc, ss: rf, res: S2J1.v, enable: 1}\0{class: wlan_pdc, ss: rf, res: S2J1.v, upval: 876}\0{class: wlan_pdc, ss: rf, res: S2J1.v, dwnval: 876}";
+		qcom,bt-vdd-wlan-aon-config = <0xd9c60 0xf4240 0x00 0x00 0x01>;
+		qcom,bt-vdd-wlan-aon-supply = <&S1J>;
+		qcom,bt-vdd-rfa1p25-config = <0x144380 0x147260 0x00 0x01 0x00>;
+		qcom,bt-vdd-rfa1p8-config = <0x1ca020 0x1e8480 0x00 0x01 0x00>;
+		qcom,bt-vdd-rfa0p75-config = <0xd9c60 0xfcee0 0x00 0x01 0x00>;
+		qcom,bt-vdd-dig-config = <0xd9c60 0xfcee0 0x00 0x01 0x01>;
+		qcom,bt-vdd-aon-config = <0xd9c60 0xfcee0 0x00 0x01 0x00>;
+		qcom,bt-ant-ldo-config = <0x1b7740 0x1c61a0 0x00 0x01 0x00>;
+		qcom,bt-vdd12-io-config = <0x124f80 0x124f80 0x7530 0x01 0x01>;
+		qcom,bt-vdd18-aon-config = <0x1b7740 0x1b7740 0x7530 0x01 0x01>;
+		qcom,bt-vdd-rfa1p25-supply = <&S7F>;
+		qcom,bt-vdd-rfa1p8-supply = <&S8F>;
+		qcom,bt-vdd-rfa0p75-supply = <&S2J>;
+		qcom,bt-vdd-aon-supply = <&S2J>;
+		qcom,bt-vdd-dig-supply = <&S2J>;
+		qcom,bt-ant-ldo-supply = <&L6K>;
+		qcom,bt-vdd12-io-supply = <&L3G>;
+		qcom,bt-vdd18-aon-supply = <&L2G>;
+		qcom,qmp = <&aoss_qmp>;
+		qcom,bt-reset-gpio = <&pmh0104_gpios 0x05 GPIO_ACTIVE_HIGH>;
+		qcom,bt-fmd-clk-gpio = <&pmh0104_gpios 0x06 GPIO_ACTIVE_HIGH>;
+		qcom,bt-sw-ctrl-gpio = <&tlmm 0x12 GPIO_ACTIVE_HIGH>;
+		qcom,wl-reset-gpio = <&tlmm 0x10 GPIO_ACTIVE_HIGH>;
+		mpm_wake_set_gpios = <0x12 0x09>;
+		pinctrl-2 = <&bt_fmd_clk_en>;
+		pinctrl-1 = <&cnss_bt_sw_ctrl>;
+		pinctrl-0 = <&bt_en>;
+		pinctrl-names = "bt_en\0sw_ctrl\0bt_fmd_clk_en";
+		qcom,wcn786x;
+		clock-names = "bt_rf_clk1";
+		clocks = <&rpmhcc 0x06>;
+		nvmem-cell-names = "fmd_set\0fmd_chg_pon\0fmd_cnt2_stop";
+		nvmem-cells = <&fmd_set &fmd_chg_pon &fmd_cnt2_stop>;
+		compatible = "qcom,wcn786x";
 	};
 };
 
