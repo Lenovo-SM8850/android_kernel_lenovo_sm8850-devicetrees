@@ -9,8 +9,8 @@ load(
 # Build both Lenovo boards with the chipset target.
 _LENOVO_PLATFORM_MAP = {
     "canoe": {
-        "dtb_list": [],
-        "dtbo_list": [],
+        "dtb_list": [{"name": "baldur-canoe-base.dtb"}],
+        "dtbo_list": [{"name": "baldur-canoe-overlay.dtbo"}],
     },
 }
 
