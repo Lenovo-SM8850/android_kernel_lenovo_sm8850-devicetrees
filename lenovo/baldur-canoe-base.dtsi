@@ -14,6 +14,7 @@
 /delete-node/ &{/soc/qcom,mdss_dsi_ctrl1@9ac3000/qcom,ctrl-supply-entries/qcom,ctrl-supply-entry@1};
 /delete-node/ &{/soc/qcom,mdss_dsi_phy0@9ac1500/qcom,phy-supply-entries/qcom,phy-supply-entry@1};
 /delete-node/ &{/soc/qcom,mdss_dsi_phy1@9ac4500/qcom,phy-supply-entries/qcom,phy-supply-entry@1};
+/delete-node/ &{/soc/qmi-tmd-devices/modem/modem_bcl_mtpl_dsc};
 
 &{/} {
 	product_region: product_region {
