@@ -169,15 +169,29 @@
 			};
 
 			cam_sensor_mclk0_1p8_active: cam_sensor_mclk0_1p8_active {
+				power-source = <0x00>;
+				output-enable;
+				function = PMIC_GPIO_FUNC_FUNC2;
+				pins = "gpio1";
 			};
 
 			cam_sensor_mclk0_1p8_suspend: cam_sensor_mclk0_1p8_suspend {
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
+				function = PMIC_GPIO_FUNC_FUNC2;
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES_2;
 			};
 
 			cam_sensor_mclk1_1p8_active: cam_sensor_mclk1_1p8_active {
+				power-source = <0x00>;
+				output-enable;
+				function = PMIC_GPIO_FUNC_FUNC2;
+				pins = "gpio8";
 			};
 
 			cam_sensor_mclk1_1p8_suspend: cam_sensor_mclk1_1p8_suspend {
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
+				function = PMIC_GPIO_FUNC_FUNC2;
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK1_1P8_SUSPEND_PROPERTIES;
 			};
 		};
 
@@ -329,6 +343,9 @@
 			};
 
 			pmh0101_flash_led_ntc {
+				reg = <0x145>;
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_FLASH_LED_NTC_PROPERTIES;
+				qcom,adc-tm-type = <0x01>;
 			};
 
 			pmh0101_wlan_therm {
@@ -338,6 +355,10 @@
 			};
 
 			pmh0101_rear_cam_ntc {
+				reg = <0x14a>;
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_REAR_CAM_NTC_PROPERTIES;
+				qcom,pre-scaling = <0x01 0x01>;
+				qcom,adc-tm-type = <0x01>;
 			};
 
 			pmh0101_quiet_therm {
@@ -347,6 +368,10 @@
 			};
 
 			pmih010x_fcam_ntc {
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_FCAM_NTC_PROPERTIES;
+				qcom,pre-scaling = <0x01 0x01>;
+				qcom,adc-tm-type = <0x01>;
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_UFS_THERM_PROPERTIES_2;
 			};
 
 			pmk8850_lcm_therm {
@@ -406,42 +431,64 @@
 			#interrupt-cells = <0x02>;
 
 			qtm_therm_default: qtm-therm-default-state {
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 			};
 
 			pa_therm2_default: pa-therm2-default-state {
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 			};
 
 			cam-sensor-1p8-rst0-active-state {
+				pins = "gpio4";
+				function = PMIC_GPIO_FUNC_NORMAL;
+				qcom,drive-strength = <PMIC_GPIO_STRENGTH_MED>;
+				input-disable;
+				output-enable;
+				output-high;
+				power-source = <0x00>;
 				// Unreferenced stock phandle; this node has no exported symbol.
+				phandle = <0x56>;
 			};
 
 			cam-sensor-1p8-rst0-suspend-state {
+				pins = "gpio4";
+				function = PMIC_GPIO_FUNC_NORMAL;
+				qcom,drive-strength = <PMIC_GPIO_STRENGTH_MED>;
+				input-disable;
+				output-enable;
+				output-low;
 				// Unreferenced stock phandle; this node has no exported symbol.
+				phandle = <0x57>;
 			};
 
 			pmh0101_bidir_lvl_shifter1_active: pmh0101-bidir-lvl-shifter1-state {
 				pins = "gpio11\0gpio12";
 				function = PMIC_GPIO_FUNC_NORMAL;
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 			};
 
 			pmh0101_bidir_lvl_shifter2_active: pmh0101-bidir-lvl-shifter2-state {
 				pins = "gpio13\0gpio14";
 				function = PMIC_GPIO_FUNC_NORMAL;
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 			};
 
 			pmh0101_bidir_lvl_shifter3_active: pmh0101-bidir-lvl-shifter3-state {
 				pins = "gpio15\0gpio16";
 				function = PMIC_GPIO_FUNC_NORMAL;
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 			};
 
 			pmh0101_bidir_lvl_shifter4_active: pmh0101-bidir-lvl-shifter4-state {
 				pins = "gpio17\0gpio18";
 				function = PMIC_GPIO_FUNC_NORMAL;
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 			};
 
 			rear_cam_ntc {
 
 				rear_cam_ntc_default: rear_cam_ntc_default {
+					pins = "gpio1";
 					bias-high-impedance;
 				};
 			};
@@ -527,14 +574,31 @@
 		};
 
 		pmh0101_flash: led-controller@ee00 {
+			compatible = "qcom,pmh0101-flash-led\0qcom,spmi-flash-led";
+			reg = <0xee00>;
 
 			pmh0101_flash_led0: led-0 {
+				LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES;
+				function-enumerator = <0x00>;
+				color = <0x06>;
+				led-sources = <0x01 0x04>;
+				LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES_2;
 			};
 
 			pmh0101_flash_led1: led-1 {
+				LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES;
+				function-enumerator = <0x01>;
+				color = <0x00>;
+				led-sources = <0x02 0x03>;
+				LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES_2;
 			};
 
 			pmh0101_flash_led2: led-2 {
+				LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES;
+				function-enumerator = <0x02>;
+				color = <0x04>;
+				led-sources = <0x01 0x02 0x03 0x04>;
+				LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES_2;
 			};
 		};
 	};
@@ -724,15 +788,37 @@
 			#interrupt-cells = <0x02>;
 
 			cam_sensor_1p8_rst0_active: cam-sensor-1p8-rst0-active-state {
+				power-source = <0x00>;
+				output-enable;
+				input-disable;
+				qcom,drive-strength = <PMIC_GPIO_STRENGTH_MED>;
+				function = PMIC_GPIO_FUNC_NORMAL;
+				pins = "gpio11";
 			};
 
 			cam_sensor_1p8_rst0_suspend: cam-sensor-1p8-rst0-suspend-state {
+				LENOVO_CANOE_SPMI0_BUS_PMH0110_8_PINCTRL_8800_CAM_SENSOR_1P8_RST0_SUSPEND_STATE_PROPERTIES;
+				qcom,drive-strength = <PMIC_GPIO_STRENGTH_MED>;
+				function = PMIC_GPIO_FUNC_NORMAL;
+				LENOVO_CANOE_SPMI0_BUS_PMH0110_8_PINCTRL_8800_CAM_SENSOR_1P8_RST0_SUSPEND_STATE_PROPERTIES_2;
 			};
 
 			cam_sensor_1p8_rst1_active: cam-sensor-1p8-rst1-active-state {
+				power-source = <0x00>;
+				output-enable;
+				input-disable;
+				qcom,drive-strength = <PMIC_GPIO_STRENGTH_MED>;
+				function = PMIC_GPIO_FUNC_NORMAL;
+				pins = "gpio12";
 			};
 
 			cam_sensor_1p8_rst1_suspend: cam-sensor-1p8-rst1-suspend-state {
+				output-low;
+				output-enable;
+				input-disable;
+				qcom,drive-strength = <PMIC_GPIO_STRENGTH_MED>;
+				function = PMIC_GPIO_FUNC_NORMAL;
+				pins = "gpio12";
 			};
 		};
 	};
@@ -844,6 +930,9 @@
 
 			fcam_ntc {
 
+				fcam_ntc_default: fcam_ntc_default {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_PINCTRL_8800_FCAM_NTC_FCAM_NTC_DEFAULT_BODY;
+				};
 			};
 
 			top_chg_therm {
@@ -1732,80 +1821,98 @@
 	};
 
 	flash-led-ntc {
+		thermal-sensors = <&pmk8850_vadc 0x145>;
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	wlan-therm {
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	fast-chg-therm {
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	top-chg-therm {
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	batt-pack-therm {
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	usb1-conn-therm {
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	batt2-pack-therm {
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	usb2-conn-therm {
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	rear-cam-ntc {
+		thermal-sensors = <&pmk8850_vadc 0x14a>;
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	quiet-therm {
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	ufs-therm {
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	fcam-ntc {
+		polling-delay-passive = <0x00>;
+		polling-delay = <0x00>;
+		thermal-sensors = <&pmk8850_vadc 0x275e>;
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 
 	lcm-thermal {
 
 		trips {
+			LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 		};
 	};
 };
@@ -2059,9 +2166,15 @@
 &soc {
 
 	led_flash_triple_rear: qcom,camera-flash1 {
+		status = "ok";
+		leds = <&pmh0101_flash_led0 &pmh0101_flash_led1>;
+		compatible = "qcom,camera-flash";
+		cell-index = <0x01>;
 	};
 
 	qcom,cam-res-mgr {
+		status = "ok";
+		compatible = "qcom,cam-res-mgr";
 	};
 };
 
@@ -2071,18 +2184,136 @@
 	};
 
 	eeprom_main: qcom,eeprom0 {
+		status = "ok";
+		clock-rates = <0x124f800>;
+		clock-cntl-level = "nominal";
+		clock-names = "cam_clk";
+		clocks = <&rpmhcc 0x11>;
+		cci-master = <0x00>;
+		gpio-req-tbl-label = "CAM_RESET0_1P8";
+		gpio-req-tbl-flags = <0x00>;
+		gpio-req-tbl-num = <0x00>;
+		gpio-reset = <0x00>;
+		gpios = <&pmh0110_i_gpios 0x0b GPIO_ACTIVE_HIGH>;
+		pinctrl-1 = <&cam_sensor_mclk0_1p8_suspend &cam_sensor_1p8_rst0_suspend>;
+		pinctrl-0 = <&cam_sensor_mclk0_1p8_active &cam_sensor_1p8_rst0_active>;
+		pinctrl-names = "cam_default\0cam_suspend";
+		gpio-no-mux = <0x00>;
+		rgltr-load-current = <0x00 0x00 0x00 0x00>;
+		rgltr-max-voltage = <0x1b7740 0x105b80 0x2b55c0 0x2ab980>;
+		rgltr-min-voltage = <0x1b7740 0x105b80 0x2b55c0 0x2ab980>;
+		rgltr-cntrl-support;
+		regulator-names = "cam_vio\0cam_vdig\0cam_vana\0cam_vaf";
+		cam_vaf-supply = <&L6B>;
+		cam_vana-supply = <&L7B>;
+		power-domains = <&camcc 0x05>;
+		cam_vdig-supply = <&L11B>;
+		cam_vio-supply = <&L10B>;
+		compatible = "qcom,eeprom";
+		cell-index = <0x00>;
 	};
 
 	qcom,cam-sensor0 {
+		status = "ok";
+		clock-rates = <0x124f800>;
+		clock-cntl-level = "nominal";
+		clock-names = "cam_clk";
+		clocks = <&rpmhcc 0x11>;
+		cci-master = <0x00>;
+		gpio-req-tbl-label = "CAM_RESET0_1P8";
+		gpio-req-tbl-flags = <0x00>;
+		gpio-req-tbl-num = <0x00>;
+		gpio-reset = <0x00>;
+		gpios = <&pmh0110_i_gpios 0x0b GPIO_ACTIVE_HIGH>;
+		pinctrl-1 = <&cam_sensor_mclk0_1p8_suspend &cam_sensor_1p8_rst0_suspend>;
+		pinctrl-0 = <&cam_sensor_mclk0_1p8_active &cam_sensor_1p8_rst0_active>;
+		pinctrl-names = "cam_default\0cam_suspend";
+		gpio-no-mux = <0x00>;
+		rgltr-load-current = <0x00 0x00 0x00 0x00>;
+		rgltr-max-voltage = <0x1b7740 0x105b80 0x2b55c0 0x2ab980>;
+		rgltr-min-voltage = <0x1b7740 0x105b80 0x2b55c0 0x2ab980>;
+		rgltr-cntrl-support;
+		regulator-names = "cam_vio\0cam_vdig\0cam_vana\0cam_vaf";
+		cam_vaf-supply = <&L6B>;
+		cam_vana-supply = <&L7B>;
+		power-domains = <&camcc 0x05>;
+		cam_vdig-supply = <&L11B>;
+		cam_vio-supply = <&L10B>;
+		led-flash-src = <&led_flash_triple_rear>;
+		actuator-src = <&actuator_rear>;
+		eeprom-src = <&eeprom_main>;
+		sensor-position-yaw = <0xb4>;
+		sensor-position-pitch = <0x00>;
+		sensor-position-roll = <0x5a>;
+		csiphy-sd-index = <0x03>;
+		compatible = "qcom,cam-sensor";
+		cell-index = <0x00>;
 	};
 };
 
 &cam_cci2 {
 
 	eeprom_front: qcom,eeprom1 {
+		status = "ok";
+		clock-rates = <0x124f800>;
+		clock-cntl-level = "nominal";
+		clock-names = "cam_clk";
+		clocks = <&rpmhcc 0x11>;
+		cci-master = <0x01>;
+		gpio-req-tbl-label = "CAM_RESET1_1P8";
+		gpio-req-tbl-flags = <0x00>;
+		gpio-req-tbl-num = <0x00>;
+		gpio-reset = <0x00>;
+		gpios = <&pmh0110_i_gpios 0x0c GPIO_ACTIVE_HIGH>;
+		pinctrl-1 = <&cam_sensor_mclk1_1p8_suspend &cam_sensor_1p8_rst1_suspend>;
+		pinctrl-0 = <&cam_sensor_mclk1_1p8_active &cam_sensor_1p8_rst1_active>;
+		pinctrl-names = "cam_default\0cam_suspend";
+		gpio-no-mux = <0x00>;
+		rgltr-load-current = <0x00 0x00 0x00>;
+		rgltr-max-voltage = <0x1b7740 0x13e5c0 0x2c4fc0>;
+		rgltr-min-voltage = <0x1b7740 0x13e5c0 0x2c4fc0>;
+		rgltr-cntrl-support;
+		regulator-names = "cam_vio\0cam_vdig\0cam_vana";
+		cam_vana-supply = <&L16B>;
+		power-domains = <&camcc 0x05>;
+		cam_vdig-supply = <&L18B>;
+		cam_vio-supply = <&L10B>;
+		compatible = "qcom,eeprom";
+		cell-index = <0x01>;
 	};
 
 	qcom,cam-sensor1 {
+		status = "ok";
+		clock-rates = <0x124f800>;
+		clock-cntl-level = "nominal";
+		clock-names = "cam_clk";
+		clocks = <&rpmhcc 0x11>;
+		cci-master = <0x01>;
+		gpio-req-tbl-label = "CAM_RESET1_1P8";
+		gpio-req-tbl-flags = <0x00>;
+		gpio-req-tbl-num = <0x00>;
+		gpio-reset = <0x00>;
+		gpios = <&pmh0110_i_gpios 0x0c GPIO_ACTIVE_HIGH>;
+		pinctrl-1 = <&cam_sensor_mclk1_1p8_suspend &cam_sensor_1p8_rst1_suspend>;
+		pinctrl-0 = <&cam_sensor_mclk1_1p8_active &cam_sensor_1p8_rst1_active>;
+		pinctrl-names = "cam_default\0cam_suspend";
+		gpio-no-mux = <0x00>;
+		rgltr-load-current = <0x00 0x00 0x00>;
+		rgltr-max-voltage = <0x1b7740 0x13e5c0 0x2c4fc0>;
+		rgltr-min-voltage = <0x1b7740 0x13e5c0 0x2c4fc0>;
+		rgltr-cntrl-support;
+		regulator-names = "cam_vio\0cam_vdig\0cam_vana";
+		cam_vana-supply = <&L16B>;
+		power-domains = <&camcc 0x05>;
+		cam_vdig-supply = <&L18B>;
+		cam_vio-supply = <&L10B>;
+		eeprom-src = <&eeprom_front>;
+		sensor-position-yaw = <0x00>;
+		sensor-position-pitch = <0x00>;
+		sensor-position-roll = <0x10e>;
+		csiphy-sd-index = <0x02>;
+		compatible = "qcom,cam-sensor";
+		cell-index = <0x01>;
 	};
 };
 
