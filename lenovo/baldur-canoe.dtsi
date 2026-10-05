@@ -120,9 +120,15 @@
 			reg-names = "hlos\0pbs";
 
 			pwrkey {
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PON_HLOS_1300_PWRKEY_PROPERTIES;
+				interrupts = <0x00 0x13 0x07 IRQ_TYPE_EDGE_BOTH>;
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PON_HLOS_1300_PWRKEY_PROPERTIES_2;
 			};
 
 			resin {
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PON_HLOS_1300_RESIN_PROPERTIES;
+				interrupts = <0x00 0x13 0x06 IRQ_TYPE_EDGE_BOTH>;
+				LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PON_HLOS_1300_RESIN_PROPERTIES_2;
 			};
 		};
 
@@ -948,54 +954,133 @@
 		};
 
 		pmih010x_haptics: qcom,hv-haptics@f000 {
+			compatible = "qcom,hv-haptics";
+			reg = <0xf000 0xf100 0xf200>;
+			interrupts = <0x07 0xf0 0x01 IRQ_TYPE_EDGE_RISING>;
+			interrupt-names = "fifo-empty";
+			qcom,vmax-mv = <0x73a>;
+			qcom,lra-period-us = <0x1e0c>;
+			qcom,brake-mode = <0x01>;
+			qcom,brake-pattern = [ff 3f 1f];
+			qcom,drv-sig-shape = <0x01>;
+			qcom,brake-sig-shape = <0x01>;
+			qcom,rt-imp-detect;
+			nvmem-names = "hap_cfg_sdam";
+			nvmem = <&pmk8850_sdam_46>;
 
 			hap_swr_slave_reg: qcom,hap-swr-slave-reg {
 				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_QCOM_HAP_SWR_SLAVE_REG_BODY;
 			};
 
 			effect_0 {
+				qcom,effect-id = <0x00>;
+				qcom,wf-vmax-mv = <0xe10>;
+				qcom,wf-fifo-preload;
+				qcom,wf-fifo-data = <0x7f7f7f7f>;
+				qcom,wf-fifo-period = <0x00>;
+				qcom,wf-auto-res-disable;
+				qcom,wf-brake-disable;
 			};
 
 			effect_1 {
+				qcom,effect-id = <0x01>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			effect_2 {
+				qcom,effect-id = <0x02>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_2_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			effect_3 {
+				qcom,effect-id = <0x03>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_3_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			effect_4 {
+				qcom,effect-id = <0x04>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_3_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			effect_5 {
+				qcom,effect-id = <0x05>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			primitive_0 {
+				qcom,primitive-id = <0x00>;
+				qcom,wf-vmax-mv = <0xe10>;
+				qcom,wf-fifo-preload;
+				qcom,wf-fifo-data = <0x00>;
+				qcom,wf-fifo-period = <0x00>;
+				qcom,wf-auto-res-disable;
+				qcom,wf-brake-disable;
 			};
 
 			primitive_1 {
+				qcom,primitive-id = <0x01>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_2_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			primitive_2 {
+				qcom,primitive-id = <0x02>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_2_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			primitive_3 {
+				qcom,primitive-id = <0x03>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_2_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			primitive_4 {
+				qcom,primitive-id = <0x04>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_2_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			primitive_5 {
+				qcom,primitive-id = <0x05>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_2_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			primitive_6 {
+				qcom,primitive-id = <0x06>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_2_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			primitive_7 {
+				qcom,primitive-id = <0x07>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_2_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 
 			primitive_8 {
+				qcom,primitive-id = <0x08>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_2_PROPERTIES;
+				qcom,wf-fifo-period = <0x00>;
+				LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 			};
 		};
 
@@ -1612,8 +1697,15 @@
 &soc {
 
 	gpio_keys {
+		LENOVO_CANOE_SOC_GPIO_KEYS_PROPERTIES;
 
 		vol_up {
+			LENOVO_CANOE_SOC_GPIO_KEYS_VOL_UP_PROPERTIES;
+			gpios = <&tlmm 0x65 GPIO_ACTIVE_LOW>;
+			linux,input-type = <0x01>;
+			LENOVO_CANOE_SOC_GPIO_KEYS_VOL_UP_PROPERTIES_2;
+			debounce-interval = <0x0f>;
+			LENOVO_CANOE_SOC_GPIO_KEYS_VOL_UP_PROPERTIES_3;
 		};
 	};
 };
@@ -1973,10 +2065,14 @@
 		nfc_int_suspend: nfc_int_suspend {
 
 			mux {
+				function = "gpio";
+				pins = "gpio75";
 			};
 
 			config {
 				bias-pull-down;
+				drive-strength = <0x02>;
+				pins = "gpio75";
 			};
 		};
 
@@ -1997,10 +2093,14 @@
 		nfc_enable_suspend: nfc_enable_suspend {
 
 			mux {
+				function = "gpio";
+				pins = "gpio34\0gpio35";
 			};
 
 			config {
 				bias-disable;
+				drive-strength = <0x02>;
+				pins = "gpio34\0gpio35";
 			};
 		};
 	};
@@ -2069,6 +2169,7 @@
 		interrupt-names = "dcp_power_notify_irq\0dcp_event_notify_irq\0apss_power_notify_irq\0apss_event_notify_irq\0dcp_wdog_bus_error_irq\0smp2p_fatal_irq\0smp2p_err_service_ready_irq\0smp2p_dcp_clock_ready_irq\0smp2p_dcp_pong_irq\0smp2p_dcp_stop_ack_irq";
 		interrupts-extended = <&ipcc_mproc 0x0e 0x05 0x01 &ipcc_mproc 0x0e 0x06 0x01 &ipcc_mproc 0x06 0x05 0x01 &ipcc_mproc 0x06 0x06 0x01 &intc 0x00 0x127 0x04 &dcp_smp2p_in 0x00 0x00 &dcp_smp2p_in 0x01 0x00 &dcp_smp2p_in 0x02 0x00 &dcp_smp2p_in 0x09 0x00 &dcp_smp2p_in 0x03 0x00>;
 		mboxes = <&ipcc_mproc 0x0e 0x05 &ipcc_mproc 0x0e 0x06 &ipcc_mproc 0x06 0x05 &ipcc_mproc 0x06 0x06>;
+		depends-on-supply = <&qcom_smp2p_dcp>;
 		status = "ok";
 		compatible = "qcom,msm-hfi-core";
 	};
