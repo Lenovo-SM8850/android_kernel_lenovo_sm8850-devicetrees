@@ -2057,18 +2057,24 @@
 };
 
 &usb0 {
+	usb-role-switch;
+	pinctrl-names = "default";
+	pinctrl-0 = <&usb3phy_portselect_gpio>;
+	gpios = <&tlmm 0x3c GPIO_ACTIVE_HIGH>;
 
 	ports {
 
 		port@0 {
 
 			usb_port0: endpoint {
+				remote-endpoint = <&usb_port0_connector>;
 			};
 		};
 
 		port@1 {
 
 			usb_port1: endpoint {
+				remote-endpoint = <&usb_port1_connector>;
 			};
 		};
 	};
@@ -2198,6 +2204,7 @@
 };
 
 &ucsi {
+	gpios = <&tlmm 0x1e GPIO_ACTIVE_HIGH>;
 };
 
 &eusb2_phy0 {
