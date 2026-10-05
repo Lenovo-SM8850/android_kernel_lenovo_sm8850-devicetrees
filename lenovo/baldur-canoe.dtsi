@@ -2057,6 +2057,7 @@
 };
 
 &usb0 {
+	lenovo,dual-port-data-switch;
 	usb-role-switch;
 	pinctrl-names = "default";
 	pinctrl-0 = <&usb3phy_portselect_gpio>;
@@ -2204,6 +2205,8 @@
 };
 
 &ucsi {
+	compatible = "lenovo,dual-port-ucsi-glink-v1", "qcom,ucsi-glink";
+	lenovo,analog-audio-switch-gpios = <&tlmm 81 GPIO_ACTIVE_HIGH>;
 	gpios = <&tlmm 0x1e GPIO_ACTIVE_HIGH>;
 };
 
