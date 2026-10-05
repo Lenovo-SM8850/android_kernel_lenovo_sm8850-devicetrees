@@ -9215,6 +9215,9 @@
 &mdss_mdp {
 
 	baldur_nt36523_csot_3k_dsc_vid: qcom,mdss_dsi_baldur_nt36523_csot_3k_dsc_vid {
+		lenovo,hardware-info-name = "baldur_nt36523_csot_3k_dsc_vid";
+		lenovo,power-delay-us = <2000 2100 5000 5100 10000 10100 15000 15100 5000 5100 5000 5100>;
+		lenovo,lcd-power-sequence;
 		qcom,platform-te-gpio = <&tlmm 0x56 GPIO_ACTIVE_HIGH>;
 		qcom,platform-reset-gpio = <&pmh0110_f_gpios 0x0a GPIO_ACTIVE_HIGH>;
 		qcom,mdss-brightness-max-level = <0xfff>;
@@ -9753,6 +9756,8 @@
 		pinctrl-names = "default\0sleep";
 		reg = <0x76>;
 		compatible = "i2c-backlight";
+		lenovo,lcd-backlight;
+		lenovo,hbm-current-ma = <280>;
 	};
 };
 
