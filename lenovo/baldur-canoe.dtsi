@@ -4428,6 +4428,7 @@
 	speaker_id {
 		status = "okay";
 		spk-id = <&tlmm 0x2e GPIO_ACTIVE_HIGH>;
+		compatible = "lenovo,speaker_id";
 	};
 };
 
