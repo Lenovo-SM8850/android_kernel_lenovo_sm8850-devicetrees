@@ -2078,6 +2078,8 @@
 			port@1 {
 				reg = <0x01>;
 
+				ucsi_audio_mux0: endpoint {
+				};
 			};
 		};
 	};
@@ -2098,6 +2100,8 @@
 			port@1 {
 				reg = <0x01>;
 
+				ucsi_audio_mux1: endpoint {
+				};
 			};
 		};
 	};
@@ -12826,6 +12830,8 @@
 };
 
 &canoe_snd {
+	fsa4480-sub-i2c-handle = <&fsa4480_sub>;
+	fsa4480-i2c-handle = <&fsa4480>;
 };
 
 &qupv3_se4_i2c {
