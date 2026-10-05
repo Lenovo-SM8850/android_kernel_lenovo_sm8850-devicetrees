@@ -2,21 +2,32 @@
 #include "canoe-common-components.dtsi"
 #include "canoe-common-base.dtsi"
 // TB323FU_CN_OPEN_USER_Q00020.0_A16_ZUXOS_2.0.12.088_ST_260610 base entry 12 delta over the QTI CanoeP v2 techpack set.
+
+/delete-node/ &{/ddr-regions};
 /delete-node/ &{/reserved-memory/hypervisor_extended_heap_region@0xc3dd0000};
 /delete-node/ &{/reserved-memory/ramoops-region};
+/delete-node/ &{/reserved-memory/reserved_region@80e00000};
+/delete-node/ &{/soc/funnel@11163000/in-ports};
+/delete-node/ &{/soc/qcom,gpu-coresight-cx};
+/delete-node/ &{/soc/qcom,gpu-coresight-gx};
 
 &{/} {
 	product_region: product_region {
+		build_region = "PRC";
 	};
 };
 
 &{/reserved-memory} {
 	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@80e00000 {
+		no-map;
+		reg = <0x00 0x80e00000 0x00 0x400000>;
 	};
 };
 
 &{/reserved-memory} {
 	ramoops_mem: ramoops-region@0xc2000000 {
+		reg = <0x00 0xc2000000 0x00 0xc0000>;
+		no-map;
 	};
 };
 
@@ -66,54 +77,76 @@
 };
 
 &{/chosen} {
+	bootargs = "android_arch_task_struct_size=512 loglevel=6 log_buf_len=512K cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 irqaffinity=0-1 fw_devlink.strict=1 pcie_ports=compat pci-msm-drv.pcie_sm_regs=0x1D07000,0x1040,0x1048,0x3000,0x1 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 cgroup_disable=pressure printk.console_no_auto_verbose=1 sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops disable_dma32=on restrict_cma_redirect=false";
 };
 
 &{/soc/apps-smmu@15000000/nsp_qtb@7d3000} {
+	qcom,iova-width = <0x22>;
 };
 
 &{/soc/arbiter@c400000/spmi@c426000/pmk8850@0/vadc@9000/pmh0101_qtm_therm} {
+	/delete-property/ status;
 };
 
 &{/soc/audio-qmi/in-ports} {
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
 };
 
 &{/soc/audio_etm0/out-ports} {
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
 };
 
 &{/soc/clock-controller@3d90000} {
+	clock-names = "bi_tcxo\0gpll0_out_main\0gpll0_out_main_div";
+	clocks = <&rpmhcc 0x0 &gcc 0x23 &gcc 0x24>;
 };
 
 &{/soc/funnel@11163000} {
+	status = "disabled";
 };
 
 &{/soc/lpass-stm/out-ports} {
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
 };
 
 &{/soc/modem0-qmi/in-ports} {
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
 };
 
 &{/soc/modem2-etm0/out-ports} {
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
 };
 
 &{/soc/modem_etm0/out-ports} {
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
 };
 
 &{/soc/pcie@1c00000} {
 };
 
 &{/soc/pinctrl@f000000} {
+	qcom,gpios-reserved = <0x26 0x27 0x4a 0x77 0x78 0x90 0x91 0x92 0x93>;
 };
 
 &{/soc/pinctrl@f000000/sdc2_off/sd-cd} {
 };
 
 &{/soc/pinctrl@f000000/sdc2_on/clk} {
+	drive-strength = <0x06>;
 };
 
 &{/soc/pinctrl@f000000/sdc2_on/cmd} {
+	drive-strength = <0x06>;
 };
 
 &{/soc/pinctrl@f000000/sdc2_on/data} {
+	drive-strength = <0x06>;
 };
 
 &{/soc/pmic-glink/battery-charger} {
@@ -123,33 +156,50 @@
 };
 
 &{/soc/qcom,kgsl-3d0@3d00000} {
+	/delete-property/ qcom,gpu-qdss-stm;
+	reg = <0x00 0x3d00000 0x00 0x40000 0x00 0x3d50000 0x00 0x10000 0x00 0x3d61000 0x00 0x3000 0x00 0x3d9e000 0x00 0x2000 0x00 0x11100000 0x00 0x80000>;
+	reg-names = "kgsl_3d0_reg_memory\0rscc\0cx_dbgc\0cx_misc\0qdss_gfx";
 };
 
 &{/soc/qcom,mdss_dsi_ctrl0@9ac0000} {
+	/delete-property/ vdda-1p2-parent-supply;
 };
 
 &{/soc/qcom,mdss_dsi_ctrl1@9ac3000} {
+	/delete-property/ vdda-1p2-parent-supply;
 };
 
 &{/soc/qcom,mdss_dsi_phy0@9ac1500} {
+	/delete-property/ vdda-0p9-parent-supply;
 };
 
 &{/soc/qcom,mdss_dsi_phy1@9ac4500} {
+	/delete-property/ vdda-0p9-parent-supply;
 };
 
 &{/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a94000} {
+	status = "okay";
 };
 
 &{/soc/qcom,qupv3_2_geni_se@8c0000/i2c@880000} {
+	dmas = <&gpi_dma2 0x0 0x0 0x3 0x400 0x0 &gpi_dma2 0x1 0x0 0x3 0x400 0x0>;
 };
 
 &{/soc/qcom,qupv3_3_geni_se@19c0000/spi@1990000} {
+	/delete-property/ qcom,ipc-size;
 };
 
 &{/soc/qcom,qupv3_4_geni_se@1ac0000/spi@1a80000} {
+	spi-max-frequency = <0x989680>;
 };
 
 &{/soc/qcom_ramoops} {
+	console-size = <0x40000>;
+	ecc-size = <0x10>;
+	max-reason = <0x04>;
+	memory-region = <&ramoops_mem>;
+	pmsg-size = <0x40000>;
+	record-size = <0x10000>;
 };
 
 &{/soc/rsc@18900000/drv@2/rpmh-regulator-l18b-e0/regulator-pmh0101-l18} {
@@ -162,21 +212,32 @@
 };
 
 &{/soc/tlmm-vm-test} {
+	tlmm-vm-gpio-list = <&tlmm 0x56 0x0 &tlmm 0x57 0x0 &tlmm 0x61 0x0 &tlmm 0x62 0x0 &tlmm 0x30 0x0 &tlmm 0x31 0x0 &tlmm 0x32 0x0 &tlmm 0x33 0x0 &tlmm 0x9e 0x0 &tlmm 0x42 0x0 &tlmm 0x64 0x0 &tlmm 0x8 0x0 &tlmm 0x9 0x0 &tlmm 0xa 0x0 &tlmm 0xb 0x0 &tlmm 0x58 0x0>;
 };
 
 &{/soc/tpdm@11334000/out-ports} {
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
 };
 
 &{/soc/tpdm@11346000/out-ports} {
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
 };
 
 &{/soc/tpdm@11350000/out-ports} {
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
 };
 
 &{/soc/tpdm@11351000/out-ports} {
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
 };
 
 &{/soc/turing-etm0/out-ports} {
+	/delete-property/ #address-cells;
+	/delete-property/ #size-cells;
 };
 
 // The current DTBO replaces these endpoint handles without rewriting all

@@ -684,6 +684,9 @@
 &soc {
 
 	reboot_reason {
+		LENOVO_CANOE_SOC_REBOOT_REASON_PROPERTIES;
+		nvmem-cells = <&restart_reason>;
+		LENOVO_CANOE_SOC_REBOOT_REASON_PROPERTIES_2;
 	};
 
 	pmic-pon-log {
@@ -700,66 +703,87 @@
 		soc {
 
 			cpu-m {
+				power-channels = <&pmk8850_qpt 0x6b6>;
 			};
 
 			cpu-m-spare {
+				power-channels = <&pmk8850_qpt 0x8b0>;
 			};
 
 			cpu-l {
+				power-channels = <&pmk8850_qpt 0x89e>;
 			};
 
 			cpu-l-spare {
+				power-channels = <&pmk8850_qpt 0x8b3>;
 			};
 
 			gpu {
+				power-channels = <&pmk8850_qpt 0x59b>;
 			};
 
 			gpu-spare {
+				power-channels = <&pmk8850_qpt 0x5b6>;
 			};
 
 			nsp {
+				power-channels = <&pmk8850_qpt 0x39e>;
 			};
 
 			nsp-spare {
+				power-channels = <&pmk8850_qpt 0x3a4>;
 			};
 
 			debug-0 {
+				power-channels = <&pmk8850_qpt 0x5b3>;
 			};
 
 			debug-1 {
+				power-channels = <&pmk8850_qpt 0x8b6>;
 			};
 
 			debug-2 {
+				power-channels = <&pmk8850_qpt 0x6a7>;
 			};
 
 			debug-3 {
+				power-channels = <&pmk8850_qpt 0x39b>;
 			};
 
 			debug-4 {
+				power-channels = <&pmk8850_qpt 0x3ad>;
 			};
 
 			debug-5 {
+				power-channels = <&pmk8850_qpt 0x6b0>;
 			};
 
 			debug-6 {
+				power-channels = <&pmk8850_qpt 0x9a4>;
 			};
 
 			debug-7 {
+				power-channels = <&pmk8850_qpt 0x6ad>;
 			};
 
 			debug-8 {
+				power-channels = <&pmk8850_qpt 0x5ad>;
 			};
 
 			debug-9 {
+				power-channels = <&pmk8850_qpt 0x99e>;
 			};
 
 			debug-10 {
+				power-channels = <&pmk8850_qpt 0x9a1>;
 			};
 
 			debug-11 {
+				power-channels = <&pmk8850_qpt 0x3b6>;
 			};
 
 			debug-12 {
+				power-channels = <&pmk8850_qpt 0x8ad>;
 			};
 		};
 	};
@@ -1215,6 +1239,7 @@
 };
 
 &qupv3_se6_i2c {
+	LENOVO_CANOE_QUPV3_SE6_I2C_PROPERTIES;
 
 	haptic_hv_l@5A {
 	};
@@ -1224,6 +1249,7 @@
 };
 
 &qupv3_se5_i2c {
+	status = "ok";
 	#address-cells = <0x01>;
 	#size-cells = <0x00>;
 
@@ -1239,11 +1265,25 @@
 
 &tlmm {
 
+	tp_reset_gpio: tp_reset_gpio {
+
+		mux {
+			pins = "gpio66";
+			function = "gpio";
+			drive-strength = <0x10>;
+		};
+
+		config {
+			pins = "gpio66";
+		};
+	};
 };
 
 &qupv3_se19_spi {
 	#address-cells = <0x01>;
 	#size-cells = <0x00>;
+	status = "ok";
+	spi-max-frequency = <0x124f800>;
 
 	novatek@0 {
 
@@ -1423,9 +1463,13 @@
 		nfc_int_active: nfc_int_active {
 
 			mux {
+				function = "gpio";
+				pins = "gpio75";
 			};
 
 			config {
+				drive-strength = <0x02>;
+				pins = "gpio75";
 			};
 		};
 
@@ -1441,9 +1485,13 @@
 		nfc_enable_active: nfc_enable_active {
 
 			mux {
+				function = "gpio";
+				pins = "gpio34\0gpio35";
 			};
 
 			config {
+				drive-strength = <0x02>;
+				pins = "gpio34\0gpio35";
 			};
 		};
 
@@ -1461,21 +1509,68 @@
 &qupv3_se21_i2c {
 	#size-cells = <0x00>;
 	#address-cells = <0x01>;
+	qcom,clk-freq-out = <0xf4240>;
+	status = "disabled";
 
 	st21nfc: st21nfc@08 {
+		pinctrl-1 = <&nfc_int_suspend &nfc_enable_suspend>;
+		pinctrl-0 = <&nfc_int_active &nfc_enable_active>;
+		pinctrl-names = "nfc_active\0nfc_suspend";
+		interrupt-names = "nfc_irq";
+		interrupts = <0x4b IRQ_TYPE_NONE>;
+		nvmem-cell-names = "nfc_bob1_cell";
+		nvmem-cells = <&bob1_off_mode_enable>;
+		interrupt-parent = <&tlmm>;
+		clkreq-gpios = <&tlmm 0x23 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&tlmm 0x22 GPIO_ACTIVE_HIGH>;
+		irq-gpios = <&tlmm 0x4b GPIO_ACTIVE_HIGH>;
+		reg = <0x08>;
+		compatible = "st,st21nfc";
 	};
 };
 
 &soc {
 
 	msm_hw_fence: qcom,hw-fence {
+		qcom,hw-fence-client-type-ife0 = <0x01 0x01 0x80 0x01>;
+		qcom,hw-fence-client-type-vpu = <0x01 0x02 0x320 0x00>;
+		qcom,hw-fence-client-type-ipe = <0x01 0x02 0x320 0x00>;
+		qcom,hw-fence-client-type-dpu = <0x06 0x02 0x80 0x01>;
+		qcom,hw-fence-ipc-ver = <0x30102>;
+		qcom,qtime-reg = <0xc221000 0x1000>;
+		qcom,ipcc-reg = <0x1100000 0x400000>;
+		qcom,hw-fence-queue-entries = <0x320>;
+		qcom,hw-fence-table-entries = <0x2000>;
+		shbuf_soccp_va = <0xd4e23000>;
+		soccp_controller = <&soccp_pas>;
+		dma-coherent;
+		iommus = <&apps_smmu 0x562 0x01>;
 		#interrupt-cells = <0x01>;
+		interrupt-controller;
+		interrupts = <GIC_SPI 0x46 IRQ_TYPE_LEVEL_HIGH>;
+		status = "ok";
+		compatible = "qcom,msm-hw-fence";
 	};
 };
 
 &soc {
 
 	msm_hfi_core: qcom,hfi-core {
+		qcom,fw_image_name = "dcp.mbn";
+		memory-region = <&dcp_mem>;
+		qcom,pas-id = <0x3f>;
+		qcom,device-map-addr-reg = <0x88000000 0x8000000>;
+		reg-names = "swi_dev0";
+		reg = <0x00 0x9cb1000 0x00 0x1000>;
+		dma-coherent;
+		iommus = <&apps_smmu 0x19a3 0x00>;
+		qcom,smem-state-names = "stop\0ping\0wdog\0fatal";
+		qcom,smem-states = <&dcp_smp2p_out 0x00 &dcp_smp2p_out 0x08 &dcp_smp2p_out 0x0b &dcp_smp2p_out 0x0c>;
+		interrupt-names = "dcp_power_notify_irq\0dcp_event_notify_irq\0apss_power_notify_irq\0apss_event_notify_irq\0dcp_wdog_bus_error_irq\0smp2p_fatal_irq\0smp2p_err_service_ready_irq\0smp2p_dcp_clock_ready_irq\0smp2p_dcp_pong_irq\0smp2p_dcp_stop_ack_irq";
+		interrupts-extended = <&ipcc_mproc 0x0e 0x05 0x01 &ipcc_mproc 0x0e 0x06 0x01 &ipcc_mproc 0x06 0x05 0x01 &ipcc_mproc 0x06 0x06 0x01 &intc 0x00 0x127 0x04 &dcp_smp2p_in 0x00 0x00 &dcp_smp2p_in 0x01 0x00 &dcp_smp2p_in 0x02 0x00 &dcp_smp2p_in 0x09 0x00 &dcp_smp2p_in 0x03 0x00>;
+		mboxes = <&ipcc_mproc 0x0e 0x05 &ipcc_mproc 0x0e 0x06 &ipcc_mproc 0x06 0x05 &ipcc_mproc 0x06 0x06>;
+		status = "ok";
+		compatible = "qcom,msm-hfi-core";
 	};
 };
 
@@ -1558,6 +1653,9 @@
 &soc {
 
 	st54spi_gpio {
+		gpio-power_nreset = <&tlmm 0x2e GPIO_ACTIVE_HIGH>;
+		compatible = "st,st54spi_gpio";
+		status = "ok";
 	};
 };
 
@@ -2560,6 +2658,7 @@
 };
 
 &qupv3_se12_i2c {
+	status = "okay";
 
 	bias@3e {
 	};
@@ -2589,12 +2688,18 @@
 &reserved_memory {
 
 	splash_memory: splash_region {
+		label = "cont_splash_region";
+		reg = <0x00 0xfc800000 0x00 0x2b00000>;
 	};
 
 	demura_memory_0: demura_region_0 {
+		label = "demura hfc region 0";
+		reg = <0x00 0x00 0x00 0x00>;
 	};
 
 	demura_memory_1: demura_region_1 {
+		label = "demura hfc region 1";
+		reg = <0x00 0x00 0x00 0x00>;
 	};
 };
 
@@ -2722,18 +2827,28 @@
 	lpi_i2s0_sck_active: lpi_i2s0_sck_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio0";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio0";
 		};
 	};
 
 	lpi_i2s0_sck_sleep: lpi_i2s0_sck_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio0";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio0";
 		};
 	};
 
@@ -2758,18 +2873,28 @@
 	lpi_i2s0_ws_active: lpi_i2s0_ws_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio1";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio1";
 		};
 	};
 
 	lpi_i2s0_ws_sleep: lpi_i2s0_ws_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio1";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio1";
 		};
 	};
 
@@ -2794,18 +2919,28 @@
 	lpi_i2s0_data0_active: lpi_i2s0_data0_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio2";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio2";
 		};
 	};
 
 	lpi_i2s0_data0_sleep: lpi_i2s0_data0_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio2";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio2";
 		};
 	};
 
@@ -2830,18 +2965,28 @@
 	lpi_i2s0_data1_active: lpi_i2s0_data1_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio3";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio3";
 		};
 	};
 
 	lpi_i2s0_data1_sleep: lpi_i2s0_data1_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio3";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio3";
 		};
 	};
 
@@ -2866,18 +3011,28 @@
 	lpi_i2s0_data2_active: lpi_i2s0_data2_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio4";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio4";
 		};
 	};
 
 	lpi_i2s0_data2_sleep: lpi_i2s0_data2_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio4";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio4";
 		};
 	};
 
@@ -2902,36 +3057,52 @@
 	ext_mclk1_c_active: ext_mclk1_c_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio5";
 		};
 
 		config {
+			pins = "gpio5";
 		};
 	};
 
 	ext_mclk1_c_sleep: ext_mclk1_c_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio5";
 		};
 
 		config {
+			pins = "gpio5";
 		};
 	};
 
 	lpi_i2s0_data3_active: lpi_i2s0_data3_active {
 
 		mux {
+			function = "func3";
+			pins = "gpio5";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio5";
 		};
 	};
 
 	lpi_i2s0_data3_sleep: lpi_i2s0_data3_sleep {
 
 		mux {
+			function = "func3";
+			pins = "gpio5";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio5";
 		};
 	};
 
@@ -2956,18 +3127,28 @@
 	lpi_i2s1_clk_active: lpi_i2s1_clk_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio6";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio6";
 		};
 	};
 
 	lpi_i2s1_clk_sleep: lpi_i2s1_clk_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio6";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio6";
 		};
 	};
 
@@ -2992,18 +3173,28 @@
 	lpi_i2s1_ws_active: lpi_i2s1_ws_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio7";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio7";
 		};
 	};
 
 	lpi_i2s1_ws_sleep: lpi_i2s1_ws_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio7";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio7";
 		};
 	};
 
@@ -3028,18 +3219,28 @@
 	lpi_i2s1_data0_active: lpi_i2s1_data0_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio8";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio8";
 		};
 	};
 
 	lpi_i2s1_data0_sleep: lpi_i2s1_data0_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio8";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio8";
 		};
 	};
 
@@ -3064,54 +3265,80 @@
 	lpi_i2s1_data1_active: lpi_i2s1_data1_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio9";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio9";
 		};
 	};
 
 	lpi_i2s1_data1_sleep: lpi_i2s1_data1_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio9";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio9";
 		};
 	};
 
 	ext_mclk1_b_active: ext_mclk1_b_active {
 
 		mux {
+			function = "func3";
+			pins = "gpio9";
 		};
 
 		config {
+			pins = "gpio9";
 		};
 	};
 
 	ext_mclk1_b_sleep: ext_mclk1_b_sleep {
 
 		mux {
+			function = "func3";
+			pins = "gpio9";
 		};
 
 		config {
+			pins = "gpio9";
 		};
 	};
 
 	lpi_i2s2_clk_active: lpi_i2s2_clk_active {
 
 		mux {
+			function = "func1";
+			pins = "gpio10";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio10";
 		};
 	};
 
 	lpi_i2s2_clk_sleep: lpi_i2s2_clk_sleep {
 
 		mux {
+			function = "func1";
+			pins = "gpio10";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio10";
 		};
 	};
 
@@ -3136,18 +3363,28 @@
 	lpi_i2s2_ws_active: lpi_i2s2_ws_active {
 
 		mux {
+			function = "func1";
+			pins = "gpio11";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio11";
 		};
 	};
 
 	lpi_i2s2_ws_sleep: lpi_i2s2_ws_sleep {
 
 		mux {
+			function = "func1";
+			pins = "gpio11";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio11";
 		};
 	};
 
@@ -3190,18 +3427,28 @@
 	lpi_i2s3_clk_active: lpi_i2s3_clk_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio12";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio12";
 		};
 	};
 
 	lpi_i2s3_clk_sleep: lpi_i2s3_clk_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio12";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio12";
 		};
 	};
 
@@ -3226,36 +3473,52 @@
 	lpi_i2s3_ws_active: lpi_i2s3_ws_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio13";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio13";
 		};
 	};
 
 	lpi_i2s3_ws_sleep: lpi_i2s3_ws_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio13";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio13";
 		};
 	};
 
 	ext_mclk1_a_active: ext_mclk1_a_active {
 
 		mux {
+			function = "func3";
+			pins = "gpio13";
 		};
 
 		config {
+			pins = "gpio13";
 		};
 	};
 
 	ext_mclk1_a_sleep: ext_mclk1_a_sleep {
 
 		mux {
+			function = "func3";
+			pins = "gpio13";
 		};
 
 		config {
+			pins = "gpio13";
 		};
 	};
 
@@ -3298,36 +3561,52 @@
 	ext_mclk1_d_active: ext_mclk1_d_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio14";
 		};
 
 		config {
+			pins = "gpio14";
 		};
 	};
 
 	ext_mclk1_d_sleep: ext_mclk1_d_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio14";
 		};
 
 		config {
+			pins = "gpio14";
 		};
 	};
 
 	lpi_i2s2_data0_active: lpi_i2s2_data0_active {
 
 		mux {
+			function = "func1";
+			pins = "gpio15";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio15";
 		};
 	};
 
 	lpi_i2s2_data0_sleep: lpi_i2s2_data0_sleep {
 
 		mux {
+			function = "func1";
+			pins = "gpio15";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio15";
 		};
 	};
 
@@ -3352,18 +3631,28 @@
 	lpi_i2s2_data1_active: lpi_i2s2_data1_active {
 
 		mux {
+			function = "func1";
+			pins = "gpio16";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio16";
 		};
 	};
 
 	lpi_i2s2_data1_sleep: lpi_i2s2_data1_sleep {
 
 		mux {
+			function = "func1";
+			pins = "gpio16";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio16";
 		};
 	};
 
@@ -3406,18 +3695,28 @@
 	lpi_i2s3_data0_active: lpi_i2s3_data0_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio17";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio17";
 		};
 	};
 
 	lpi_i2s3_data0_sleep: lpi_i2s3_data0_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio17";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio17";
 		};
 	};
 
@@ -3442,54 +3741,80 @@
 	lpi_i2s3_data1_active: lpi_i2s3_data1_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio18";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio18";
 		};
 	};
 
 	lpi_i2s3_data1_sleep: lpi_i2s3_data1_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio18";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio18";
 		};
 	};
 
 	lpi_i2s4_clk_active: lpi_i2s4_clk_active {
 
 		mux {
+			function = "func1";
+			pins = "gpio19";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio19";
 		};
 	};
 
 	lpi_i2s4_clk_sleep: lpi_i2s4_clk_sleep {
 
 		mux {
+			function = "func1";
+			pins = "gpio19";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio19";
 		};
 	};
 
 	slimbus_clk_active: slimbus_clk_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio19";
 		};
 
 		config {
+			pins = "gpio19";
 		};
 	};
 
 	slimbus_clk_sleep: slimbus_clk_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio19";
 		};
 
 		config {
+			pins = "gpio19";
 		};
 	};
 
@@ -3514,36 +3839,52 @@
 	lpi_i2s4_ws_active: lpi_i2s4_ws_active {
 
 		mux {
+			function = "func1";
+			pins = "gpio20";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio20";
 		};
 	};
 
 	lpi_i2s4_ws_sleep: lpi_i2s4_ws_sleep {
 
 		mux {
+			function = "func1";
+			pins = "gpio20";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio20";
 		};
 	};
 
 	slimbus_data_active: slimbus_data_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio20";
 		};
 
 		config {
+			pins = "gpio20";
 		};
 	};
 
 	slimbus_data_sleep: slimbus_data_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio20";
 		};
 
 		config {
+			pins = "gpio20";
 		};
 	};
 
@@ -3568,54 +3909,80 @@
 	lpi_i2s4_data0_active: lpi_i2s4_data0_active {
 
 		mux {
+			function = "func1";
+			pins = "gpio21";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio21";
 		};
 	};
 
 	lpi_i2s4_data0_sleep: lpi_i2s4_data0_sleep {
 
 		mux {
+			function = "func1";
+			pins = "gpio21";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio21";
 		};
 	};
 
 	lpi_i2s4_data1_active: lpi_i2s4_data1_active {
 
 		mux {
+			function = "func1";
+			pins = "gpio22";
 		};
 
 		config {
+			output-high;
+			drive-strength = <0x08>;
+			pins = "gpio22";
 		};
 	};
 
 	lpi_i2s4_data1_sleep: lpi_i2s4_data1_sleep {
 
 		mux {
+			function = "func1";
+			pins = "gpio22";
 		};
 
 		config {
+			input-enable;
+			drive-strength = <0x02>;
+			pins = "gpio22";
 		};
 	};
 
 	ext_mclk1_e_active: ext_mclk1_e_active {
 
 		mux {
+			function = "func2";
+			pins = "gpio22";
 		};
 
 		config {
+			pins = "gpio22";
 		};
 	};
 
 	ext_mclk1_e_sleep: ext_mclk1_e_sleep {
 
 		mux {
+			function = "func2";
+			pins = "gpio22";
 		};
 
 		config {
+			pins = "gpio22";
 		};
 	};
 };
@@ -3917,6 +4284,7 @@
 };
 
 &adsp_loader {
+	status = "ok";
 };
 
 &spf_core_platform {
@@ -3943,6 +4311,11 @@
 
 	fm_i2s1_gpios: fm_i2s1_pinctrl {
 		#gpio-cells = <0x00>;
+		pinctrl-1 = <&i2s1_sck_sleep &i2s1_ws_sleep &i2s1_sd0_sleep>;
+		pinctrl-0 = <&i2s1_sck_active &i2s1_ws_active &i2s1_sd0_active>;
+		pinctrl-names = "aud_active\0aud_sleep";
+		compatible = "qcom,msm-cdc-pinctrl";
+		status = "disabled";
 	};
 
 	cdc_tert_mi2s_gpios: tert_mi2s_pinctrl {
@@ -4002,6 +4375,9 @@
 };
 
 &lpi_tlmm {
+	qcom,slew-reg = <0x7760000 0x00>;
+	qcom,gpios-count = <0x17>;
+	reg = <0x7760000 0x00>;
 };
 
 &soc {
@@ -4038,6 +4414,7 @@
 };
 
 &qupv3_se4_i2c {
+	status = "okay";
 
 	aw882xx_smartpa@34 {
 	};
@@ -4049,6 +4426,8 @@
 &soc {
 
 	speaker_id {
+		status = "okay";
+		spk-id = <&tlmm 0x2e GPIO_ACTIVE_HIGH>;
 	};
 };
 
@@ -4068,6 +4447,7 @@
 };
 
 &qupv3_se18_4uart {
+	status = "ok";
 };
 
 #endif /* LENOVO_CANOE_BASE_ASSEMBLY */
