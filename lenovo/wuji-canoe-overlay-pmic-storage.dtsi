@@ -1784,6 +1784,7 @@
 		target = <&usb0>;
 		__overlay__ {
 			usb-role-switch;
+			lenovo,dual-port-data-switch;
 			pinctrl-names = "default";
 			pinctrl-0 = <&usb3phy_portselect_gpio>;
 			gpios = <&tlmm 0x3c 0x0>;
@@ -1804,6 +1805,7 @@
 	fragment@14 {
 		target = <&ucsi>;
 		__overlay__ {
+			compatible = "lenovo,dual-port-ucsi-glink-v2", "qcom,ucsi-glink";
 			connector {
 				compatible = "usb-c-connector";
 				ports {
