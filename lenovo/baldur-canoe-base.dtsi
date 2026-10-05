@@ -1,0 +1,183 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "canoe-common-components.dtsi"
+#include "canoe-common-base.dtsi"
+// TB323FU_CN_OPEN_USER_Q00020.0_A16_ZUXOS_2.0.12.088_ST_260610 base entry 12 delta over the QTI CanoeP v2 techpack set.
+/delete-node/ &{/reserved-memory/hypervisor_extended_heap_region@0xc3dd0000};
+/delete-node/ &{/reserved-memory/ramoops-region};
+
+&{/} {
+	product_region: product_region {
+	};
+};
+
+&{/reserved-memory} {
+	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@80e00000 {
+	};
+};
+
+&{/reserved-memory} {
+	ramoops_mem: ramoops-region@0xc2000000 {
+	};
+};
+
+&{/soc/arbiter@c400000/spmi@c426000/pmh0110@3/pinctrl@8800} {
+};
+
+&{/soc/pmic-glink/ucsi-glink} {
+	connector {
+		ports {
+			port@1 {
+			};
+		};
+	};
+};
+
+&{/soc/pmic-glink/ucsi-glink} {
+	connector1 {
+		ports {
+			port@1 {
+			};
+		};
+	};
+};
+
+&{/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a94000} {
+	aw22xxx_led@6a {
+		aw22xxx,led {
+		};
+	};
+};
+
+&{/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a94000} {
+	fsa4480: fsa4480_i2c@43 {
+		port {
+		};
+	};
+};
+
+&{/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a94000} {
+};
+
+&{/soc/rsc@18900000/drv@2} {
+	rpmh-regulator-l16b-e0 {
+		L16B: L16B_E0: pmh0101_l16: regulator-pmh0101-l16 {
+		};
+	};
+};
+
+&{/chosen} {
+};
+
+&{/soc/apps-smmu@15000000/nsp_qtb@7d3000} {
+};
+
+&{/soc/arbiter@c400000/spmi@c426000/pmk8850@0/vadc@9000/pmh0101_qtm_therm} {
+};
+
+&{/soc/audio-qmi/in-ports} {
+};
+
+&{/soc/audio_etm0/out-ports} {
+};
+
+&{/soc/clock-controller@3d90000} {
+};
+
+&{/soc/funnel@11163000} {
+};
+
+&{/soc/lpass-stm/out-ports} {
+};
+
+&{/soc/modem0-qmi/in-ports} {
+};
+
+&{/soc/modem2-etm0/out-ports} {
+};
+
+&{/soc/modem_etm0/out-ports} {
+};
+
+&{/soc/pcie@1c00000} {
+};
+
+&{/soc/pinctrl@f000000} {
+};
+
+&{/soc/pinctrl@f000000/sdc2_off/sd-cd} {
+};
+
+&{/soc/pinctrl@f000000/sdc2_on/clk} {
+};
+
+&{/soc/pinctrl@f000000/sdc2_on/cmd} {
+};
+
+&{/soc/pinctrl@f000000/sdc2_on/data} {
+};
+
+&{/soc/pmic-glink/battery-charger} {
+};
+
+&{/soc/qcom,dp_display@9ad2000} {
+};
+
+&{/soc/qcom,kgsl-3d0@3d00000} {
+};
+
+&{/soc/qcom,mdss_dsi_ctrl0@9ac0000} {
+};
+
+&{/soc/qcom,mdss_dsi_ctrl1@9ac3000} {
+};
+
+&{/soc/qcom,mdss_dsi_phy0@9ac1500} {
+};
+
+&{/soc/qcom,mdss_dsi_phy1@9ac4500} {
+};
+
+&{/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a94000} {
+};
+
+&{/soc/qcom,qupv3_2_geni_se@8c0000/i2c@880000} {
+};
+
+&{/soc/qcom,qupv3_3_geni_se@19c0000/spi@1990000} {
+};
+
+&{/soc/qcom,qupv3_4_geni_se@1ac0000/spi@1a80000} {
+};
+
+&{/soc/qcom_ramoops} {
+};
+
+&{/soc/rsc@18900000/drv@2/rpmh-regulator-l18b-e0/regulator-pmh0101-l18} {
+};
+
+&{/soc/rsc@18900000/drv@2/rpmh-regulator-l4f-e0} {
+};
+
+&{/soc/rsc@18900000/drv@2/rpmh-regulator-l4f-e0/regulator-pmh0110-f-l4} {
+};
+
+&{/soc/tlmm-vm-test} {
+};
+
+&{/soc/tpdm@11334000/out-ports} {
+};
+
+&{/soc/tpdm@11346000/out-ports} {
+};
+
+&{/soc/tpdm@11350000/out-ports} {
+};
+
+&{/soc/tpdm@11351000/out-ports} {
+};
+
+&{/soc/turing-etm0/out-ports} {
+};
+
+// The current DTBO replaces these endpoint handles without rewriting all
+// inherited references. Preserve the stock stale values for merged equivalence.

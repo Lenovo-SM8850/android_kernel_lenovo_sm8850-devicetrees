@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Lenovo TB323FU: QTI CanoeP v2 SoC and stock base techpacks.
+/dts-v1/;
+#define LENOVO_CANOE_BASE_ASSEMBLY
+#include "../qcom/canoep-v2.dtsi"
+#include "../qcom/canoe-pmic-overlay.dtsi"
+#include "canoe-base-techpacks-before-ipa.dtsi"
+#include "canoe-base-techpacks-after-ipa.dtsi"
+/ {
+};
+
+#include "baldur-canoe.dtsi"

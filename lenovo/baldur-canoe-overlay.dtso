@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Root selection properties and overlay order are intentional.
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
+
+/ {
+};
+
+#include "baldur-canoe.dtsi"

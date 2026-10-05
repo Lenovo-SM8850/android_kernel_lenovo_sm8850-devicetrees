@@ -1,0 +1,4073 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "canoe-common-components.dtsi"
+#ifdef LENOVO_CANOE_BASE_ASSEMBLY
+#include "baldur-canoe-base.dtsi"
+#else
+// Mechanical conversion of the stock overlay; all references use labels.
+
+&spmi0_bus {
+
+	pmk8850@0 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmic-ecid@100 {
+		};
+
+		pmk8850_sdam_1: sdam@7000 {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+
+			ocp_log: ocp-log@76 {
+			};
+		};
+
+		pmk8850_sdam_2: sdam@7100 {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+
+			restart_reason: restart@48 {
+			};
+
+			bob1_off_mode_enable: bob1-off-mode-enable@50 {
+			};
+
+			xo_calib_data: xo_calib-data@59 {
+			};
+
+			alarm_log: alarm-log@76 {
+			};
+
+			fmd_set: fmd-set@9a {
+			};
+
+			fmd_cont_after_pon: fmd_cont_after_pon@9c {
+			};
+
+			fmd_chg_pon: fmd-chg-pon@9f {
+			};
+
+			fmd_cnt2_stop: fmd-cnt2-stop@a2 {
+			};
+		};
+
+		pmk8850_sdam_5: sdam@7400 {
+		};
+
+		pmk8850_sdam_6: sdam@7500 {
+		};
+
+		pmk8850_sdam_21: sdam@8400 {
+		};
+
+		pmk8850_sdam_22: sdam@8500 {
+		};
+
+		pmk8850_sdam_43: sdam@9a00 {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+
+			ibb_spur_sqm_timer: sqm-timer@b8 {
+			};
+		};
+
+		pmk8850_sdam_46: sdam@9d00 {
+		};
+
+		ecm_sdam_0: pmk8850_sdam_59: sdam@aa00 {
+		};
+
+		ecm_sdam_1: pmk8850_sdam_60: sdam@ab00 {
+		};
+
+		ecm_sdam_2: pmk8850_sdam_61: sdam@ac00 {
+		};
+
+		pon_hlos@1300 {
+
+			pwrkey {
+			};
+
+			resin {
+			};
+		};
+
+		pmk8850_sdam_49: sdam@a000 {
+		};
+
+		pmk8850_sdam_50: sdam@a100 {
+		};
+
+		pmk8850_sdam_51: sdam@a200 {
+		};
+
+		pmk8850_sdam_71: sdam@b600 {
+
+			usb_mode: usb-mode@50 {
+			};
+		};
+
+		pmk8850_sdam_72: sdam@b700 {
+		};
+
+		pmk8850_gpios: pinctrl@b800 {
+			#gpio-cells = <0x02>;
+			#interrupt-cells = <0x02>;
+
+			lcd_bl_pwm_default: lcd-bl-pwm-default-state {
+			};
+
+			lcm_therm {
+
+			};
+
+			cam_sensor_mclk0_1p8_active: cam_sensor_mclk0_1p8_active {
+			};
+
+			cam_sensor_mclk0_1p8_suspend: cam_sensor_mclk0_1p8_suspend {
+			};
+
+			cam_sensor_mclk1_1p8_active: cam_sensor_mclk1_1p8_active {
+			};
+
+			cam_sensor_mclk1_1p8_suspend: cam_sensor_mclk1_1p8_suspend {
+			};
+		};
+
+		pmk8850_rtc: rtc@6100 {
+		};
+
+		pmk8850-pwm {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			#pwm-cells = <0x02>;
+		};
+
+		pmk8850_vadc: vadc@9000 {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			#thermal-sensor-cells = <0x01>;
+			#io-channel-cells = <0x01>;
+
+			pmk8850_offset_ref {
+			};
+
+			pmk8850_vref_1p25 {
+			};
+
+			pmk8850_die_temp {
+			};
+
+			pmk8850_xo_therm {
+			};
+
+			pmh0101_offset_ref {
+			};
+
+			pmh0101_vref_1p25 {
+			};
+
+			pmh0101_die_temp {
+			};
+
+			pmh0101_vph_pwr {
+			};
+
+			qtm_therm: pmh0101_qtm_therm {
+			};
+
+			pmh0110_d_die_temp {
+			};
+
+			pmh0110_d_vph_pwr {
+			};
+
+			pmh0110_f_die_temp {
+			};
+
+			pmh0110_f_vph_pwr {
+			};
+
+			pmh0110_g_die_temp {
+			};
+
+			pmh0110_g_vph_pwr {
+			};
+
+			pmh0110_i_die_temp {
+			};
+
+			pmh0110_i_vph_pwr {
+			};
+
+			pmih010x_offset_ref {
+			};
+
+			pmih010x_vref_1p25 {
+			};
+
+			pmih010x_die_temp {
+			};
+
+			pmih010x_vph_pwr {
+			};
+
+			pmih010x_vbat_sns_qbg {
+			};
+
+			pmih010x_iin {
+			};
+
+			pmih010x_ichg_fb {
+			};
+
+			pmih010x_chg_temp {
+			};
+
+			pmih010x_lite_die_temp {
+			};
+
+			pmih010x_batt_therm {
+			};
+
+			pmih010x_usb_therm {
+			};
+
+			pmih010x_batt_therm2 {
+			};
+
+			pmih010x_wls_therm {
+			};
+
+			pmh0101_skin_therm {
+			};
+
+			pmh0101_flash_led_ntc {
+			};
+
+			pmh0101_wlan_therm {
+			};
+
+			pmh0101_usb2_conn_therm {
+			};
+
+			pmh0101_rear_cam_ntc {
+			};
+
+			pmh0101_quiet_therm {
+			};
+
+			pmih010x_ufs_therm {
+			};
+
+			pmih010x_fcam_ntc {
+			};
+
+			pmk8850_lcm_therm {
+			};
+		};
+
+		pmk8850_qpt: qcom,power-telemetry-device {
+			#powerzone-cells = <0x01>;
+		};
+
+		pmk8850_qvadj: qcom,voltage-adj-device {
+		};
+
+		btl {
+		};
+
+		qcom,power-telemetry-data-share-device {
+		};
+	};
+
+	pmh0101@1 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmic-ecid@100 {
+		};
+
+		pmh0101_tz: pmh0101-temp-alarm@a00 {
+			#thermal-sensor-cells = <0x00>;
+		};
+
+		pmh0101_gpios: pinctrl@8800 {
+			#gpio-cells = <0x02>;
+			#interrupt-cells = <0x02>;
+
+			qtm_therm_default: qtm-therm-default-state {
+			};
+
+			pa_therm2_default: pa-therm2-default-state {
+			};
+
+			cam-sensor-1p8-rst0-active-state {
+				// Unreferenced stock phandle; this node has no exported symbol.
+			};
+
+			cam-sensor-1p8-rst0-suspend-state {
+				// Unreferenced stock phandle; this node has no exported symbol.
+			};
+
+			pmh0101_bidir_lvl_shifter1_active: pmh0101-bidir-lvl-shifter1-state {
+			};
+
+			pmh0101_bidir_lvl_shifter2_active: pmh0101-bidir-lvl-shifter2-state {
+			};
+
+			pmh0101_bidir_lvl_shifter3_active: pmh0101-bidir-lvl-shifter3-state {
+			};
+
+			pmh0101_bidir_lvl_shifter4_active: pmh0101-bidir-lvl-shifter4-state {
+			};
+
+			rear_cam_ntc {
+
+			};
+
+			quiet_therm {
+
+				quiet_therm_default: quiet_therm_default {
+				};
+			};
+
+			fast_chg_therm {
+
+			};
+
+
+
+
+		};
+
+		led_controller: led-controller {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			#pwm-cells = <0x02>;
+
+			led@1 {
+			};
+
+			led@2 {
+			};
+
+			led@3 {
+			};
+		};
+
+		pmh0101_bcl: bcl@4700 {
+			#thermal-sensor-cells = <0x01>;
+		};
+
+		pmh0101_flash: led-controller@ee00 {
+
+			pmh0101_flash_led0: led-0 {
+			};
+
+			pmh0101_flash_led1: led-1 {
+			};
+
+			pmh0101_flash_led2: led-2 {
+			};
+		};
+	};
+
+	pmh0110_d: pmh0110@3 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmic-ecid@100 {
+		};
+
+		pmh0110_d_tz: pmh0110-d-temp-alarm@a00 {
+			#thermal-sensor-cells = <0x00>;
+		};
+
+		pmh0110_d_gpios: pinctrl@8800 {
+			#gpio-cells = <0x02>;
+			#interrupt-cells = <0x02>;
+
+			sde_mdp_vsync_p_1p2_active: sde-mdp-vsync-p-1p2-active-state {
+			};
+
+			sde_mdp_vsync_p_1p8_active: sde-mdp-vsync-p-1p8-active-state {
+			};
+		};
+	};
+
+	pmh0110_f: pmh0110@5 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmic-ecid@100 {
+		};
+
+		pmh0110_f_tz: pmh0110-f-temp-alarm@a00 {
+			#thermal-sensor-cells = <0x00>;
+		};
+
+		pmh0110_f_gpios: pinctrl@8800 {
+			#gpio-cells = <0x02>;
+			#interrupt-cells = <0x02>;
+
+			eusb2_reset_ctrl {
+
+			};
+
+			sde_disp0_rst_1p2_active: sde-disp0-rst-1p2-active-state {
+			};
+
+			sde_disp0_rst_1p8_active: sde-disp0-rst-1p8-active-state {
+			};
+
+
+
+
+		};
+	};
+
+	pmh0110_g: pmh0110@6 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmic-ecid@100 {
+		};
+
+		pmh0110_g_tz: pmh0110-g-temp-alarm@a00 {
+			#thermal-sensor-cells = <0x00>;
+		};
+
+		pmh0110_g_gpios: pinctrl@8800 {
+			#gpio-cells = <0x02>;
+			#interrupt-cells = <0x02>;
+		};
+	};
+
+	pmh0110_i: pmh0110@8 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmic-ecid@100 {
+		};
+
+		pmh0110_i_tz: pmh0110-i-temp-alarm@a00 {
+			#thermal-sensor-cells = <0x00>;
+		};
+
+		pmh0110_i_gpios: pinctrl@8800 {
+			#gpio-cells = <0x02>;
+			#interrupt-cells = <0x02>;
+
+			cam_sensor_1p8_rst0_active: cam-sensor-1p8-rst0-active-state {
+			};
+
+			cam_sensor_1p8_rst0_suspend: cam-sensor-1p8-rst0-suspend-state {
+			};
+
+			cam_sensor_1p8_rst1_active: cam-sensor-1p8-rst1-active-state {
+			};
+
+			cam_sensor_1p8_rst1_suspend: cam-sensor-1p8-rst1-suspend-state {
+			};
+		};
+	};
+};
+
+&spmi1_bus {
+
+	qcom,pmd802x@4 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmic-ecid@100 {
+		};
+
+		pmd802x_tz: pmd802x-temp-alarm@a00 {
+			#thermal-sensor-cells = <0x00>;
+		};
+
+		pmd802x_gpios: pinctrl@8800 {
+			#gpio-cells = <0x02>;
+			#interrupt-cells = <0x02>;
+
+			sde_disp0_vdd_active: sde_disp0_vdd_active {
+			};
+		};
+
+		pmd802x_amoled_ecm: amoled-ecm@f900 {
+		};
+
+		pmd802x_amoled: qcom-amoled {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+
+			ibb_vreg: ibb@f800 {
+			};
+
+			ab_vreg: elvdd@f900 {
+			};
+
+			oledb_vreg: oledb@fa00 {
+			};
+		};
+	};
+
+	qcom,pmih010x@7 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmic-ecid@100 {
+		};
+
+		pmih010x_tz: pmih010x-temp-alarm@a00 {
+			#thermal-sensor-cells = <0x00>;
+		};
+
+		pmih010x_lite_tz: pmih010x-temp-alarm-lite@c00 {
+			#thermal-sensor-cells = <0x00>;
+		};
+
+		pmih010x_gpios: pinctrl@8800 {
+			#gpio-cells = <0x02>;
+			#interrupt-cells = <0x02>;
+
+			ufs_therm {
+
+			};
+
+			fcam_ntc {
+
+			};
+
+			top_chg_therm {
+
+			};
+
+			batt2_pack_therm {
+
+			};
+		};
+
+		pmih010x_eusb2_repeater: eusb2-repeater@fd00 {
+		};
+
+		pmih010x_haptics: qcom,hv-haptics@f000 {
+
+			hap_swr_slave_reg: qcom,hap-swr-slave-reg {
+			};
+
+			effect_0 {
+			};
+
+			effect_1 {
+			};
+
+			effect_2 {
+			};
+
+			effect_3 {
+			};
+
+			effect_4 {
+			};
+
+			effect_5 {
+			};
+
+			primitive_0 {
+			};
+
+			primitive_1 {
+			};
+
+			primitive_2 {
+			};
+
+			primitive_3 {
+			};
+
+			primitive_4 {
+			};
+
+			primitive_5 {
+			};
+
+			primitive_6 {
+			};
+
+			primitive_7 {
+			};
+
+			primitive_8 {
+			};
+		};
+
+		pmih010x_bcl: bcl@4700 {
+			#thermal-sensor-cells = <0x01>;
+		};
+
+		pmih010x_bcl2: bcl@4900 {
+			#thermal-sensor-cells = <0x01>;
+		};
+
+		bcl_soc: bcl-soc {
+			#thermal-sensor-cells = <0x00>;
+		};
+	};
+
+	pmh0104@9 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmic-ecid@100 {
+		};
+
+		pmh0104_tz: pmh0104-temp-alarm@a00 {
+			#thermal-sensor-cells = <0x00>;
+		};
+
+		pmh0104_gpios: pinctrl@8800 {
+			#gpio-cells = <0x02>;
+			#interrupt-cells = <0x02>;
+
+			bt_en: bt_en {
+			};
+
+			bt_fmd_clk_en: bt_fmd_clk_en {
+			};
+		};
+	};
+
+	qcom,pmr735d@a {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmr735d_ecid: pmic-ecid@100 {
+		};
+
+		pmr735d_tz: pmr735d-temp-alarm@a00 {
+			#thermal-sensor-cells = <0x00>;
+		};
+
+		pmr735d_gpios: pinctrl@8800 {
+			#gpio-cells = <0x02>;
+			#interrupt-cells = <0x02>;
+		};
+	};
+
+	pm8010_m: qcom,pm8010@c {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmic-ecid@100 {
+		};
+
+		pm8010m_tz: pm8010m-temp-alarm@2400 {
+			#thermal-sensor-cells = <0x00>;
+		};
+	};
+
+	pm8010_n: qcom,pm8010@d {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		pmic-ecid@100 {
+		};
+
+		pm8010n_tz: pm8010n-temp-alarm@2400 {
+			#thermal-sensor-cells = <0x00>;
+		};
+	};
+};
+
+&soc {
+
+	reboot_reason {
+	};
+
+	pmic-pon-log {
+	};
+
+	regulator_ocp_notifier: regulator-ocp-notifer {
+	};
+};
+
+&soc {
+
+	power-zones {
+
+		soc {
+
+			cpu-m {
+			};
+
+			cpu-m-spare {
+			};
+
+			cpu-l {
+			};
+
+			cpu-l-spare {
+			};
+
+			gpu {
+			};
+
+			gpu-spare {
+			};
+
+			nsp {
+			};
+
+			nsp-spare {
+			};
+
+			debug-0 {
+			};
+
+			debug-1 {
+			};
+
+			debug-2 {
+			};
+
+			debug-3 {
+			};
+
+			debug-4 {
+			};
+
+			debug-5 {
+			};
+
+			debug-6 {
+			};
+
+			debug-7 {
+			};
+
+			debug-8 {
+			};
+
+			debug-9 {
+			};
+
+			debug-10 {
+			};
+
+			debug-11 {
+			};
+
+			debug-12 {
+			};
+		};
+	};
+};
+
+&thermal_zones {
+
+	socd {
+
+		trips {
+
+			thermal-engine-trip {
+			};
+
+			thermal-hal-trip {
+			};
+
+			socd_trip: socd-trip {
+			};
+		};
+
+		cooling-maps {
+		};
+	};
+
+	pmih010x-ibat-lvl0 {
+
+		trips {
+
+			ibat_lvl0: ibat-lvl0 {
+			};
+		};
+	};
+
+	pmih010x-ibat-lvl1 {
+
+		trips {
+
+			ibat_lvl1: ibat-lvl1 {
+			};
+		};
+	};
+
+	pmih010x-bcl-lvl0 {
+
+		trips {
+
+			thermal-engine-trip {
+			};
+
+			thermal-hal-trip {
+			};
+
+			b_bcl_lvl0: b-bcl-lvl0 {
+			};
+		};
+
+		cooling-maps {
+
+			lbat_lvl0 {
+			};
+		};
+	};
+
+	pmih010x-bcl-lvl1 {
+
+		trips {
+
+			thermal-engine-trip {
+			};
+
+			thermal-hal-trip {
+			};
+
+			b_bcl_lvl1: b-bcl-lvl1 {
+			};
+		};
+
+		cooling-maps {
+
+			lbat_lvl1 {
+			};
+		};
+	};
+
+	pmih010x-bcl-lvl2 {
+
+		trips {
+
+			thermal-engine-trip {
+			};
+
+			thermal-hal-trip {
+			};
+
+			b_bcl_lvl2: b-bcl-lvl2 {
+			};
+		};
+
+		cooling-maps {
+
+			lbat_gpu2 {
+			};
+		};
+	};
+
+	pmh0101-bcl-lvl0 {
+
+		trips {
+
+			bcl_lvl0: bcl-lvl0 {
+			};
+		};
+
+		cooling-maps {
+
+			vph_lvl0 {
+			};
+		};
+	};
+
+	pmh0101-bcl-lvl1 {
+
+		trips {
+
+			bcl_lvl1: bcl-lvl1 {
+			};
+		};
+
+		cooling-maps {
+
+			vph_lvl1 {
+			};
+		};
+	};
+
+	pmh0101-bcl-lvl2 {
+
+		trips {
+
+			bcl_lvl2: bcl-lvl2 {
+			};
+		};
+
+		cooling-maps {
+
+			vph_gpu2 {
+			};
+		};
+	};
+
+	pmih010x_temp_alarm: pmih010x_tz {
+
+		trips {
+
+			pmih010x_trip0: trip0 {
+			};
+
+			pmih010x_trip1: trip1 {
+			};
+
+			pmih010x_trip2: trip2 {
+			};
+		};
+	};
+
+	pmh0101_temp_alarm: pmh0101_tz {
+
+		trips {
+
+			pmh0101_trip0: trip0 {
+			};
+
+			pmh0101_trip1: trip1 {
+			};
+
+			pmh0101_trip2: trip2 {
+			};
+		};
+	};
+
+	pmh0110_d_temp_alarm: pmh0110_d_tz {
+
+		trips {
+
+			pmh0110_d_trip0: trip0 {
+			};
+
+			pmh0110_d_trip1: trip1 {
+			};
+
+			pmh0110_d_trip2: trip2 {
+			};
+		};
+
+		cooling-maps {
+
+			d_hvx {
+			};
+		};
+	};
+
+	pmh0110_f_temp_alarm: pmh0110_f_tz {
+
+		trips {
+
+			pmh0110_f_trip0: trip0 {
+			};
+
+			pmh0110_f_trip1: trip1 {
+			};
+
+			pmh0110_f_trip2: trip2 {
+			};
+		};
+
+		cooling-maps {
+
+			f_gpu {
+			};
+		};
+	};
+
+	pmh0110_g_temp_alarm: pmh0110_g_tz {
+
+		trips {
+
+			pmh0110_g_trip0: trip0 {
+			};
+
+			pmh0110_g_trip1: trip1 {
+			};
+
+			pmh0110_g_trip2: trip2 {
+			};
+		};
+
+		cooling-maps {
+
+			g_apc {
+			};
+		};
+	};
+
+	pmh0110_i_temp_alarm: pmh0110_i_tz {
+
+		trips {
+
+			pmh0110_i_trip0: trip0 {
+			};
+
+			pmh0110_i_trip1: trip1 {
+			};
+
+			pmh0110_i_trip2: trip2 {
+			};
+		};
+
+		cooling-maps {
+
+			i_apc {
+			};
+		};
+	};
+
+	pmd802x_temp_alarm: pmd802x_tz {
+
+		trips {
+
+			pmd802x_trip0: trip0 {
+			};
+
+			pmd802x_trip1: trip1 {
+			};
+
+			pmd802x_trip2: trip2 {
+			};
+		};
+	};
+
+	pmih010x_lite_temp_alarm: pmih010x_lite_tz {
+
+		trips {
+
+			pmih010x_lite_trip0: trip0 {
+			};
+
+			pmih010x_lite_trip1: trip1 {
+			};
+
+			pmih010x_lite_trip2: trip2 {
+			};
+		};
+	};
+
+	pmh0104_temp_alarm: pmh0104_tz {
+
+		trips {
+
+			pmh0104_trip0: trip0 {
+			};
+
+			pmh0104_trip1: trip1 {
+			};
+
+			pmh0104_trip2: trip2 {
+			};
+		};
+	};
+
+	pmr735d_temp_alarm: pmr735d_tz {
+
+		trips {
+
+			pmr735d_trip0: trip0 {
+			};
+
+			pmr735d_trip1: trip1 {
+			};
+
+			pmr735d_trip2: trip2 {
+			};
+		};
+	};
+
+	pm8010m_temp_alarm: pm8010m_tz {
+
+		trips {
+
+			pm8010m_trip0: trip0 {
+			};
+
+			pm8010m_trip1: trip1 {
+			};
+
+			pm8010m_trip2: trip2 {
+			};
+		};
+	};
+
+	pm8010n_temp_alarm: pm8010n_tz {
+
+		trips {
+
+			pm8010n_trip0: trip0 {
+			};
+
+			pm8010n_trip1: trip1 {
+			};
+
+			pm8010n_trip2: trip2 {
+			};
+		};
+	};
+
+	vbat {
+
+		trips {
+
+			vbat_lvl0: vbat-lvl0 {
+			};
+
+			vbat_lvl1: vbat-lvl1 {
+			};
+
+			vbat_lvl2: vbat-lvl2 {
+			};
+		};
+	};
+};
+
+&soc {
+
+	gpio_keys {
+
+		vol_up {
+		};
+	};
+};
+
+&battery_charger {
+};
+
+&pcie {
+};
+
+&ufsphy_mem {
+};
+
+&ufshc_mem {
+};
+
+&sdhc_2 {
+};
+
+&usb_qmp_dp_phy {
+};
+
+&usb0 {
+
+	ports {
+
+		port@0 {
+
+			usb_port0: endpoint {
+			};
+		};
+
+		port@1 {
+
+		};
+	};
+};
+
+&ucsi {
+
+	connector {
+
+		ports {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+
+			port@0 {
+
+				usb_port0_connector: endpoint {
+				};
+			};
+
+			port@1 {
+
+			};
+		};
+	};
+
+	connector1 {
+
+		ports {
+
+			port@0 {
+
+			};
+
+			port@1 {
+
+			};
+		};
+	};
+};
+
+&tlmm {
+
+
+};
+
+&qupv3_se6_i2c {
+
+	haptic_hv_l@5A {
+	};
+
+	haptic_hv_r@5B {
+	};
+};
+
+&qupv3_se5_i2c {
+	#address-cells = <0x01>;
+	#size-cells = <0x00>;
+
+	nxp_eusb2_repeater: eusb2_repeater@4f {
+	};
+};
+
+&ucsi {
+};
+
+&eusb2_phy0 {
+};
+
+&tlmm {
+
+};
+
+&qupv3_se19_spi {
+	#address-cells = <0x01>;
+	#size-cells = <0x00>;
+
+	novatek@0 {
+
+		novatek-mp-criteria-609F@0 {
+		};
+	};
+};
+
+&soc {
+
+	sys_temp_support {
+	};
+};
+
+&thermal_zones {
+
+	xo-therm {
+
+		trips {
+
+			active-config0 {
+			};
+
+			active-config1 {
+			};
+
+			trip_config0: trip-config0 {
+			};
+
+			trip_config1: trip-config1 {
+			};
+
+			shutdown-trip {
+			};
+
+			display_test_config1: display-test-config1 {
+			};
+
+			display_test_config2: display-test-config2 {
+			};
+
+			display_test_config3: display-test-config3 {
+			};
+		};
+
+		cooling-maps {
+
+			therm_cdev0 {
+			};
+
+			therm_cdev1 {
+			};
+
+			display_cdev1 {
+			};
+
+			display_cdev2 {
+			};
+
+			display_cdev3 {
+			};
+		};
+	};
+
+	ap-therm {
+
+		trips {
+		};
+	};
+
+	flash-led-ntc {
+
+		trips {
+		};
+	};
+
+	wlan-therm {
+
+		trips {
+		};
+	};
+
+	fast-chg-therm {
+
+		trips {
+		};
+	};
+
+	top-chg-therm {
+
+		trips {
+		};
+	};
+
+	batt-pack-therm {
+
+		trips {
+		};
+	};
+
+	usb1-conn-therm {
+
+		trips {
+		};
+	};
+
+	batt2-pack-therm {
+
+		trips {
+		};
+	};
+
+	usb2-conn-therm {
+
+		trips {
+		};
+	};
+
+	rear-cam-ntc {
+
+		trips {
+		};
+	};
+
+	quiet-therm {
+
+		trips {
+		};
+	};
+
+	ufs-therm {
+
+		trips {
+		};
+	};
+
+	fcam-ntc {
+
+		trips {
+		};
+	};
+
+	lcm-thermal {
+
+		trips {
+		};
+	};
+};
+
+&wcd_usbss {
+};
+
+&pmic_glink_debug {
+
+	i2c@104 {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		smb1501@68 {
+		};
+
+		smb1501@69 {
+		};
+
+		cps4061@30 {
+		};
+	};
+};
+
+&pmic_glink_adc {
+};
+
+&tlmm {
+
+	nfc {
+
+		nfc_int_active: nfc_int_active {
+
+			mux {
+			};
+
+			config {
+			};
+		};
+
+		nfc_int_suspend: nfc_int_suspend {
+
+			mux {
+			};
+
+			config {
+			};
+		};
+
+		nfc_enable_active: nfc_enable_active {
+
+			mux {
+			};
+
+			config {
+			};
+		};
+
+		nfc_enable_suspend: nfc_enable_suspend {
+
+			mux {
+			};
+
+			config {
+			};
+		};
+	};
+};
+
+&qupv3_se21_i2c {
+	#size-cells = <0x00>;
+	#address-cells = <0x01>;
+
+	st21nfc: st21nfc@08 {
+	};
+};
+
+&soc {
+
+	msm_hw_fence: qcom,hw-fence {
+		#interrupt-cells = <0x01>;
+	};
+};
+
+&soc {
+
+	msm_hfi_core: qcom,hfi-core {
+	};
+};
+
+&tlmm {
+
+	cnss_pins {
+
+		cnss_wlan_en_active: cnss_wlan_en_active {
+
+			mux {
+			};
+
+			config {
+			};
+		};
+
+		cnss_wlan_en_sleep: cnss_wlan_en_sleep {
+
+			mux {
+			};
+
+			config {
+			};
+		};
+
+		cnss_wlan_sw_ctrl: cnss_wlan_sw_ctrl {
+
+			mux {
+			};
+		};
+
+		cnss_wlan_sw_ctrl_wl_cx: cnss_wlan_sw_ctrl_wl_cx {
+
+			mux {
+			};
+		};
+
+		cnss_host_sol_default: cnss_host_sol_default {
+
+			mux {
+			};
+
+			config {
+			};
+		};
+	};
+};
+
+&reserved_memory {
+
+	cnss_wlan_mem: cnss_wlan_region {
+	};
+};
+
+&soc {
+
+	wlan_peach: qcom,cnss-peach@b0000000 {
+	};
+
+	wlan_direct_link: qcom,cnss-direct-link {
+		#size-cells = <0x02>;
+		#address-cells = <0x02>;
+
+		direct_link_iommu_region_partition: direct_link_iommu_region_partition {
+		};
+	};
+};
+
+&pcie_rp {
+	#size-cells = <0x02>;
+	#address-cells = <0x03>;
+
+	cnss_pci0: cnss_pci0 {
+
+		cnss_pci0_iommu_region_partition: cnss_pci0_iommu_region_partition {
+		};
+	};
+};
+
+&soc {
+
+	st54spi_gpio {
+	};
+};
+
+&soc {
+
+	led_flash_triple_rear: qcom,camera-flash1 {
+	};
+
+	qcom,cam-res-mgr {
+	};
+};
+
+&cam_cci0 {
+
+	actuator_rear: qcom,actuator0 {
+	};
+
+	eeprom_main: qcom,eeprom0 {
+	};
+
+	qcom,cam-sensor0 {
+	};
+};
+
+&cam_cci2 {
+
+	eeprom_front: qcom,eeprom1 {
+	};
+
+	qcom,cam-sensor1 {
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_cmd: qcom,mdss_dsi_nt37801_wqhd_plus_cmd {
+
+		qcom_mdss_dsi_display_timings_145: qcom_mdss_dsi_display_timings_36: qcom,mdss-dsi-display-timings {
+
+			timing_0_146: timing_0_37: timing@0 {
+			};
+
+			timing_1_147: timing_1_38: timing@1 {
+			};
+
+			timing_2_148: timing_2_39: timing@2 {
+			};
+
+			timing_3_149: timing_3_40: timing@3 {
+			};
+
+			timing_4_150: timing_4: timing@4 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_cmd_cphy: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_cphy {
+
+		qcom_mdss_dsi_display_timings_151: qcom_mdss_dsi_display_timings_43: qcom,mdss-dsi-display-timings {
+
+			timing_0_152: timing_0_44: timing@0 {
+			};
+
+			timing_1_153: timing_1_45: timing@1 {
+			};
+
+			timing_2_154: timing_2_46: timing@2 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_video: qcom,mdss_dsi_nt37801_wqhd_plus_vid {
+
+		qcom_mdss_dsi_display_timings_155: qcom_mdss_dsi_display_timings_47: qcom,mdss-dsi-display-timings {
+
+			timing_0_156: timing_0_48: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_video_cphy: qcom,mdss_dsi_nt37801_wqhd_plus_vid_cphy {
+
+		qcom_mdss_dsi_display_timings_157: qcom_mdss_dsi_display_timings_41: qcom,mdss-dsi-display-timings {
+
+			timing_0_158: timing_0_42: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_dsc_10b_cmd: qcom,mdss_dsi_nt37801_amoled_dsc_10b_cmd {
+
+		qcom_mdss_dsi_display_timings_159: qcom_mdss_dsi_display_timings_49: qcom,mdss-dsi-display-timings {
+
+			timing_0_160: timing_0_50: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_dsc_10b_video: qcom,mdss_dsi_nt37801_amoled_dsc_10b_vid {
+
+		qcom_mdss_dsi_display_timings_161: qcom_mdss_dsi_display_timings_51: qcom,mdss-dsi-display-timings {
+
+			timing_0_162: timing_0_52: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_cmd_spr: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_spr {
+
+		qcom_mdss_dsi_display_timings_163: qcom_mdss_dsi_display_timings_53: qcom,mdss-dsi-display-timings {
+
+			timing_0_164: timing_0_54: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_vid_spr: qcom,mdss_dsi_nt37801_wqhd_plus_vid_spr {
+
+		qcom_mdss_dsi_display_timings_165: qcom_mdss_dsi_display_timings_55: qcom,mdss-dsi-display-timings {
+
+			timing_0_166: timing_0_56: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_qsync_cmd: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_cmd {
+
+		qcom_mdss_dsi_display_timings_167: qcom_mdss_dsi_display_timings_63: qcom,mdss-dsi-display-timings {
+
+			timing_0_168: timing_0_64: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_qsync_cmd_cphy: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_cmd_cphy {
+
+		qcom_mdss_dsi_display_timings_169: qcom_mdss_dsi_display_timings_65: qcom,mdss-dsi-display-timings {
+
+			timing_0_170: timing_0_66: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_qsync_video: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_vid {
+
+		qcom_mdss_dsi_display_timings_171: qcom_mdss_dsi_display_timings_67: qcom,mdss-dsi-display-timings {
+
+			timing_0_172: timing_0_68: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_qsync_video_cphy: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_vid_cphy {
+
+		qcom_mdss_dsi_display_timings_173: qcom_mdss_dsi_display_timings_69: qcom,mdss-dsi-display-timings {
+
+			timing_0_174: timing_0_70: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_fhd_plus_cmd: qcom,mdss_dsi_nt37801_fhd_plus_cmd {
+
+		qcom_mdss_dsi_display_timings_175: qcom_mdss_dsi_display_timings_71: qcom,mdss-dsi-display-timings {
+
+			timing_0_176: timing_0_72: timing@0 {
+			};
+
+			timing_1_177: timing_1_73: timing@1 {
+			};
+
+			timing_2_178: timing_2_74: timing@2 {
+			};
+
+			timing_3_179: timing_3_75: timing@3 {
+			};
+
+			timing_4_180: timing_4_76: timing@4 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_cmd_ddicspr: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_ddicspr {
+
+		qcom_mdss_dsi_display_timings_181: qcom_mdss_dsi_display_timings_77: qcom,mdss-dsi-display-timings {
+
+			timing_0_182: timing_0_78: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_video_ddicspr: qcom,mdss_dsi_nt37801_wqhd_plus_vid_ddicspr {
+
+		qcom_mdss_dsi_display_timings_183: qcom_mdss_dsi_display_timings_79: qcom,mdss-dsi-display-timings {
+
+			timing_0_184: timing_0_80: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_cmd_cphy_spr: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_cphy_spr {
+
+		qcom_mdss_dsi_display_timings_185: qcom_mdss_dsi_display_timings_57: qcom,mdss-dsi-display-timings {
+
+			timing_0_186: timing_0_58: timing@0 {
+			};
+
+			timing_1_187: timing_1_59: timing@1 {
+			};
+
+			timing_2_188: timing_2_60: timing@2 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37801_amoled_video_cphy_spr: qcom,mdss_dsi_nt37801_wqhd_plus_vid_cphy_spr {
+
+		qcom_mdss_dsi_display_timings_189: qcom_mdss_dsi_display_timings_61: qcom,mdss-dsi-display-timings {
+
+			timing_0_190: timing_0_62: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37802_amoled_video_psr_vhm: qcom,mdss_dsi_nt37802_amoled_video_psr_vhm {
+
+		qcom_mdss_dsi_display_timings_330: qcom_mdss_dsi_display_timings_320: qcom,mdss-dsi-display-timings {
+
+			timing_0_331: timing_0_321: timing@0 {
+			};
+
+			timing_1_332: timing_1_322: timing@1 {
+			};
+
+			timing_2_333: timing_2_323: timing@2 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_nt37802_amoled_cmd_cphy: qcom,mdss_dsi_nt37802_wqhd_plus_cmd_cphy {
+
+		qcom_mdss_dsi_display_timings_351: qcom,mdss-dsi-display-timings {
+
+			timing_0_352: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_sharp_4k_dsc_cmd: qcom,mdss_dsi_sharp_4k_dsc_cmd {
+
+		qcom_mdss_dsi_display_timings_191: qcom_mdss_dsi_display_timings_83: qcom,mdss-dsi-display-timings {
+
+			timing_0_192: timing_0_84: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_sharp_4k_dsc_video: qcom,mdss_dsi_sharp_4k_dsc_video {
+
+		qcom_mdss_dsi_display_timings_193: qcom_mdss_dsi_display_timings_85: qcom,mdss-dsi-display-timings {
+
+			timing_0_194: timing_0_86: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_sharp_qhd_plus_dsc_cmd: qcom,mdss_dsi_sharp_qhd_plus_dsc_cmd {
+
+		qcom_mdss_dsi_display_timings_326: qcom_mdss_dsi_display_timings_322: qcom,mdss-dsi-display-timings {
+
+			timing_0_327: timing_0_323: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_sharp_qhd_plus_dsc_video: qcom,mdss_dsi_sharp_qhd_plus_dsc_video {
+
+		qcom_mdss_dsi_display_timings_328: qcom_mdss_dsi_display_timings_324: qcom,mdss-dsi-display-timings {
+
+			timing_0_329: timing_0_325: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_sim_panel_au: qcom,mdss_dsi_cmd_sim_panel_au {
+
+		qcom_mdss_dsi_display_timings_195: qcom_mdss_dsi_display_timings_18: qcom,mdss-dsi-display-timings {
+
+			timing_0_196: timing_0_19: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_sim_cmd: qcom,mdss_dsi_sim_cmd {
+
+		qcom_mdss_dsi_display_timings_197: qcom_mdss_dsi_display_timings_87: qcom,mdss-dsi-display-timings {
+
+			timing_0_198: timing_0_88: timing@0 {
+			};
+
+			timing_1_199: timing_1_89: timing@1 {
+			};
+
+			timing_2_200: timing_2_90: timing@2 {
+			};
+
+			timing_3_201: timing_3_91: timing@3 {
+			};
+
+			timing_4_202: timing_4_92: timing@4 {
+			};
+
+			timing_5_203: timing_5: timing@5 {
+			};
+
+			timing_6_204: timing_6: timing@6 {
+			};
+
+			timing_7_205: timing_7: timing@7 {
+			};
+
+			timing_8_206: timing_8: timing@8 {
+			};
+
+			timing_9_207: timing_9: timing@9 {
+			};
+
+			timing_10_208: timing_10: timing@10 {
+			};
+
+			timing_11_209: timing_11: timing@11 {
+			};
+
+			timing_12_210: timing_12: timing@12 {
+			};
+
+			timing_13_211: timing_13: timing@13 {
+			};
+
+			timing_14_212: timing_14: timing@14 {
+			};
+
+			timing_15_213: timing_15: timing@15 {
+			};
+
+			timing_16_214: timing_16: timing@16 {
+			};
+
+			timing_17_215: timing_17: timing@17 {
+			};
+
+			timing_18_216: timing_18: timing@18 {
+			};
+
+			timing_19_217: timing_19: timing@19 {
+			};
+
+			timing_20_299: timing_20: timing@20 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_sim_dsc_10b_cmd: qcom,mdss_dsi_sim_dsc_10b_cmd {
+
+		qcom_mdss_dsi_display_timings_217: qcom_mdss_dsi_display_timings_98: qcom,mdss-dsi-display-timings {
+
+			timing_0_218: timing_0_99: timing@0 {
+			};
+
+			timing_1_219: timing_1_100: timing@1 {
+			};
+
+			timing_2_220: timing_2_101: timing@2 {
+			};
+
+			timing_3_221: timing_3_102: timing@3 {
+			};
+
+			timing_4_222: timing_4_103: timing@4 {
+			};
+
+			timing_5_223: timing_5_104: timing@5 {
+			};
+
+			timing_6_224: timing_6_105: timing@6 {
+			};
+
+			timing_7_225: timing_7_106: timing@7 {
+			};
+
+			timing_8_226: timing_8_107: timing@8 {
+			};
+
+			timing_9_227: timing_9_108: timing@9 {
+			};
+
+			timing_10_228: timing_10_109: timing@10 {
+			};
+
+			timing_11_229: timing_11_110: timing@11 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_sim_dsc_375_cmd: qcom,mdss_dsi_sim_dsc_375_cmd {
+
+		qcom_mdss_dsi_display_timings_230: qcom_mdss_dsi_display_timings_95: qcom,mdss-dsi-display-timings {
+
+			timing_0_231: timing_0_96: timing@0 {
+			};
+
+			timing_1_232: timing_1_97: timing@1 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_dual_sim_cmd: qcom,mdss_dsi_dual_sim_cmd {
+
+		qcom_mdss_dsi_display_timings_233: qcom_mdss_dsi_display_timings_111: qcom,mdss-dsi-display-timings {
+
+			timing_0_234: timing_0_112: timing@0 {
+			};
+
+			timing_1_235: timing_1_113: timing@1 {
+			};
+
+			timing_2_236: timing_2_114: timing@2 {
+			};
+
+			timing_3_237: timing_3_115: timing@3 {
+			};
+
+			timing_4_238: timing_4_116: timing@4 {
+			};
+
+			timing_5_239: timing_5_117: timing@5 {
+			};
+
+			timing_6_240: timing_6_118: timing@6 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_dual_sim_dsc_375_cmd: qcom,mdss_dsi_dual_sim_dsc_375_cmd {
+
+		qcom_mdss_dsi_display_timings_244: qcom_mdss_dsi_display_timings_124: qcom,mdss-dsi-display-timings {
+
+			timing_0_245: timing_0_125: timing@0 {
+			};
+
+			timing_1_246: timing_1_126: timing@1 {
+			};
+
+			timing_2_247: timing_2_127: timing@2 {
+			};
+
+			timing_3_248: timing_3_128: timing@3 {
+			};
+
+			timing_4_249: timing_4_129: timing@4 {
+			};
+
+			timing_5_250: timing_5_130: timing@5 {
+			};
+
+			timing_6_251: timing_6_131: timing@6 {
+			};
+
+			timing_7_252: timing_7_132: timing@7 {
+			};
+
+			timing_8_253: timing_8_133: timing@8 {
+			};
+
+			timing_9_254: timing_9_134: timing@9 {
+			};
+
+			timing_10_255: timing_10_135: timing@10 {
+			};
+
+			timing_11_256: timing_11_136: timing@11 {
+			};
+
+			timing_12_257: timing_12_137: timing@12 {
+			};
+
+			timing_13_258: timing_13_138: timing@13 {
+			};
+
+			timing_14_259: timing_14_139: timing@14 {
+			};
+
+			timing_15_260: timing_15_140: timing@15 {
+			};
+
+			timing_16_261: timing_16_141: timing@16 {
+			};
+
+			timing_17_262: timing_17_142: timing@17 {
+			};
+
+			timing_18_241: timing_18_119: timing@18 {
+			};
+
+			timing_19_242: timing_19_120: timing@19 {
+			};
+
+			timing_20_243: timing_20_121: timing@20 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_dual_sim_vid: qcom,mdss_dsi_dual_sim_video {
+
+		qcom_mdss_dsi_display_timings_263: qcom_mdss_dsi_display_timings_14: qcom,mdss-dsi-display-timings {
+
+			timing_0_264: timing_0_15: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_dual_3840x2400_120hz_sim_vid: qcom,mdss_dsi_dual_3840x2400_120hz_sim_video {
+
+		qcom_mdss_dsi_display_timings_265: qcom_mdss_dsi_display_timings_122: qcom,mdss-dsi-display-timings {
+
+			timing_0_266: timing_0_123: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_sim_sec_hd_cmd: qcom,mdss_dsi_sim_sec_hd_cmd {
+
+		qcom_mdss_dsi_display_timings_267: qcom_mdss_dsi_display_timings_143: qcom,mdss-dsi-display-timings {
+
+			timing_0_268: timing_0_144: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_sim_vid: qcom,mdss_dsi_sim_video {
+
+		qcom_mdss_dsi_display_timings_269: qcom_mdss_dsi_display_timings_93: qcom,mdss-dsi-display-timings {
+
+			timing_0_270: timing_0_94: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_ss_video_psr_vid_vhm: qcom,mdss_dsi_ss_video_psr_vid_vhm {
+
+		qcom_mdss_dsi_display_timings_271: qcom_mdss_dsi_display_timings_34: qcom,mdss-dsi-display-timings {
+
+			timing_0_272: timing_0_35: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_vtdr6130_amoled_120hz_cmd: qcom,mdss_dsi_vtdr6130_fhd_plus_120hz_cmd {
+
+		qcom_mdss_dsi_display_timings_273: qcom_mdss_dsi_display_timings_22: qcom,mdss-dsi-display-timings {
+
+			timing_0_274: timing_0_23: timing@0 {
+			};
+
+			timing_1_275: timing_1_24: timing@1 {
+			};
+
+			timing_2_276: timing_2_25: timing@2 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_vtdr6130_amoled_120hz_video: qcom,mdss_dsi_vtdr6130_fhd_plus_120hz_vid {
+
+		qcom_mdss_dsi_display_timings_277: qcom_mdss_dsi_display_timings_26: qcom,mdss-dsi-display-timings {
+
+			timing_0_278: timing_0_27: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_vtdr6130_amoled_nodsc_60hz_cmd: qcom,mdss_dsi_vtdr6130_nodsc_fhd_plus_60hz_cmd {
+
+		qcom_mdss_dsi_display_timings_279: qcom_mdss_dsi_display_timings_28: qcom,mdss-dsi-display-timings {
+
+			timing_0_280: timing_0_29: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_vtdr6130_amoled_cmd: qcom,mdss_dsi_vtdr6130_fhd_plus_cmd {
+
+		qcom_mdss_dsi_display_timings_281: qcom_mdss_dsi_display_timings_16: qcom,mdss-dsi-display-timings {
+
+			timing_0_282: timing_0_17: timing@0 {
+			};
+
+			timing_1_283: timing_1: timing@1 {
+			};
+
+			timing_2_284: timing_2: timing@2 {
+			};
+
+			timing_3_285: timing_3: timing@3 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_vtdr6130_amoled_video: qcom,mdss_dsi_vtdr6130_fhd_plus_vid {
+
+		qcom_mdss_dsi_display_timings_286: qcom_mdss_dsi_display_timings_20: qcom,mdss-dsi-display-timings {
+
+			timing_0_287: timing_0_21: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_vtdr6130_amoled_qsync_144hz_cmd: qcom,mdss_dsi_vtdr6130_qsync_fhd_plus_144hz_cmd {
+
+		qcom_mdss_dsi_display_timings_288: qcom_mdss_dsi_display_timings_30: qcom,mdss-dsi-display-timings {
+
+			timing_0_289: timing_0_31: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_vtdr6130_amoled_qsync_144hz_video: qcom,mdss_dsi_vtdr6130_qsync_fhd_plus_144hz_video {
+
+		qcom_mdss_dsi_display_timings_290: qcom_mdss_dsi_display_timings_32: qcom,mdss-dsi-display-timings {
+
+			timing_0_291: timing_0_33: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_dual_rdp370f_rgb_vid: qcom,mdss_dsi_dual_rdp370f_rgb_video {
+
+		qcom_mdss_dsi_display_timings_292: qcom_mdss_dsi_display_timings: qcom,mdss-dsi-display-timings {
+
+			timing_0_293: timing_0: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_rdp370f_rgb_vid: qcom,mdss_dsi_rdp370f_rgb_video {
+
+		qcom_mdss_dsi_display_timings_294: qcom_mdss_dsi_display_timings_12: qcom,mdss-dsi-display-timings {
+
+			timing_0_295: timing_0_13: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+	dsi_ext_bridge_1080p: qcom,mdss_dsi_ext_bridge_1080p {
+
+		qcom_mdss_dsi_display_timings_296: qcom_mdss_dsi_display_timings_81: qcom,mdss-dsi-display-timings {
+
+			timing_0_297: timing_0_82: timing@0 {
+			};
+		};
+	};
+};
+
+&mdss_mdp {
+
+};
+
+&tlmm {
+
+	pmx_sde: pmx_sde {
+
+		sde_dsi_active: sde_dsi_active {
+
+			mux: mux {
+			};
+
+			config: config {
+			};
+		};
+
+		sde_dsi_suspend: sde_dsi_suspend {
+
+			mux_298: mux {
+			};
+
+			config_299: config {
+			};
+		};
+
+		sde_dsi1_active: sde_dsi1_active {
+
+			mux_300: mux {
+			};
+
+			config_301: config {
+			};
+		};
+
+		sde_dsi1_suspend: sde_dsi1_suspend {
+
+			mux_302: mux {
+			};
+
+			config_303: config {
+			};
+		};
+	};
+
+	pmx_sde_te: pmx_sde_te {
+
+		sde_te_active: sde_te_active {
+
+			mux_304: mux {
+			};
+
+			config_305: config {
+			};
+		};
+
+		sde_te_suspend: sde_te_suspend {
+
+			mux_306: mux {
+			};
+
+			config_307: config {
+			};
+		};
+
+		sde_te_function0: sde_te_function0 {
+
+			mux {
+			};
+
+			config {
+			};
+		};
+
+		sde_te1_active: sde_te1_active {
+
+			mux_308: mux {
+			};
+
+			config_309: config {
+			};
+		};
+
+		sde_te1_suspend: sde_te1_suspend {
+
+			mux_310: mux {
+			};
+
+			config_311: config {
+			};
+		};
+
+		sde_te1_function0: sde_te1_function0 {
+
+			mux {
+			};
+
+			config {
+			};
+		};
+	};
+
+	pmx_sde_esync: pmx_sde_esync {
+
+		sde_esync0_active: sde_esync0_active {
+
+			mux_312: mux {
+			};
+
+			config_313: config {
+			};
+		};
+
+		sde_esync0_suspend: sde_esync0_suspend {
+
+			mux_314: mux {
+			};
+
+			config_315: config {
+			};
+		};
+
+		sde_esync1_active: sde_esync1_active {
+
+			mux_316: mux {
+			};
+
+			config_317: config {
+			};
+		};
+
+		sde_esync1_suspend: sde_esync1_suspend {
+
+			mux_318: mux {
+			};
+
+			config_319: config {
+			};
+		};
+	};
+};
+
+&soc {
+
+	dsi_panel_pwr_supply_sim: dsi_panel_pwr_supply_sim {
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+
+		qcom_panel_supply_entry_0: qcom,panel-supply-entry@0 {
+		};
+	};
+
+	dsi_panel_pwr_supply: dsi_panel_pwr_supply {
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+
+		qcom_panel_supply_entry_0_5: qcom,panel-supply-entry@0 {
+		};
+
+		qcom_panel_supply_entry_1: qcom,panel-supply-entry@1 {
+		};
+
+		qcom_panel_supply_entry_2: qcom,panel-supply-entry@2 {
+		};
+
+		qcom_panel_supply_entry_3: qcom,panel-supply-entry@3 {
+		};
+	};
+
+	dsi_panel_pwr_supply_vtdr: dsi_panel_pwr_supply_vtdr {
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+
+		qcom_panel_supply_entry_0_6: qcom,panel-supply-entry@0 {
+		};
+
+		qcom_panel_supply_entry_1_7: qcom,panel-supply-entry@1 {
+		};
+
+		qcom_panel_supply_entry_2_8: qcom,panel-supply-entry@2 {
+		};
+	};
+
+	dsi_panel_pwr_supply_avdd: dsi_panel_pwr_supply_avdd {
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+
+		qcom_panel_supply_entry_0_9: qcom,panel-supply-entry@0 {
+		};
+
+		qcom_panel_supply_entry_1_10: qcom,panel-supply-entry@1 {
+		};
+	};
+
+	dsi_panel_pwr_supply_raontech: dsi_panel_pwr_supply_raontech {
+		#size-cells = <0x00>;
+		#address-cells = <0x01>;
+
+		qcom_panel_supply_entry_0_11: qcom,panel-supply-entry@0 {
+		};
+	};
+
+	sde_dsi: qcom,dsi-display-primary {
+	};
+
+	sde_dsi1: qcom,dsi-display-secondary {
+	};
+};
+
+&qupv3_se12_i2c {
+
+	bias@3e {
+	};
+
+	bl@76 {
+	};
+};
+
+&soc {
+
+	sde_wb0: qcom,wb-display@0 {
+	};
+
+	sde_wb1: qcom,wb-display@1 {
+	};
+
+	display_panel_avdd: display_gpio_regulator@1 {
+	};
+
+	display_panel_vdd: display_gpio_regulator@2 {
+	};
+
+	disp_rdump_memory: disp_rdump_region@0xfc800000 {
+	};
+};
+
+&reserved_memory {
+
+	splash_memory: splash_region {
+	};
+
+	demura_memory_0: demura_region_0 {
+	};
+
+	demura_memory_1: demura_region_1 {
+	};
+};
+
+&mdss_mdp {
+};
+
+&soc {
+
+	mdss_mdp1: qcom,mdss_mdp@1 {
+		#cooling-cells = <0x02>;
+
+		qcom_sde_sspp_vig_blocks1: qcom,sde-sspp-vig-blocks {
+
+			vcm_2: vcm@0 {
+			};
+
+			vcm_3: vcm@1 {
+			};
+		};
+
+		qcom_sde_sspp_dma_blocks1: qcom,sde-sspp-dma-blocks {
+
+			dgm_2: dgm@0 {
+			};
+
+			dgm_3: dgm@1 {
+			};
+		};
+
+		qcom_sde_dspp_blocks1: qcom,sde-dspp-blocks {
+		};
+
+		qcom,platform-supply-entries {
+			#size-cells = <0x00>;
+			#address-cells = <0x01>;
+
+			qcom,platform-supply-entry@0 {
+			};
+
+			qcom,platform-supply-entry@1 {
+			};
+
+			qcom,platform-supply-entry@2 {
+			};
+
+			qcom,platform-supply-entry@3 {
+			};
+		};
+	};
+
+	mdss_dsi2: qcom,mdss_dsi_ctrl2@2 {
+	};
+
+	mdss_dsi3: qcom,mdss_dsi_ctrl3@3 {
+	};
+
+	mdss_dsi_phy2: qcom,mdss_dsi_phy2@2 {
+		#clock-cells = <0x01>;
+	};
+
+	mdss_dsi_phy3: qcom,mdss_dsi_phy3@3 {
+		#clock-cells = <0x01>;
+	};
+};
+
+&soc {
+
+	smmu_sde_iommu_region_partition1: smmu_sde_iommu_region_partition@1 {
+	};
+
+	smmu_sde_unsec1: qcom,smmu_sde_unsec_cb@1 {
+	};
+
+	smmu_sde_sec1: qcom,smmu_sde_sec_cb@1 {
+	};
+};
+
+&soc {
+
+	sde_dsi2: qcom,dsi-display-primary0 {
+	};
+
+	sde_dsi3: qcom,dsi-display-secondary0 {
+	};
+};
+
+&soc {
+
+	sde_wb2: qcom,wb-display@2 {
+	};
+
+	sde_wb3: qcom,wb-display@3 {
+	};
+};
+
+&qupv3_se19_spi {
+
+	novatek@0 {
+	};
+};
+
+&battery_charger {
+};
+
+&lpi_tlmm {
+
+	swr_tx_clk_active: swr_tx_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_tx_clk_sleep: swr_tx_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_sck_active: lpi_i2s0_sck_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_sck_sleep: lpi_i2s0_sck_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_tx_data0_active: swr_tx_data0_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_tx_data0_sleep: swr_tx_data0_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_ws_active: lpi_i2s0_ws_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_ws_sleep: lpi_i2s0_ws_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_tx_data1_active: swr_tx_data1_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_tx_data1_sleep: swr_tx_data1_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_data0_active: lpi_i2s0_data0_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_data0_sleep: lpi_i2s0_data0_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_rx_clk_active: swr_rx_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_rx_clk_sleep: swr_rx_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_data1_active: lpi_i2s0_data1_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_data1_sleep: lpi_i2s0_data1_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_rx_data0_active: swr_rx_data0_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_rx_data0_sleep: swr_rx_data0_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_data2_active: lpi_i2s0_data2_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_data2_sleep: lpi_i2s0_data2_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_rx_data1_active: swr_rx_data1_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_rx_data1_sleep: swr_rx_data1_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	ext_mclk1_c_active: ext_mclk1_c_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	ext_mclk1_c_sleep: ext_mclk1_c_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_data3_active: lpi_i2s0_data3_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s0_data3_sleep: lpi_i2s0_data3_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic0_clk_active: lpi_dmic0_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic0_clk_sleep: lpi_dmic0_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s1_clk_active: lpi_i2s1_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s1_clk_sleep: lpi_i2s1_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic0_data_active: lpi_dmic0_data_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic0_data_sleep: lpi_dmic0_data_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s1_ws_active: lpi_i2s1_ws_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s1_ws_sleep: lpi_i2s1_ws_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic1_clk_active: lpi_dmic1_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic1_clk_sleep: lpi_dmic1_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s1_data0_active: lpi_i2s1_data0_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s1_data0_sleep: lpi_i2s1_data0_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic1_data_active: lpi_dmic1_data_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic1_data_sleep: lpi_dmic1_data_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s1_data1_active: lpi_i2s1_data1_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s1_data1_sleep: lpi_i2s1_data1_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	ext_mclk1_b_active: ext_mclk1_b_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	ext_mclk1_b_sleep: ext_mclk1_b_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s2_clk_active: lpi_i2s2_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s2_clk_sleep: lpi_i2s2_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	wsa_swr_clk_active: wsa_swr_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	wsa_swr_clk_sleep: wsa_swr_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s2_ws_active: lpi_i2s2_ws_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s2_ws_sleep: lpi_i2s2_ws_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	wsa_swr_data_active: wsa_swr_data_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	wsa_swr_data_sleep: wsa_swr_data_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic2_clk_active: lpi_dmic2_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic2_clk_sleep: lpi_dmic2_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s3_clk_active: lpi_i2s3_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s3_clk_sleep: lpi_i2s3_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic2_data_active: lpi_dmic2_data_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic2_data_sleep: lpi_dmic2_data_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s3_ws_active: lpi_i2s3_ws_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s3_ws_sleep: lpi_i2s3_ws_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	ext_mclk1_a_active: ext_mclk1_a_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	ext_mclk1_a_sleep: ext_mclk1_a_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpass_lpi_dbg_clk_active: lpass_lpi_dbg_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpass_lpi_dbg_clk_sleep: lpass_lpi_dbg_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_tx_data2_active: swr_tx_data2_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	swr_tx_data2_sleep: swr_tx_data2_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	ext_mclk1_d_active: ext_mclk1_d_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	ext_mclk1_d_sleep: ext_mclk1_d_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s2_data0_active: lpi_i2s2_data0_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s2_data0_sleep: lpi_i2s2_data0_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	wsa2_swr_clk_active: wsa2_swr_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	wsa2_swr_clk_sleep: wsa2_swr_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s2_data1_active: lpi_i2s2_data1_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s2_data1_sleep: lpi_i2s2_data1_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	wsa2_swr_data_active: wsa2_swr_data_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	wsa2_swr_data_sleep: wsa2_swr_data_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic3_clk_active: lpi_dmic3_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic3_clk_sleep: lpi_dmic3_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s3_data0_active: lpi_i2s3_data0_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s3_data0_sleep: lpi_i2s3_data0_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic3_data_active: lpi_dmic3_data_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_dmic3_data_sleep: lpi_dmic3_data_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s3_data1_active: lpi_i2s3_data1_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s3_data1_sleep: lpi_i2s3_data1_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s4_clk_active: lpi_i2s4_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s4_clk_sleep: lpi_i2s4_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	slimbus_clk_active: slimbus_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	slimbus_clk_sleep: slimbus_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	qca_swr_clk_active: qca_swr_clk_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	qca_swr_clk_sleep: qca_swr_clk_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s4_ws_active: lpi_i2s4_ws_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s4_ws_sleep: lpi_i2s4_ws_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	slimbus_data_active: slimbus_data_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	slimbus_data_sleep: slimbus_data_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	qca_swr_data_active: qca_swr_data_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	qca_swr_data_sleep: qca_swr_data_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s4_data0_active: lpi_i2s4_data0_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s4_data0_sleep: lpi_i2s4_data0_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s4_data1_active: lpi_i2s4_data1_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	lpi_i2s4_data1_sleep: lpi_i2s4_data1_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	ext_mclk1_e_active: ext_mclk1_e_active {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+
+	ext_mclk1_e_sleep: ext_mclk1_e_sleep {
+
+		mux {
+		};
+
+		config {
+		};
+	};
+};
+
+&soc {
+
+	clock_audio_va_1: va_core_clk {
+		#clock-cells = <0x01>;
+	};
+
+	clock_audio_wsa_1: wsa_core_clk {
+		#clock-cells = <0x01>;
+	};
+
+	clock_audio_wsa_2: wsa2_core_clk {
+		#clock-cells = <0x01>;
+	};
+
+	clock_audio_rx_1: rx_core_clk {
+		#clock-cells = <0x01>;
+	};
+
+	clock_audio_rx_tx: rx_core_tx_clk {
+		#clock-cells = <0x01>;
+	};
+
+	clock_audio_tx_1: tx_core_clk {
+		#clock-cells = <0x01>;
+	};
+
+	clock_audio_wsa_tx: wsa_core_tx_clk {
+		#clock-cells = <0x01>;
+	};
+
+	clock_audio_wsa2_tx: wsa2_core_tx_clk {
+		#clock-cells = <0x01>;
+	};
+
+	clock_audio_rx_mclk2_2x_clk: rx_mclk2_2x_clk {
+		#clock-cells = <0x01>;
+	};
+
+	clock_audio_bt_swr_mclk_clk: bt_swr_mclk_clk {
+		#clock-cells = <0x01>;
+	};
+
+	clock_audio_bt_swr_mclk_clk_2x: bt_swr_mclk_clk_2x {
+		#clock-cells = <0x01>;
+	};
+};
+
+&lpass_cdc {
+	#size-cells = <0x01>;
+	#address-cells = <0x01>;
+
+	lpass-cdc-clk-rsc-mngr {
+	};
+
+	rx_macro: rx-macro@6AC0000 {
+
+		swr1: rx_swr_master {
+			#size-cells = <0x00>;
+			#address-cells = <0x02>;
+
+			wcd939x_rx_slave: wcd939x-rx-slave {
+			};
+
+			wcd9378_rx_slave: wcd9378-rx-slave {
+			};
+
+			rx_swr_haptics: swr_haptics@f0170220 {
+			};
+		};
+	};
+
+	wsa_macro: wsa-macro@6B00000 {
+		#cooling-cells = <0x02>;
+
+		swr0: wsa_swr_master {
+			#size-cells = <0x00>;
+			#address-cells = <0x02>;
+
+			wsa884x_0220: wsa884x@02170220 {
+			};
+
+			wsa884x_0221: wsa884x@02170221 {
+			};
+
+			wsa8855_0230: wsa8855@02170230 {
+
+				function_1_stereo: stereo_amp {
+
+					entity_id_0x0: mipi-sdca-entity-id-0x0-subproperties@entity0 {
+
+						control-selectors {
+
+							control_subproperty_E0_C01: mipi-sdca-control-0x1-subproperties@C01 {
+							};
+
+							control_subproperty_E0_C04: mipi-sdca-control-0x4-subproperties@C04 {
+							};
+
+							control_subproperty_E0_C05: mipi-sdca-control-0x5-subproperties@C05 {
+							};
+
+							control_subproperty_E0_C06: mipi-sdca-control-0x6-subproperties@C06 {
+							};
+
+							control_subproperty_E0_C07: mipi-sdca-control-0x7-subproperties@C07 {
+							};
+
+							control_subproperty_E0_C08: mipi-sdca-control-0x8-subproperties@C08 {
+							};
+
+							control_subproperty_E0_C09: mipi-sdca-control-0x9-subproperties@C09 {
+							};
+
+							control_subproperty_E0_C0A: mipi-sdca-control-0xA-subproperties@C0A {
+							};
+
+							control_subproperty_E0_C010: mipi-sdca-control-0x10-subproperties@C010 {
+							};
+
+							control_subproperty_E0_C011: mipi-sdca-control-0x11-subproperties@C011 {
+							};
+
+							control_subproperty_E0_C02C: mipi-sdca-control-0x2C-subproperties@C02C {
+							};
+
+							control_subproperty_E0_C02D: mipi-sdca-control-0x2D-subproperties@C02D {
+							};
+
+							control_subproperty_E0_C02E: mipi-sdca-control-0x2E-subproperties@C02E {
+							};
+
+							control_subproperty_E0_C02F: mipi-sdca-control-0x2F-subproperties@C02F {
+							};
+						};
+					};
+
+					entity_id_0x1: mipi-sdca-entity-id-0x1-subproperties@IT21 {
+
+						control-selectors {
+
+							control_subproperty_E1_C10: mipi-sdca-control-0x10-subproperties@C110 {
+							};
+
+							control_subproperty_E1_C11: mipi-sdca-control-0x11-subproperties@C111 {
+							};
+						};
+					};
+
+					entity_id_0x2: mipi-sdca-entity-id-0x2-subproperties@CS21 {
+
+						control-selectors {
+
+							control_subproperty_E2_C01: mipi-sdca-control-0x2-subproperties@C201 {
+							};
+
+							control_subproperty_E2_C10: mipi-sdca-control-0x10-subproperties@C210 {
+							};
+						};
+					};
+
+					entity_id_0x3: mipi-sdca-entity-id-0x3-subproperties@CS21 {
+
+						control-selectors {
+
+							control_subproperty_E3_C10: mipi-sdca-control-0x10-subproperties@C310 {
+							};
+						};
+					};
+
+					entity_id_0x4: mipi-sdca-entity-id-0x4-subproperties@FU21 {
+
+						control-selectors {
+
+							control_subproperty_E4_C01: mipi-sdca-control-0x1-subproperties@C401 {
+							};
+
+							control_subproperty_E4_C02: mipi-sdca-control-0x2-subproperties@C402 {
+							};
+						};
+					};
+
+					entity_id_0x7: mipi-sdca-entity-id-0x7-subproperties@SAPU29 {
+
+						control-selectors {
+
+							control_subproperty_E7_C10: mipi-sdca-control-0x10-subproperties@C710 {
+							};
+
+							control_subproperty_E7_C11: mipi-sdca-control-0x11-subproperties@C711 {
+							};
+						};
+					};
+
+					entity_id_0xA: mipi-sdca-entity-id-0xA-subproperties@PDE23 {
+
+						control-selectors {
+
+							control_subproperty_E0A_C01: mipi-sdca-control-0x1-subproperties@C0A02 {
+							};
+
+							control_subproperty_E0A_C10: mipi-sdca-control-0x10-subproperties@C0A10 {
+							};
+						};
+					};
+
+					entity_id_0xB: mipi-sdca-entity-id-0xB-subproperties@OT23 {
+
+						control-selectors {
+
+							control_subproperty_E0B_C04: mipi-sdca-control-0x4-subproperties@C0B04 {
+							};
+						};
+					};
+
+					entity_id_0xC: mipi-sdca-entity-id-0xC-subproperties@IT29 {
+
+						control-selectors {
+
+							control_subproperty_E0C_C04: mipi-sdca-control-0x04-subproperties@C0C04 {
+							};
+						};
+					};
+
+					entity_id_0xE: mipi-sdca-entity-id-0xE-subproperties@CS24 {
+
+						control-selectors {
+
+							control_subproperty_E0E_C02: mipi-sdca-control-0x2-subproperties@C0E02 {
+							};
+
+							control_subproperty_E0E_C10: mipi-sdca-control-0x10-subproperties@C210 {
+							};
+						};
+					};
+
+					entity_id_0xF: mipi-sdca-entity-id-0xF-subproperties@OT24 {
+
+						control-selectors {
+
+							control_subproperty_E0F_C04: mipi-sdca-control-0x4-subproperties@C0F04 {
+							};
+
+							control_subproperty_E0F_C11: mipi-sdca-control-0x11-subproperties@C0F11 {
+							};
+						};
+					};
+
+					entity_id_0x11: mipi-sdca-entity-id-0x10-subproperties@TG23 {
+
+						control-selectors {
+
+							control_subproperty_E011_C011: mipi-sdca-control-0x11-subproperties@C1111 {
+							};
+						};
+					};
+				};
+			};
+		};
+	};
+
+	wsa2_macro: wsa2-macro@6AA0000 {
+		#cooling-cells = <0x02>;
+
+		swr3: wsa2_swr_master {
+			#size-cells = <0x00>;
+			#address-cells = <0x02>;
+
+			wsa884x_2_0220: wsa884x@02170220 {
+			};
+
+			wsa884x_2_0221: wsa884x@02170221 {
+			};
+
+			swr_haptics: swr_haptics@f0170220 {
+			};
+		};
+	};
+
+	va_macro: va-macro@7660000 {
+
+		swr2: va_swr_master {
+			#size-cells = <0x00>;
+			#address-cells = <0x02>;
+
+			wcd939x_tx_slave: wcd939x-tx-slave {
+			};
+
+			wcd9378_tx_slave: wcd9378-tx-slave {
+			};
+		};
+	};
+
+	tx_macro: tx-macro@6AE0000 {
+	};
+};
+
+&adsp_loader {
+};
+
+&spf_core_platform {
+
+	bt_swr_gpios: bt_swr_clk_data_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+};
+
+&lpass_bt_swr {
+
+	swr4: bt_swr_mstr {
+
+		btswr_slave: btswr-slave {
+		};
+	};
+};
+
+&spf_core_platform {
+
+	cdc_pri_mi2s_gpios: pri_mi2s_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	fm_i2s1_gpios: fm_i2s1_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	cdc_tert_mi2s_gpios: tert_mi2s_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	cdc_quat_mi2s_gpios: quat_mi2s_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	cdc_quin_mi2s_gpios: quin_mi2s_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	cdc_sen_mi2s_gpios: sen_mi2s_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	cdc_sep_mi2s_gpios: sep_mi2s_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	wsa_swr_gpios: wsa_swr_clk_data_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	wsa2_swr_gpios: wsa2_swr_clk_data_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	rx_swr_gpios: rx_swr_clk_data_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	va_swr_gpios: tx_swr_clk_data_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	wcd939x_rst_gpio: msm_cdc_pinctrl@32 {
+	};
+
+	cdc_dmic01_gpios: cdc_dmic01_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	cdc_dmic23_gpios: cdc_dmic23_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	cdc_dmic45_gpios: cdc_dmic45_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+
+	cdc_dmic67_gpios: cdc_dmic67_pinctrl {
+		#gpio-cells = <0x00>;
+	};
+};
+
+&lpi_tlmm {
+};
+
+&soc {
+
+	wsa_spkr_en02: wsa_spkr_en1_pinctrl {
+	};
+
+	wsa_spkr_en13: wsa_spkr_en2_pinctrl {
+	};
+};
+
+&lpass_cdc {
+
+	wcd939x_codec: wcd939x-codec {
+
+		wcd_mb1_reg: qcom,wcd-mb1-reg {
+		};
+
+		wcd_mb2_reg: qcom,wcd-mb2-reg {
+		};
+
+		wcd_mb3_reg: qcom,wcd-mb3-reg {
+		};
+
+		wcd_mb4_reg: qcom,wcd-mb4-reg {
+		};
+	};
+
+	wcd9378_codec: wcd9378-codec {
+	};
+};
+
+&canoe_snd {
+};
+
+&qupv3_se4_i2c {
+
+	aw882xx_smartpa@34 {
+	};
+
+	aw882xx_smartpa@37 {
+	};
+};
+
+&soc {
+
+	speaker_id {
+	};
+};
+
+&tlmm {
+
+	cnss_bt_sw_ctrl: cnss_wlan_sw_ctrl {
+
+		mux {
+		};
+	};
+};
+
+&soc {
+
+	bluetooth: wcn786x {
+	};
+};
+
+&qupv3_se18_4uart {
+};
+
+#endif /* LENOVO_CANOE_BASE_ASSEMBLY */
