@@ -1423,9 +1423,11 @@
 };
 
 &ufsphy_mem {
+	LENOVO_CANOE_UFSPHY_MEM_BODY;
 };
 
 &ufshc_mem {
+	LENOVO_CANOE_UFS_MEMORY_PROPERTIES;
 };
 
 &sdhc_2 {
