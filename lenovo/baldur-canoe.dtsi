@@ -2828,6 +2828,9 @@
 &cam_cci0 {
 
 	actuator_rear: qcom,actuator0 {
+		lenovo,haptic-vcm-parking;
+		lenovo,haptic-park-program = <2 2 0 4 0x7c 0x24>;
+		lenovo,haptic-park-address = <0x0c>;
 		status = "ok";
 		rgltr-load-current = <0x00 0x00>;
 		rgltr-max-voltage = <0x2ab980 0x1b7740>;
