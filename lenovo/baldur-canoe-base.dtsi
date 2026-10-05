@@ -71,7 +71,18 @@
 
 &{/soc/rsc@18900000/drv@2} {
 	rpmh-regulator-l16b-e0 {
+		compatible = "qcom,rpmh-vrm-regulator";
+		qcom,resource-name = "L16B_E0";
+		qcom,regulator-type = "pmic7-ldo";
+		qcom,supported-modes = <0x02 0x03>;
+		qcom,mode-threshold-currents = <0x00 0x7530>;
 		L16B: L16B_E0: pmh0101_l16: regulator-pmh0101-l16 {
+			regulator-name = "pmh0101_l16";
+			qcom,set = <0x03>;
+			regulator-min-microvolt = <0x2c4fc0>;
+			regulator-max-microvolt = <0x2c4fc0>;
+			qcom,init-voltage = <0x2c4fc0>;
+			qcom,init-mode = <0x03>;
 		};
 	};
 };
@@ -203,12 +214,15 @@
 };
 
 &{/soc/rsc@18900000/drv@2/rpmh-regulator-l18b-e0/regulator-pmh0101-l18} {
+	regulator-max-microvolt = <0x13e5c0>;
 };
 
 &{/soc/rsc@18900000/drv@2/rpmh-regulator-l4f-e0} {
+	proxy-supply = <&L4F>;
 };
 
 &{/soc/rsc@18900000/drv@2/rpmh-regulator-l4f-e0/regulator-pmh0110-f-l4} {
+	qcom,proxy-consumer-enable;
 };
 
 &{/soc/tlmm-vm-test} {
