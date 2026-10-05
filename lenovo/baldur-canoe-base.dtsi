@@ -10,6 +10,10 @@
 /delete-node/ &{/soc/funnel@11163000/in-ports};
 /delete-node/ &{/soc/qcom,gpu-coresight-cx};
 /delete-node/ &{/soc/qcom,gpu-coresight-gx};
+/delete-node/ &{/soc/qcom,mdss_dsi_ctrl0@9ac0000/qcom,ctrl-supply-entries/qcom,ctrl-supply-entry@1};
+/delete-node/ &{/soc/qcom,mdss_dsi_ctrl1@9ac3000/qcom,ctrl-supply-entries/qcom,ctrl-supply-entry@1};
+/delete-node/ &{/soc/qcom,mdss_dsi_phy0@9ac1500/qcom,phy-supply-entries/qcom,phy-supply-entry@1};
+/delete-node/ &{/soc/qcom,mdss_dsi_phy1@9ac4500/qcom,phy-supply-entries/qcom,phy-supply-entry@1};
 
 &{/} {
 	product_region: product_region {
@@ -146,6 +150,8 @@
 };
 
 &{/soc/pinctrl@f000000/sdc2_off/sd-cd} {
+	bias-disable;
+	/delete-property/ bias-pull-up;
 };
 
 &{/soc/pinctrl@f000000/sdc2_on/clk} {
