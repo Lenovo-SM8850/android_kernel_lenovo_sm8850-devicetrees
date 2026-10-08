@@ -495,6 +495,8 @@
 		target = <&cam_cci2>;
 		__overlay__ {
 			lenovo_f2: qcom,eeprom1 {
+				lenovo,sc820acs-fuse;
+				lenovo,fuse-slave-address = <0x6c>;
 				status = "ok";
 				clock-rates = <0x124f800>;
 				clock-cntl-level = "nominal";
