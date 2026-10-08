@@ -49,9 +49,11 @@
 };
 
 &{/soc/rsc@18900000/drv@2/rpmh-regulator-l8b-e0} {
+	proxy-supply = <&L8B>;
 };
 
 &{/soc/rsc@18900000/drv@2/rpmh-regulator-l8b-e0/regulator-pmh0101-l8} {
+	qcom,proxy-consumer-enable;
 };
 
 &{/soc/rsc@18900000/drv@2/rpmh-regulator-l11b-e0/regulator-pmh0101-l11} {

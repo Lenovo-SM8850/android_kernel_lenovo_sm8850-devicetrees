@@ -5,40 +5,121 @@
 		target = <&spmi0_bus>;
 		__overlay__ {
 			lenovo_48: pmk8850@0 {
+				compatible = "qcom,spmi-pmic";
+				reg = <0 0>;
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				pmic-ecid@100 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PMIC_ECID_100_BODY;
 				};
 				lenovo_49: sdam@7000 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_7000_PROPERTIES;
+					reg = "", "", "p";
 					#address-cells = <0x1>;
 					#size-cells = <0x1>;
+					lenovo_11: ocp-log@76 {
+						reg = <0x76 0x6>;
+					};
 				};
 				lenovo_4a: sdam@7100 {
+					compatible = "qcom,spmi-sdam";
+					reg = "", "", "q";
 					#address-cells = <0x1>;
 					#size-cells = <0x1>;
 					lenovo_e: restart@48 {
+						reg = <0x48 0x1>;
+						bits = <0x1 0x7>;
 					};
 					lenovo_4b: bob1-off-mode-enable@50 {
+						reg = <0x50 0x1>;
+					};
+					lenovo_4c: xo_calib-data@59 {
+						reg = <0x59 0x1>;
+					};
+					lenovo_12: alarm-log@76 {
+						reg = <0x76 0x6>;
+					};
+					lenovo_4d: fmd-set@9a {
+						reg = <0x9a 0x1>;
 					};
 					lenovo_4e: fmd_cont_after_pon@9c {
+						reg = <0x9c 0x1>;
+					};
+					lenovo_4f: fmd-chg-pon@9f {
+						reg = <0x9f 0x1>;
+					};
+					lenovo_50: fmd-cnt2-stop@a2 {
+						reg = <0xa2 0x1>;
 					};
 				};
+				lenovo_f: sdam@7400 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_7000_PROPERTIES;
+					reg = "", "", "t";
+				};
+				lenovo_10: sdam@7500 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_7000_PROPERTIES;
+					reg = "", "", "u";
+				};
+				lenovo_7: sdam@8400 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_8400_BODY;
+				};
+				lenovo_8: sdam@8500 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_8500_BODY;
+				};
 				lenovo_51: sdam@9a00 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_9A00_PROPERTIES;
 					#address-cells = <0x1>;
 					#size-cells = <0x1>;
+					lenovo_c: sqm-timer@b8 {
+						reg = <0xb8 0x2>;
+					};
+				};
+				lenovo_d: sdam@9d00 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_9D00_BODY;
+				};
+				lenovo_9: sdam@aa00 {
+					compatible = "qcom,spmi-sdam";
+					reg = <0xaa00>;
+				};
+				lenovo_a: sdam@ab00 {
+					compatible = "qcom,spmi-sdam";
+					reg = <0xab00>;
+				};
+				lenovo_b: sdam@ac00 {
+					compatible = "qcom,spmi-sdam";
+					reg = <0xac00>;
 				};
 				pon_hlos@1300 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PON_HLOS_1300_PROPERTIES;
+					reg-names = "hlos", "pbs";
 					pwrkey {
 					};
 					resin {
 					};
 				};
+				lenovo_2: sdam@a000 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_A000_BODY;
+				};
+				lenovo_3: sdam@a100 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_A100_BODY;
+				};
+				lenovo_4: sdam@a200 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_A200_BODY;
+				};
 				lenovo_52: sdam@b600 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_B600_PROPERTIES;
 					lenovo_53: usb-mode@50 {
 					};
 				};
+				lenovo_5: sdam@b700 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_B700_BODY;
+				};
 				lenovo_54: pinctrl@b800 {
+					compatible = "qcom,pmk8850-gpio";
+					reg = <0xb800>;
+					gpio-controller;
 					#gpio-cells = <0x2>;
+					interrupt-controller;
 					#interrupt-cells = <0x2>;
 					lenovo_55: lcd-bl-pwm-default-state {
 					};
@@ -50,70 +131,109 @@
 					};
 				};
 				lenovo_57: rtc@6100 {
+					compatible = "qcom,pmk8350-rtc";
+					reg = "", "", "a", "", "", "b";
+					reg-names = "rtc", "alarm";
+					interrupts = <0x0 0x62 0x1 0x1>;
 				};
 				pmk8850-pwm {
+					compatible = "qcom,pmk8850-pwm", "qcom,pmk8550-pwm";
 					#address-cells = <0x1>;
 					#size-cells = <0>;
 					#pwm-cells = <0x2>;
 				};
 				lenovo_6: vadc@9000 {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PROPERTIES;
 					#address-cells = <0x1>;
 					#size-cells = <0>;
+					interrupts = <0x0 0x90 0x1 0x1 0x0 0x91 0x1 0x1>;
+					interrupt-names = "adc-sdam0", "adc-sdam1";
 					#thermal-sensor-cells = <0x1>;
 					#io-channel-cells = <0x1>;
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PROPERTIES_2;
+					pinctrl-0 = <&lenovo_1>;
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PROPERTIES_3;
 					pmk8850_offset_ref {
+						reg = "", "", "", "";
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMK8850_OFFSET_REF_PROPERTIES;
 					};
 					pmk8850_vref_1p25 {
+						reg = <0x1>;
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMK8850_VREF_1P25_PROPERTIES;
 					};
 					pmk8850_die_temp {
+						reg = <0x3>;
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMK8850_DIE_TEMP_PROPERTIES;
 					};
 					pmk8850_xo_therm {
 					};
 					lenovo_58: pmk8850_xoagg_therm {
 					};
 					pmh0101_offset_ref {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_OFFSET_REF_BODY;
 					};
 					pmh0101_vref_1p25 {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_VREF_1P25_BODY;
 					};
 					pmh0101_die_temp {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_DIE_TEMP_BODY;
 					};
 					pmh0101_vph_pwr {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_VPH_PWR_BODY;
 					};
 					lenovo_59: pmh0101_qtm_therm {
 					};
 					pmh0110_d_die_temp {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0110_D_DIE_TEMP_BODY;
 					};
 					pmh0110_d_vph_pwr {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0110_D_VPH_PWR_BODY;
 					};
 					pmh0110_f_die_temp {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0110_F_DIE_TEMP_BODY;
 					};
 					pmh0110_f_vph_pwr {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0110_F_VPH_PWR_BODY;
 					};
 					pmh0110_g_die_temp {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0110_G_DIE_TEMP_BODY;
 					};
 					pmh0110_g_vph_pwr {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0110_G_VPH_PWR_BODY;
 					};
 					pmh0110_i_die_temp {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0110_I_DIE_TEMP_BODY;
 					};
 					pmh0110_i_vph_pwr {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0110_I_VPH_PWR_BODY;
 					};
 					pmih010x_offset_ref {
+						reg = "", "", "'";
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_OFFSET_REF_PROPERTIES;
 					};
 					pmih010x_vref_1p25 {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_VREF_1P25_BODY;
 					};
 					pmih010x_die_temp {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_DIE_TEMP_BODY;
 					};
 					pmih010x_vph_pwr {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_VPH_PWR_BODY;
 					};
 					pmih010x_vbat_sns_qbg {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_VBAT_SNS_QBG_BODY;
 					};
 					pmih010x_iin {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_IIN_BODY;
 					};
 					pmih010x_ichg_fb {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_ICHG_FB_BODY;
 					};
 					pmih010x_chg_temp {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_CHG_TEMP_BODY;
 					};
 					pmih010x_lite_die_temp {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_LITE_DIE_TEMP_BODY;
 					};
 					pmih010x_batt_therm {
 					};
@@ -143,36 +263,72 @@
 					};
 				};
 				lenovo_13: qcom,power-telemetry-device {
+					compatible = "qcom,power-telemetry";
+					status = "okay";
+					interrupts = <0x0 0xa2 0x1 0x1 0x0 0xa1 0x1 0x1>;
+					nvmem = <&lenovo_2 &lenovo_3 &lenovo_4>;
+					nvmem-names = "qpt-config-sdam", "qpt-frac-sdam", "qpt-data-sdam";
 					#powerzone-cells = <0x1>;
+					power-domains = <&CLUSTER_PD2>;
 				};
 				lenovo_5a: qcom,voltage-adj-device {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_QCOM_VOLTAGE_ADJ_DEVICE_BODY;
 				};
 				btl {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_BTL_PROPERTIES;
+					nvmem = <&lenovo_5>;
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_BTL_PROPERTIES_2;
 				};
 				qcom,power-telemetry-data-share-device {
+					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_QCOM_POWER_TELEMETRY_DATA_SHARE_DEVICE_BODY;
 				};
 			};
 			pmh0101@1 {
+				compatible = "qcom,spmi-pmic";
+				reg = <0x1 0x0>;
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				pmic-ecid@100 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMIC_ECID_100_BODY;
+				};
+				lenovo_1e: pmh0101-temp-alarm@a00 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES;
+					reg = "", "", "\n";
+					interrupts = <0x1 0xa 0x0 0x3>;
+					#thermal-sensor-cells = "", "", "", "";
+					io-channels = <&lenovo_6 0x103>;
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES_2;
 				};
 				lenovo_5b: pinctrl@8800 {
+					compatible = "qcom,pmh0101-gpio";
+					reg = <0x8800>;
+					gpio-controller;
 					#gpio-cells = <0x2>;
+					interrupt-controller;
 					#interrupt-cells = <0x2>;
 					lenovo_5c: qtm-therm-default-state {
+					};
+					lenovo_1: pa-therm2-default-state {
 					};
 					lenovo_5d: cam-sensor-1p8-rst0-active-state {
 					};
 					lenovo_5e: cam-sensor-1p8-rst0-suspend-state {
 					};
 					lenovo_5f: pmh0101-bidir-lvl-shifter1-state {
+						pins = "gpio11", "gpio12";
+						function = "normal";
 					};
 					lenovo_60: pmh0101-bidir-lvl-shifter2-state {
+						pins = "gpio13", "gpio14";
+						function = "normal";
 					};
 					lenovo_61: pmh0101-bidir-lvl-shifter3-state {
+						pins = "gpio15", "gpio16";
+						function = "normal";
 					};
 					lenovo_62: pmh0101-bidir-lvl-shifter4-state {
+						pins = "gpio17", "gpio18";
+						function = "normal";
 					};
 					flash_led_ntc {
 						lenovo_38: flash_led_ntc_default {
@@ -188,49 +344,162 @@
 					};
 				};
 				lenovo_63: led-controller {
+					compatible = "qcom,pmh0101-pwm", "qcom,pm8350c-pwm";
 					#address-cells = <0x1>;
 					#size-cells = <0>;
 					#pwm-cells = <0x2>;
+					nvmem = <&lenovo_7 &lenovo_8>;
+					nvmem-names = "lpg_chan_sdam", "lut_sdam";
 					led@1 {
+						reg = <0x1>;
+						color = <0x1>;
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_LED_1_PROPERTIES;
 					};
 					led@2 {
+						reg = <0x2>;
+						color = <0x2>;
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_LED_2_PROPERTIES;
 					};
 					led@3 {
+						reg = <0x3>;
+						color = <0x3>;
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_LED_3_PROPERTIES;
 					};
 				};
 				lenovo_64: led-controller@ee00 {
+					compatible = "qcom,pmh0101-flash-led", "qcom,spmi-flash-led";
+					reg = <0xee00>;
+					lenovo_65: led-0 {
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES;
+						function-enumerator = "", "", "", "";
+						color = <0x6>;
+						led-sources = <0x1 0x4>;
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES_2;
+					};
 					lenovo_66: led-1 {
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES;
+						function-enumerator = <0x1>;
+						color = "", "", "", "";
+						led-sources = <0x2 0x3>;
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES_2;
 					};
 					lenovo_67: led-2 {
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES;
+						function-enumerator = <0x2>;
+						color = <0x4>;
+						led-sources = <0x1 0x2 0x3 0x4>;
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_EE00_LED_0_PROPERTIES_2;
 					};
 				};
 			};
 			lenovo_68: pmh0110@3 {
+				compatible = "qcom,spmi-pmic";
+				reg = <0x3 0x0>;
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				pmic-ecid@100 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0110_3_PMIC_ECID_100_BODY;
+				};
+				lenovo_1f: pmh0110-d-temp-alarm@a00 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES;
+					reg = "", "", "\n";
+					interrupts = <0x3 0xa 0x0 0x3>;
+					#thermal-sensor-cells = "", "", "", "";
+					io-channels = <&lenovo_6 0x303>;
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES_2;
+				};
+				lenovo_47: pinctrl@8800 {
+					compatible = "qcom,pmh0110-gpio";
+					reg = <0x8800>;
+					gpio-controller;
+					#gpio-cells = <0x2>;
+					interrupt-controller;
+					#interrupt-cells = <0x2>;
+					lenovo_123: sde-mdp-vsync-p-1p2-active-state {
+						power-source = <0x2>;
+						function = "paired";
+					};
+					lenovo_124: sde-mdp-vsync-p-1p8-active-state {
+						power-source = <0x1>;
+						function = "paired";
+					};
 				};
 			};
 			lenovo_69: pmh0110@5 {
+				compatible = "qcom,spmi-pmic";
+				reg = <0x5 0x0>;
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				pmic-ecid@100 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0110_5_PMIC_ECID_100_BODY;
+				};
+				lenovo_21: pmh0110-f-temp-alarm@a00 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES;
+					reg = "", "", "\n";
+					interrupts = <0x5 0xa 0x0 0x3>;
+					#thermal-sensor-cells = "", "", "", "";
+					io-channels = <&lenovo_6 0x503>;
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES_2;
+				};
+				lenovo_31: pinctrl@8800 {
+					compatible = "qcom,pmh0110-gpio";
+					reg = <0x8800>;
+					gpio-controller;
+					#gpio-cells = <0x2>;
+					interrupt-controller;
+					#interrupt-cells = <0x2>;
+					eusb2_reset_ctrl {
+					};
 				};
 			};
 			lenovo_6a: pmh0110@6 {
+				compatible = "qcom,spmi-pmic";
+				reg = <0x6 0x0>;
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				pmic-ecid@100 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0110_6_PMIC_ECID_100_BODY;
+				};
+				lenovo_23: pmh0110-g-temp-alarm@a00 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES;
+					reg = "", "", "\n";
+					interrupts = <0x6 0xa 0x0 0x3>;
+					#thermal-sensor-cells = "", "", "", "";
+					io-channels = <&lenovo_6 0x603>;
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES_2;
 				};
 				lenovo_6b: pinctrl@8800 {
+					compatible = "qcom,pmh0110-gpio";
+					reg = <0x8800>;
+					gpio-controller;
 					#gpio-cells = <0x2>;
+					interrupt-controller;
 					#interrupt-cells = <0x2>;
 				};
 			};
 			lenovo_6c: pmh0110@8 {
+				compatible = "qcom,spmi-pmic";
+				reg = <0x8 0x0>;
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				pmic-ecid@100 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0110_8_PMIC_ECID_100_BODY;
+				};
+				lenovo_25: pmh0110-i-temp-alarm@a00 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES;
+					reg = "", "", "\n";
+					interrupts = <0x8 0xa 0x0 0x3>;
+					#thermal-sensor-cells = "", "", "", "";
+					io-channels = <&lenovo_6 0x803>;
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES_2;
+				};
+				lenovo_6d: pinctrl@8800 {
+					compatible = "qcom,pmh0110-gpio";
+					reg = <0x8800>;
+					gpio-controller;
+					#gpio-cells = <0x2>;
+					interrupt-controller;
+					#interrupt-cells = <0x2>;
 				};
 			};
 		};
@@ -239,9 +508,24 @@
 		target = <&spmi1_bus>;
 		__overlay__ {
 			qcom,pmd802x@4 {
+				compatible = "qcom,spmi-pmic";
+				reg = <0x4 0x0>;
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				pmic-ecid@100 {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_PMIC_ECID_100_BODY;
+				};
+				lenovo_27: pmd802x-temp-alarm@a00 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES;
+					reg = "", "", "\n";
+					interrupts = <0x4 0xa 0x0 0x3>;
+					#thermal-sensor-cells = "", "", "", "";
+				};
+				lenovo_70: pinctrl@8800 {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_PINCTRL_8800_PROPERTIES;
+					#gpio-cells = <0x2>;
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_PINCTRL_8800_PROPERTIES_2;
+					#interrupt-cells = <0x2>;
 				};
 				lenovo_71: amoled-ecm@f900 {
 				};
@@ -262,20 +546,27 @@
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				pmic-ecid@100 {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_PMIC_ECID_100_BODY;
 				};
 				lenovo_1d: pmih010x-temp-alarm@a00 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES;
 					reg = "", "", "\n";
 					interrupts = <0x7 0xa 0x0 0x3>;
 					#thermal-sensor-cells = "", "", "", "";
 					io-channels = <&lenovo_6 0x2703>;
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES_2;
 				};
 				lenovo_28: pmih010x-temp-alarm-lite@c00 {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_PMIH010X_TEMP_ALARM_LITE_C00_PROPERTIES;
 					interrupts = <0x7 0xc 0x0 0x3>;
 					#thermal-sensor-cells = "", "", "", "";
 					io-channels = <&lenovo_6 0x2718>;
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES_2;
 				};
 				lenovo_76: pinctrl@8800 {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_PINCTRL_8800_PROPERTIES;
 					#gpio-cells = <0x2>;
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_PINCTRL_8800_PROPERTIES_2;
 					#interrupt-cells = <0x2>;
 					ufs_therm {
 						lenovo_3b: ufs_therm_default {
@@ -333,9 +624,26 @@
 				};
 			};
 			pmh0104@9 {
+				compatible = "qcom,spmi-pmic";
+				reg = "", "", "", "\t", "", "", "";
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				pmic-ecid@100 {
+					LENOVO_CANOE_SPMI1_BUS_PMH0104_9_PMIC_ECID_100_BODY;
+				};
+				lenovo_29: pmh0104-temp-alarm@a00 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES;
+					reg = "", "", "\n";
+					interrupts = <0x9 0xa 0x0 0x3>;
+					#thermal-sensor-cells = "", "", "", "";
+				};
+				lenovo_7b: pinctrl@8800 {
+					compatible = "qcom,pmh0104-gpio";
+					reg = <0x8800>;
+					gpio-controller;
+					#gpio-cells = <0x2>;
+					interrupt-controller;
+					#interrupt-cells = <0x2>;
 				};
 			};
 			qcom,pmr735d@a {
@@ -344,14 +652,18 @@
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				lenovo_7c: pmic-ecid@100 {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMR735D_A_PMIC_ECID_100_BODY;
 				};
 				lenovo_2a: pmr735d-temp-alarm@a00 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES;
 					reg = "", "", "\n";
 					interrupts = <0xa 0xa 0x0 0x3>;
 					#thermal-sensor-cells = "", "", "", "";
 				};
 				lenovo_7d: pinctrl@8800 {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMR735D_A_PINCTRL_8800_PROPERTIES;
 					#gpio-cells = <0x2>;
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_PINCTRL_8800_PROPERTIES_2;
 					#interrupt-cells = <0x2>;
 				};
 			};
@@ -373,8 +685,10 @@
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				pmic-ecid@100 {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PM8010_C_PMIC_ECID_100_BODY;
 				};
 				lenovo_2b: pm8010m-temp-alarm@2400 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES;
 					reg = "", "", "$";
 					interrupts = <0xc 0x24 0x0 0x3>;
 					#thermal-sensor-cells = "", "", "", "";
@@ -386,8 +700,10 @@
 				#address-cells = <0x1>;
 				#size-cells = <0>;
 				pmic-ecid@100 {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PM8010_D_PMIC_ECID_100_BODY;
 				};
 				lenovo_2c: pm8010n-temp-alarm@2400 {
+					LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PMH0101_TEMP_ALARM_A00_PROPERTIES;
 					reg = "", "", "$";
 					interrupts = <0xd 0x24 0x0 0x3>;
 					#thermal-sensor-cells = "", "", "", "";
@@ -404,8 +720,22 @@
 				LENOVO_CANOE_SOC_REBOOT_REASON_PROPERTIES_2;
 			};
 			pmic-pon-log {
+				LENOVO_CANOE_SOC_PMIC_PON_LOG_PROPERTIES;
+				nvmem = <&lenovo_f &lenovo_10>;
+				nvmem-names = "pon_log0", "pon_log1";
+				LENOVO_CANOE_SOC_PMIC_PON_LOG_PROPERTIES_2;
 			};
 			lenovo_82: regulator-ocp-notifer {
+				LENOVO_CANOE_SOC_REGULATOR_OCP_NOTIFER_PROPERTIES;
+				interrupts = <0x0 0x71 0x1 0x1 0x0 0x85 0x1 0x1>;
+				nvmem-cells = <&lenovo_11 &lenovo_12>;
+				nvmem-cell-names = "ocp_log", "alarm_log";
+				LENOVO_CANOE_SOC_REGULATOR_OCP_NOTIFER_PROPERTIES_2;
+				LENOVO_CANOE_SOC_REGULATOR_OCP_NOTIFER_PROPERTIES_3;
+				periph-1cb-supply = <&L11B>;
+				LENOVO_CANOE_SOC_REGULATOR_OCP_NOTIFER_PROPERTIES_4;
+				periph-5c4-supply = <&L4F>;
+				LENOVO_CANOE_SOC_REGULATOR_OCP_NOTIFER_PROPERTIES_5;
 			};
 		};
 	};
@@ -584,20 +914,29 @@
 				};
 			};
 			lenovo_8a: pmh0101_tz {
+				polling-delay-passive = <0x64>;
 				trips {
 					lenovo_8b: trip0 {
+						hysteresis = "", "", "", "";
 					};
 					lenovo_8c: trip1 {
+						hysteresis = "", "", "", "";
 					};
 					lenovo_8d: trip2 {
+						hysteresis = "", "", "", "";
 					};
 				};
 			};
 			lenovo_8e: pmh0110_d_tz {
 				trips {
+					lenovo_20: trip0 {
+						hysteresis = "", "", "", "";
+					};
 					lenovo_8f: trip1 {
+						hysteresis = "", "", "", "";
 					};
 					lenovo_90: trip2 {
+						hysteresis = "", "", "", "";
 					};
 				};
 				cooling-maps {
@@ -606,10 +945,16 @@
 				};
 			};
 			lenovo_91: pmh0110_f_tz {
+				polling-delay-passive = <0x64>;
 				trips {
+					lenovo_22: trip0 {
+						hysteresis = "", "", "", "";
+					};
 					lenovo_92: trip1 {
+						hysteresis = "", "", "", "";
 					};
 					lenovo_93: trip2 {
+						hysteresis = "", "", "", "";
 					};
 				};
 				cooling-maps {
@@ -618,10 +963,16 @@
 				};
 			};
 			lenovo_94: pmh0110_g_tz {
+				polling-delay-passive = <0x64>;
 				trips {
+					lenovo_24: trip0 {
+						hysteresis = "", "", "", "";
+					};
 					lenovo_95: trip1 {
+						hysteresis = "", "", "", "";
 					};
 					lenovo_96: trip2 {
+						hysteresis = "", "", "", "";
 					};
 				};
 				cooling-maps {
@@ -630,10 +981,16 @@
 				};
 			};
 			lenovo_97: pmh0110_i_tz {
+				polling-delay-passive = <0x64>;
 				trips {
+					lenovo_26: trip0 {
+						hysteresis = "", "", "", "";
+					};
 					lenovo_98: trip1 {
+						hysteresis = "", "", "", "";
 					};
 					lenovo_99: trip2 {
+						hysteresis = "", "", "", "";
 					};
 				};
 				cooling-maps {
@@ -644,10 +1001,13 @@
 			lenovo_9a: pmd802x_tz {
 				trips {
 					lenovo_9b: trip0 {
+						hysteresis = "", "", "", "";
 					};
 					lenovo_9c: trip1 {
+						hysteresis = "", "", "", "";
 					};
 					lenovo_9d: trip2 {
+						hysteresis = "", "", "", "";
 					};
 				};
 			};
@@ -668,10 +1028,13 @@
 			lenovo_a2: pmh0104_tz {
 				trips {
 					lenovo_a3: trip0 {
+						hysteresis = "", "", "", "";
 					};
 					lenovo_a4: trip1 {
+						hysteresis = "", "", "", "";
 					};
 					lenovo_a5: trip2 {
+						hysteresis = "", "", "", "";
 					};
 				};
 			};
@@ -974,13 +1337,18 @@
 		target = <&pmic_glink_debug>;
 		__overlay__ {
 			i2c@104 {
+				LENOVO_CANOE_PMIC_GLINK_DEBUG_I2C_104_PROPERTIES;
 				#address-cells = <0x1>;
 				#size-cells = <0>;
+				LENOVO_CANOE_PMIC_GLINK_DEBUG_I2C_104_PROPERTIES_2;
 				smb1501@68 {
+					LENOVO_CANOE_PMIC_GLINK_DEBUG_I2C_104_SMB1501_68_BODY;
 				};
 				smb1501@69 {
+					LENOVO_CANOE_PMIC_GLINK_DEBUG_I2C_104_SMB1501_69_BODY;
 				};
 				cps4061@30 {
+					LENOVO_CANOE_PMIC_GLINK_DEBUG_I2C_104_CPS4061_30_BODY;
 				};
 			};
 		};
@@ -988,11 +1356,14 @@
 	fragment@25 {
 		target = <&pmic_glink_adc>;
 		__overlay__ {
+			LENOVO_CANOE_PMIC_GLINK_ADC_BODY;
 		};
 	};
 	fragment@26 {
 		target = <&L14B>;
 		__overlay__ {
+			regulator-min-microvolt = <0x2dc6c0>;
+			regulator-max-microvolt = <0x2dc6c0>;
 			qcom,init-voltage = <0x2dc6c0>;
 		};
 	};
@@ -1057,6 +1428,19 @@
 		target = <&apps_rsc_drv2>;
 		__overlay__ {
 			rpmh-regulator-l13b-e0 {
+				compatible = "qcom,rpmh-vrm-regulator";
+				qcom,resource-name = "L13B_E0";
+				qcom,regulator-type = "pmic7-ldo";
+				qcom,supported-modes = <0x2 0x3>;
+				qcom,mode-threshold-currents = <0x0 0x2710>;
+				lenovo_b8: regulator-pmh0101-l13 {
+					regulator-name = "pmh0101_l13";
+					qcom,set = <0x3>;
+					regulator-min-microvolt = <0x2dc6c0>;
+					regulator-max-microvolt = <0x2dc6c0>;
+					qcom,init-voltage = <0x2dc6c0>;
+					qcom,init-mode = <0x3>;
+				};
 			};
 		};
 	};
@@ -1071,6 +1455,7 @@
 		target = <&spmi1_bus>;
 		__overlay__ {
 			qcom,pmd802x@4 {
+				status = "disabled";
 			};
 			qcom,pm8010@4 {
 				status = "disabled";
@@ -1087,6 +1472,7 @@
 		target = <&spmi_debug_bus_1>;
 		__overlay__ {
 			pmd802x@4 {
+				status = "disabled";
 			};
 			pm8010@c {
 				status = "disabled";
