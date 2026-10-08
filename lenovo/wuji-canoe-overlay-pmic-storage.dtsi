@@ -695,6 +695,9 @@
 				lenovo_77: eusb2-repeater@fd00 {
 				};
 				lenovo_78: qcom,hv-haptics@f000 {
+					lenovo_79: qcom,hap-swr-slave-reg {
+						LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_QCOM_HAP_SWR_SLAVE_REG_BODY;
+					};
 					effect_0 {
 					};
 					effect_1 {
@@ -1291,6 +1294,8 @@
 					port@0 {
 					};
 					port@1 {
+						lenovo_b6: endpoint {
+						};
 					};
 				};
 			};
@@ -1299,6 +1304,8 @@
 					port@0 {
 					};
 					port@1 {
+						lenovo_b7: endpoint {
+						};
 					};
 				};
 			};

@@ -80,6 +80,7 @@
 		target = <&soc>;
 		__overlay__ {
 			lenovo_cc: qcom,cnss-peach@b0000000 {
+				qcom,wlan-ramdump-dynamic = "", "x", "";
 			};
 			lenovo_cd: qcom,cnss-vendor-wlan-wonder {
 			};
@@ -155,6 +156,8 @@
 		target = <&swr4>;
 		__overlay__ {
 			lenovo_da: btswr-slave {
+				reg = <0x2 0x8170220>;
+				compatible = "qcom,btfmswr_slave";
 			};
 		};
 	};
