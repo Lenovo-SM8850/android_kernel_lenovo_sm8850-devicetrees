@@ -122,8 +122,13 @@
 					interrupt-controller;
 					#interrupt-cells = <0x2>;
 					lenovo_55: lcd-bl-pwm-default-state {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_LCD_BL_PWM_DEFAULT_STATE_PROPERTIES;
+						function = "func3";
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_LCD_BL_PWM_DEFAULT_STATE_PROPERTIES_2;
+						power-source = "", "", "", "";
 					};
 					lenovo_56: xoagg-therm-default-state {
+						bias-high-impedance;
 					};
 					lcm_therm {
 						lenovo_3f: lcm_therm_default {
@@ -332,6 +337,7 @@
 					};
 					flash_led_ntc {
 						lenovo_38: flash_led_ntc_default {
+							bias-high-impedance;
 						};
 					};
 					quiet_therm {
@@ -417,11 +423,69 @@
 					#interrupt-cells = <0x2>;
 					lenovo_123: sde-mdp-vsync-p-1p2-active-state {
 						power-source = <0x2>;
+						LENOVO_CANOE_SPMI0_BUS_PMH0110_3_PINCTRL_8800_SDE_MDP_VSYNC_P_1P2_ACTIVE_STATE_PROPERTIES;
 						function = "paired";
+						LENOVO_CANOE_SPMI0_BUS_PMH0110_3_PINCTRL_8800_SDE_MDP_VSYNC_P_1P2_ACTIVE_STATE_PROPERTIES_2;
 					};
 					lenovo_124: sde-mdp-vsync-p-1p8-active-state {
 						power-source = <0x1>;
+						LENOVO_CANOE_SPMI0_BUS_PMH0110_3_PINCTRL_8800_SDE_MDP_VSYNC_P_1P8_ACTIVE_STATE_PROPERTIES;
 						function = "paired";
+						LENOVO_CANOE_SPMI0_BUS_PMH0110_3_PINCTRL_8800_SDE_MDP_VSYNC_P_1P8_ACTIVE_STATE_PROPERTIES_2;
+					};
+					lenovo_100: sde_vo4_set_active {
+						power-source = <0x1>;
+						bias-disable;
+						output-high;
+						output-enable;
+						input-disable;
+						qcom,drive-strength = <0x2>;
+						function = "normal";
+						pins = "gpio7";
+					};
+					lenovo_101: sde_vo4_set_sleep {
+						output-low;
+						output-enable;
+						input-disable;
+						qcom,drive-strength = <0x2>;
+						function = "normal";
+						pins = "gpio7";
+					};
+					lenovo_102: sde_oled_nreset_active {
+						power-source = <0x1>;
+						bias-disable;
+						output-high;
+						output-enable;
+						input-disable;
+						qcom,drive-strength = <0x2>;
+						function = "normal";
+						pins = "gpio13";
+					};
+					lenovo_103: sde_oled_nreset_sleep {
+						output-low;
+						output-enable;
+						input-disable;
+						qcom,drive-strength = <0x2>;
+						function = "normal";
+						pins = "gpio13";
+					};
+					lenovo_104: sde_vo4_en_active {
+						power-source = <0x1>;
+						bias-disable;
+						output-high;
+						output-enable;
+						input-disable;
+						qcom,drive-strength = <0x2>;
+						function = "normal";
+						pins = "gpio14";
+					};
+					lenovo_105: sde_vo4_en_sleep {
+						output-low;
+						output-enable;
+						input-disable;
+						qcom,drive-strength = <0x2>;
+						function = "normal";
+						pins = "gpio14";
 					};
 				};
 			};
@@ -450,6 +514,18 @@
 					#interrupt-cells = <0x2>;
 					eusb2_reset_ctrl {
 					};
+					lenovo_125: sde-disp0-rst-1p2-active-state {
+						power-source = <0x2>;
+						LENOVO_CANOE_SPMI0_BUS_PMH0110_3_PINCTRL_8800_SDE_MDP_VSYNC_P_1P8_ACTIVE_STATE_PROPERTIES;
+						function = "paired";
+						LENOVO_CANOE_SPMI0_BUS_PMH0110_3_PINCTRL_8800_SDE_MDP_VSYNC_P_1P2_ACTIVE_STATE_PROPERTIES_2;
+					};
+					lenovo_fd: sde-disp0-rst-1p8-active-state {
+						power-source = <0x1>;
+						LENOVO_CANOE_SPMI0_BUS_PMH0110_3_PINCTRL_8800_SDE_MDP_VSYNC_P_1P2_ACTIVE_STATE_PROPERTIES;
+						function = "paired";
+						LENOVO_CANOE_SPMI0_BUS_PMH0110_3_PINCTRL_8800_SDE_MDP_VSYNC_P_1P8_ACTIVE_STATE_PROPERTIES_2;
+					};
 				};
 			};
 			lenovo_6a: pmh0110@6 {
@@ -475,6 +551,9 @@
 					#gpio-cells = <0x2>;
 					interrupt-controller;
 					#interrupt-cells = <0x2>;
+					lenovo_e0: cam_ldo_en_gpio {
+						bias-disable;
+					};
 				};
 			};
 			lenovo_6c: pmh0110@8 {
@@ -500,6 +579,12 @@
 					#gpio-cells = <0x2>;
 					interrupt-controller;
 					#interrupt-cells = <0x2>;
+					lenovo_34: touch_avdd_active {
+						bias-disable;
+					};
+					lenovo_35: touch_avdd_sleep {
+						bias-disable;
+					};
 				};
 			};
 		};
@@ -526,17 +611,39 @@
 					#gpio-cells = <0x2>;
 					LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_PINCTRL_8800_PROPERTIES_2;
 					#interrupt-cells = <0x2>;
+					lenovo_10f: sde_disp0_vdd_active {
+						qcom,drive-strength = <0x2>;
+						power-source = <0x2>;
+						LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_PINCTRL_8800_SDE_DISP0_VDD_ACTIVE_PROPERTIES;
+						function = "normal";
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PINCTRL_8800_QTM_THERM_DEFAULT_STATE_PROPERTIES;
+					};
 				};
 				lenovo_71: amoled-ecm@f900 {
+					compatible = "qcom,amoled-ecm";
+					reg = <0xf900>;
+					interrupt-names = "ecm-sdam0", "ecm-sdam1", "ecm-sdam2";
+					nvmem-names = "amoled-ecm-sdam0", "amoled-ecm-sdam1", "amoled-ecm-sdam2";
+					nvmem = <&lenovo_9 &lenovo_a &lenovo_b>;
+					interrupt-parent = <&spmi0_bus>;
+					interrupts = <0x0 0xaa 0x1 0x1 0x0 0xab 0x1 0x1 0x0 0xac 0x1 0x1>;
 				};
 				lenovo_72: qcom-amoled {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_QCOM_AMOLED_PROPERTIES;
 					#address-cells = <0x1>;
 					#size-cells = <0>;
+					nvmem-cells = <&lenovo_c>;
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_QCOM_AMOLED_PROPERTIES_2;
 					lenovo_73: ibb@f800 {
+						LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_QCOM_AMOLED_IBB_F800_PROPERTIES;
+						regulator-min-microvolt = <0xc3500>;
+						LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_QCOM_AMOLED_IBB_F800_PROPERTIES_2;
 					};
 					lenovo_74: elvdd@f900 {
+						LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_QCOM_AMOLED_ELVDD_F900_BODY;
 					};
 					lenovo_75: oledb@fa00 {
+						LENOVO_CANOE_SPMI1_BUS_QCOM_PMD802X_4_QCOM_AMOLED_OLEDB_FA00_BODY;
 					};
 				};
 			};
@@ -644,6 +751,9 @@
 					#gpio-cells = <0x2>;
 					interrupt-controller;
 					#interrupt-cells = <0x2>;
+					lenovo_d6: bt_uwb_en {
+						bias-disable;
+					};
 				};
 			};
 			qcom,pmr735d@a {
@@ -1267,6 +1377,15 @@
 					};
 					shutdown-trip {
 					};
+					lenovo_42: display-test-config1 {
+						LENOVO_CANOE_THERMAL_ZONES_XO_THERM_TRIPS_ACTIVE_CONFIG0_BODY;
+					};
+					lenovo_43: display-test-config2 {
+						LENOVO_CANOE_THERMAL_ZONES_XO_THERM_TRIPS_ACTIVE_CONFIG0_BODY;
+					};
+					lenovo_44: display-test-config3 {
+						LENOVO_CANOE_THERMAL_ZONES_XO_THERM_TRIPS_ACTIVE_CONFIG0_BODY;
+					};
 				};
 				cooling-maps {
 					therm_cdev0 {
@@ -1274,10 +1393,16 @@
 					therm_cdev1 {
 					};
 					display_cdev1 {
+						trip = <&lenovo_42>;
+						cooling-device = <&display_fps 0x1 0x1>;
 					};
 					display_cdev2 {
+						trip = <&lenovo_43>;
+						cooling-device = <&display_fps 0x2 0x2>;
 					};
 					display_cdev3 {
+						trip = <&lenovo_44>;
+						cooling-device = <&display_fps 0x3 0x3>;
 					};
 				};
 			};

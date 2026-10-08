@@ -10,6 +10,7 @@
 						pins = "gpio75";
 					};
 					config {
+						bias-pull-down;
 						drive-strength = <0x2>;
 						pins = "gpio75";
 					};
@@ -18,6 +19,7 @@
 					mux {
 					};
 					config {
+						bias-pull-down;
 					};
 				};
 				lenovo_bb: nfc_enable_active {
@@ -26,6 +28,7 @@
 						pins = "gpio34", "gpio35";
 					};
 					config {
+						bias-disable;
 						drive-strength = <0x2>;
 						pins = "gpio34", "gpio35";
 					};
@@ -34,6 +37,7 @@
 					mux {
 					};
 					config {
+						bias-disable;
 					};
 				};
 			};
@@ -43,6 +47,27 @@
 		target = <&tlmm>;
 		__overlay__ {
 			cnss_pins {
+				lenovo_c2: cnss_wlan_en_active {
+					mux {
+					};
+					config {
+						bias-pull-up;
+					};
+				};
+				lenovo_c3: cnss_wlan_en_sleep {
+					mux {
+					};
+					config {
+						bias-pull-down;
+					};
+				};
+				lenovo_c6: cnss_host_sol_default {
+					mux {
+					};
+					config {
+						bias-pull-down;
+					};
+				};
 			};
 		};
 	};
