@@ -6589,6 +6589,9 @@
 		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_128: qcom,mdss_dsi_wuji_rm693a0_tianma_dvt2_cmd {
+				lenovo,hardware-info-name = "dsi_wuji_rm693a0_tianma_dvt2_cmd";
+				lenovo,power-delay-us = <2000 2100 2000 2100 2000 2100 2000 2100 1000 1100 2000 2100 1000 1100 1000 1100 2000 2100 2000 2100>;
+				lenovo,oled-power-sequence;
 				qcom,platform-te-gpio = <&tlmm 0x56 0x0>;
 				qcom,platform-reset-gpio = <&lenovo_31 0xa 0x0>;
 				qcom,mdss-dsi-bl-inverted-dbv;
@@ -6830,6 +6833,9 @@
 		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_129: qcom,mdss_dsi_wuji_rm693a0_tianma_dsc_cmd {
+				lenovo,hardware-info-name = "dsi_wuji_rm693a0_tianma_dsc_cmd";
+				lenovo,power-delay-us = <2000 2100 2000 2100 2000 2100 2000 2100 1000 1100 2000 2100 1000 1100 1000 1100 2000 2100 2000 2100>;
+				lenovo,oled-power-sequence;
 				qcom,platform-te-gpio = <&tlmm 0x56 0x0>;
 				qcom,platform-reset-gpio = <&lenovo_31 0xa 0x0>;
 				qcom,mdss-dsi-bl-inverted-dbv;
