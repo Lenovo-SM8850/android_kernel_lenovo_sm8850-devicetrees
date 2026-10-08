@@ -134,10 +134,13 @@
 						power-source = "", "", "", "";
 					};
 					lenovo_56: xoagg-therm-default-state {
+						pins = "gpio7";
+						function = "normal";
 						bias-high-impedance;
 					};
 					lcm_therm {
 						lenovo_3f: lcm_therm_default {
+							LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_LCM_THERM_LCM_THERM_DEFAULT_BODY;
 						};
 					};
 					lenovo_e5: cam_sensor_mclk0_1p8_active {
@@ -199,8 +202,16 @@
 						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMK8850_DIE_TEMP_PROPERTIES;
 					};
 					pmk8850_xo_therm {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMK8850_XO_THERM_PROPERTIES;
+						qcom,adc-tm-type = <0x1>;
 					};
 					lenovo_58: pmk8850_xoagg_therm {
+						reg = <0x4b>;
+						label = "pmk8850_xoagg_therm";
+						qcom,ratiometric;
+						qcom,hw-settle-time = <0xc8>;
+						qcom,adc-tm-type = <0x1>;
+						status = "disabled";
 					};
 					pmh0101_offset_ref {
 						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_OFFSET_REF_BODY;
@@ -215,6 +226,9 @@
 						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_VPH_PWR_BODY;
 					};
 					lenovo_59: pmh0101_qtm_therm {
+						status = "okay";
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_QTM_THERM_PROPERTIES;
+						qcom,adc-tm-type = <0x1>;
 					};
 					pmh0110_d_die_temp {
 						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0110_D_DIE_TEMP_BODY;
@@ -269,14 +283,24 @@
 						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_LITE_DIE_TEMP_BODY;
 					};
 					pmih010x_batt_therm {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_BATT_THERM_PROPERTIES;
+						qcom,adc-tm-type = <0x1>;
 					};
 					pmih010x_usb_therm {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_USB_THERM_PROPERTIES;
+						qcom,adc-tm-type = <0x1>;
 					};
 					pmih010x_batt_therm2 {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_BATT_THERM2_PROPERTIES;
+						qcom,adc-tm-type = <0x1>;
 					};
 					pmih010x_wls_therm {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_WLS_THERM_PROPERTIES;
+						qcom,adc-tm-type = <0x1>;
 					};
 					pmh0101_skin_therm {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_SKIN_THERM_PROPERTIES;
+						qcom,adc-tm-type = <0x1>;
 					};
 					pmh0101_rear_cam_ntc {
 						reg = <0x145>;
@@ -284,8 +308,13 @@
 						qcom,adc-tm-type = <0x1>;
 					};
 					pmh0101_wlan_therm {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_WLAN_THERM_PROPERTIES;
+						qcom,adc-tm-type = <0x1>;
 					};
 					pmh0101_usb2_conn_therm {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_USB2_CONN_THERM_PROPERTIES;
+						qcom,pre-scaling = <0x1 0x1>;
+						qcom,adc-tm-type = <0x1>;
 					};
 					pmh0101_flash_led_ntc {
 						reg = <0x14a>;
@@ -294,8 +323,15 @@
 						qcom,adc-tm-type = <0x1>;
 					};
 					pmh0101_quiet_therm {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_QUIET_THERM_PROPERTIES;
+						qcom,pre-scaling = <0x1 0x1>;
+						qcom,adc-tm-type = <0x1>;
 					};
 					pmih010x_ufs_therm {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_UFS_THERM_PROPERTIES;
+						qcom,pre-scaling = <0x1 0x1>;
+						qcom,adc-tm-type = <0x1>;
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_UFS_THERM_PROPERTIES_2;
 					};
 					pmih010x_fcam_ntc {
 						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_FCAM_NTC_PROPERTIES;
@@ -304,6 +340,10 @@
 						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_UFS_THERM_PROPERTIES_2;
 					};
 					pmk8850_lcm_therm {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMK8850_LCM_THERM_PROPERTIES;
+						qcom,pre-scaling = <0x1 0x1>;
+						qcom,adc-tm-type = <0x1>;
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_UFS_THERM_PROPERTIES_2;
 					};
 				};
 				lenovo_13: qcom,power-telemetry-device {
@@ -351,9 +391,13 @@
 					interrupt-controller;
 					#interrupt-cells = <0x2>;
 					lenovo_5c: qtm-therm-default-state {
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PINCTRL_8800_QTM_THERM_DEFAULT_STATE_PROPERTIES;
+						function = "normal";
 						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 					};
 					lenovo_1: pa-therm2-default-state {
+						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PINCTRL_8800_PA_THERM2_DEFAULT_STATE_PROPERTIES;
+						function = "normal";
 						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 					};
 					lenovo_5d: cam-sensor-1p8-rst0-active-state {
@@ -401,10 +445,12 @@
 					};
 					quiet_therm {
 						lenovo_39: quiet_therm_default {
+							LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PINCTRL_8800_QUIET_THERM_QUIET_THERM_DEFAULT_BODY;
 						};
 					};
 					fast_chg_therm {
 						lenovo_3a: fast_chg_therm_default {
+							LENOVO_CANOE_SPMI0_BUS_PMH0101_1_PINCTRL_8800_FAST_CHG_THERM_FAST_CHG_THERM_DEFAULT_BODY;
 						};
 					};
 				};
@@ -430,6 +476,14 @@
 						color = <0x3>;
 						LENOVO_CANOE_SPMI0_BUS_PMH0101_1_LED_CONTROLLER_LED_3_PROPERTIES;
 					};
+				};
+				lenovo_19: bcl@4700 {
+					compatible = "qcom,pmh0101-bcl-v5";
+					reg = <0x4700 0x100>;
+					interrupts = <0x1 0x47 0x0 0x0 0x1 0x47 0x1 0x0 0x1 0x47 0x2 0x0>;
+					interrupt-names = "bcl-lvl0", "bcl-lvl1", "bcl-lvl2";
+					qcom,pmic7-threshold;
+					#thermal-sensor-cells = <0x1>;
 				};
 				lenovo_64: led-controller@ee00 {
 					compatible = "qcom,pmh0101-flash-led", "qcom,spmi-flash-led";
@@ -783,6 +837,7 @@
 					#interrupt-cells = <0x2>;
 					ufs_therm {
 						lenovo_3b: ufs_therm_default {
+							LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_PINCTRL_8800_UFS_THERM_UFS_THERM_DEFAULT_BODY;
 						};
 					};
 					fcam_ntc {
@@ -792,10 +847,12 @@
 					};
 					top_chg_therm {
 						lenovo_3d: top_chg_therm_default {
+							LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_PINCTRL_8800_TOP_CHG_THERM_TOP_CHG_THERM_DEFAULT_BODY;
 						};
 					};
 					batt2_pack_therm {
 						lenovo_3e: batt2_pack_therm_default {
+							LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_PINCTRL_8800_BATT2_PACK_THERM_BATT2_PACK_THERM_DEFAULT_BODY;
 						};
 					};
 				};
@@ -915,8 +972,26 @@
 						LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_QCOM_HV_HAPTICS_F000_EFFECT_1_PROPERTIES_2;
 					};
 				};
-				lenovo_7a: bcl@4900 {
+				lenovo_15: bcl@4700 {
+					compatible = "qcom,bcl-v5";
+					reg = <0x4700 0x100>;
+					interrupts = <0x7 0x47 0x0 0x0 0x7 0x47 0x1 0x0 0x7 0x47 0x2 0x0>;
+					interrupt-names = "bcl-lvl0", "bcl-lvl1", "bcl-lvl2";
+					qcom,pmic7-threshold;
 					#thermal-sensor-cells = <0x1>;
+				};
+				lenovo_7a: bcl@4900 {
+					compatible = "qcom,bcl-v5";
+					reg = <0x4900 0x100>;
+					interrupts = <0x7 0x49 0x0 0x0 0x7 0x49 0x1 0x0 0x7 0x49 0x2 0x0>;
+					interrupt-names = "bcl-lvl0", "bcl-lvl1", "bcl-lvl2";
+					qcom,pmic7-threshold;
+					#thermal-sensor-cells = <0x1>;
+					status = "disabled";
+				};
+				lenovo_14: bcl-soc {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_BCL_SOC_PROPERTIES;
+					#thermal-sensor-cells = "", "", "", "";
 				};
 			};
 			pmh0104@9 {
@@ -1114,278 +1189,465 @@
 		target = <&thermal_zones>;
 		__overlay__ {
 			socd {
+				LENOVO_CANOE_THERMAL_ZONES_SOCD_PROPERTIES;
+				thermal-sensors = <&lenovo_14>;
 				trips {
 					thermal-engine-trip {
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					thermal-hal-trip {
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_HAL_TRIP_PROPERTIES;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_83: socd-trip {
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_HAL_TRIP_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 				};
 				cooling-maps {
 				};
 			};
 			pmih010x-ibat-lvl0 {
+				thermal-sensors = <&lenovo_15 0x0>;
 				trips {
 					lenovo_84: ibat-lvl0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_IBAT_LVL0_TRIPS_IBAT_LVL0_BODY;
 					};
 				};
 			};
 			pmih010x-ibat-lvl1 {
+				thermal-sensors = <&lenovo_15 0x1>;
 				trips {
 					lenovo_85: ibat-lvl1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_IBAT_LVL1_TRIPS_IBAT_LVL1_BODY;
 					};
 				};
 			};
 			pmih010x-bcl-lvl0 {
+				polling-delay-passive = <0x64>;
+				thermal-sensors = <&lenovo_15 0x5>;
 				trips {
 					thermal-engine-trip {
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					thermal-hal-trip {
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
+					};
+					lenovo_16: b-bcl-lvl0 {
+						temperature = <0x1>;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 				};
 				cooling-maps {
 					lbat_lvl0 {
+						trip = <&lenovo_16>;
+						cooling-device = <&modem_bcl_mtpl_dsc 0x0 0x1 &modem_bcl 0x0 0x1 &msm_gpu 0x0 0x1>;
 					};
 				};
 			};
 			pmih010x-bcl-lvl1 {
+				polling-delay-passive = <0x64>;
+				thermal-sensors = <&lenovo_15 0x6>;
 				trips {
 					thermal-engine-trip {
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					thermal-hal-trip {
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
+					};
+					lenovo_17: b-bcl-lvl1 {
+						temperature = <0x1>;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 				};
 				cooling-maps {
 					lbat_lvl1 {
+						trip = <&lenovo_17>;
+						cooling-device = <&modem_bcl_mtpl_dsc 0x0 0x2 &modem_bcl 0x0 0x2 &msm_gpu 0x0 0x2>;
 					};
 				};
 			};
 			pmih010x-bcl-lvl2 {
+				polling-delay-passive = <0x64>;
+				thermal-sensors = <&lenovo_15 0x7>;
 				trips {
 					thermal-engine-trip {
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					thermal-hal-trip {
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
+					};
+					lenovo_18: b-bcl-lvl2 {
+						temperature = <0x1>;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 				};
 				cooling-maps {
 					lbat_gpu2 {
+						trip = <&lenovo_18>;
+						cooling-device = <&msm_gpu 0x0 0x3>;
 					};
 				};
 			};
 			pmh0101-bcl-lvl0 {
+				polling-delay-passive = <0x64>;
+				thermal-sensors = <&lenovo_19 0x5>;
 				trips {
+					lenovo_1a: bcl-lvl0 {
+						temperature = <0x1>;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
+					};
 				};
 				cooling-maps {
 					vph_lvl0 {
+						trip = <&lenovo_1a>;
+						cooling-device = <&modem_bcl 0x0 0x1 &msm_gpu 0x0 0x1>;
 					};
 				};
 			};
 			pmh0101-bcl-lvl1 {
+				LENOVO_CANOE_THERMAL_ZONES_SOCD_PROPERTIES;
+				thermal-sensors = <&lenovo_19 0x6>;
 				trips {
+					lenovo_1b: bcl-lvl1 {
+						temperature = <0x1>;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
+					};
 				};
 				cooling-maps {
 					vph_lvl1 {
+						trip = <&lenovo_1b>;
+						cooling-device = <&modem_bcl 0x0 0x2 &msm_gpu 0x0 0x2>;
 					};
 				};
 			};
 			pmh0101-bcl-lvl2 {
+				LENOVO_CANOE_THERMAL_ZONES_SOCD_PROPERTIES;
+				thermal-sensors = <&lenovo_19 0x7>;
 				trips {
+					lenovo_1c: bcl-lvl2 {
+						temperature = <0x1>;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
+					};
 				};
 				cooling-maps {
 					vph_gpu2 {
+						trip = <&lenovo_1c>;
+						cooling-device = <&msm_gpu 0x0 0x3>;
 					};
 				};
 			};
 			lenovo_86: pmih010x_tz {
 				polling-delay-passive = <0x64>;
+				thermal-sensors = <&lenovo_1d>;
 				trips {
 					lenovo_87: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_88: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_89: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 			};
 			lenovo_8a: pmh0101_tz {
 				polling-delay-passive = <0x64>;
+				thermal-sensors = <&lenovo_1e>;
 				trips {
 					lenovo_8b: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_8c: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_8d: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 			};
 			lenovo_8e: pmh0110_d_tz {
+				LENOVO_CANOE_THERMAL_ZONES_SOCD_PROPERTIES;
+				thermal-sensors = <&lenovo_1f>;
 				trips {
 					lenovo_20: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_8f: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_90: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 				cooling-maps {
 					d_hvx {
+						trip = <&lenovo_20>;
+						cooling-device = <&cdsp_sw_hvx 0x5 0xffffffff &modem_lte_dsc 0xff 0xff &modem_nr_dsc 0xff 0xff>;
 					};
 				};
 			};
 			lenovo_91: pmh0110_f_tz {
 				polling-delay-passive = <0x64>;
+				thermal-sensors = <&lenovo_21>;
 				trips {
 					lenovo_22: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_92: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_93: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 				cooling-maps {
 					f_gpu {
+						trip = <&lenovo_22>;
+						cooling-device = <&msm_gpu 0x5 0xffffffff>;
 					};
 				};
 			};
 			lenovo_94: pmh0110_g_tz {
 				polling-delay-passive = <0x64>;
+				thermal-sensors = <&lenovo_23>;
 				trips {
 					lenovo_24: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_95: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_96: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 				cooling-maps {
 					g_apc {
+						trip = <&lenovo_24>;
+						cooling-device = <&APC0_MX_CX_PAUSE 0x1 0x1>;
 					};
 				};
 			};
 			lenovo_97: pmh0110_i_tz {
 				polling-delay-passive = <0x64>;
+				thermal-sensors = <&lenovo_25>;
 				trips {
 					lenovo_26: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_98: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_99: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 				cooling-maps {
 					i_apc {
+						trip = <&lenovo_26>;
+						cooling-device = <&APC1_MX_CX_PAUSE 0x1 0x1>;
 					};
 				};
 			};
 			lenovo_9a: pmd802x_tz {
+				LENOVO_CANOE_THERMAL_ZONES_SOCD_PROPERTIES;
+				thermal-sensors = <&lenovo_27>;
 				trips {
 					lenovo_9b: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_9c: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_9d: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 			};
 			lenovo_9e: pmih010x_lite_tz {
 				polling-delay-passive = <0x64>;
+				thermal-sensors = <&lenovo_28>;
 				trips {
 					lenovo_9f: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_LITE_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_a0: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_LITE_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_a1: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 			};
 			lenovo_a2: pmh0104_tz {
+				LENOVO_CANOE_THERMAL_ZONES_SOCD_PROPERTIES;
+				thermal-sensors = <&lenovo_29>;
 				trips {
 					lenovo_a3: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_a4: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_a5: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 			};
 			lenovo_a6: pmr735d_tz {
 				polling-delay-passive = <0x64>;
+				thermal-sensors = <&lenovo_2a>;
 				trips {
 					lenovo_a7: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_a8: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_a9: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 			};
 			lenovo_aa: pm8010m_tz {
+				LENOVO_CANOE_THERMAL_ZONES_SOCD_PROPERTIES;
+				thermal-sensors = <&lenovo_2b>;
 				trips {
 					lenovo_ab: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_ac: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_ad: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 			};
 			lenovo_ae: pm8010n_tz {
+				LENOVO_CANOE_THERMAL_ZONES_SOCD_PROPERTIES;
+				thermal-sensors = <&lenovo_2c>;
 				trips {
 					lenovo_af: trip0 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP0_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_SOCD_TRIPS_THERMAL_ENGINE_TRIP_PROPERTIES_2;
 					};
 					lenovo_b0: trip1 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_b1: trip2 {
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES;
 						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP2_PROPERTIES_2;
 					};
 				};
 			};
 			vbat {
 				polling-delay-passive = "", "", "", "";
 				polling-delay = "", "", "", "";
+				thermal-sensors = <&lenovo_15 0x2>;
 				trips {
 					lenovo_b2: vbat-lvl0 {
+						LENOVO_CANOE_THERMAL_ZONES_VBAT_TRIPS_VBAT_LVL0_BODY;
 					};
 					lenovo_b3: vbat-lvl1 {
+						LENOVO_CANOE_THERMAL_ZONES_VBAT_TRIPS_VBAT_LVL1_BODY;
 					};
 					lenovo_b4: vbat-lvl2 {
+						LENOVO_CANOE_THERMAL_ZONES_VBAT_TRIPS_VBAT_LVL2_BODY;
 					};
 				};
 			};
@@ -1570,12 +1832,24 @@
 			pinctrl-names = "default";
 			pinctrl-0 = <&lenovo_38 &lenovo_39 &lenovo_3a &lenovo_3b &lenovo_3c &lenovo_3d &lenovo_3e &lenovo_3f>;
 			xo-therm {
+				thermal-sensors = <&lenovo_6 0x44>;
 				trips {
 					active-config0 {
+						LENOVO_CANOE_THERMAL_ZONES_XO_THERM_TRIPS_ACTIVE_CONFIG0_BODY;
 					};
 					active-config1 {
+						LENOVO_CANOE_THERMAL_ZONES_XO_THERM_TRIPS_ACTIVE_CONFIG0_BODY;
+					};
+					lenovo_40: trip-config0 {
+						LENOVO_CANOE_THERMAL_ZONES_XO_THERM_TRIPS_TRIP_CONFIG0_BODY;
+					};
+					lenovo_41: trip-config1 {
+						LENOVO_CANOE_THERMAL_ZONES_XO_THERM_TRIPS_TRIP_CONFIG1_BODY;
 					};
 					shutdown-trip {
+						LENOVO_CANOE_THERMAL_ZONES_XO_THERM_TRIPS_SHUTDOWN_TRIP_PROPERTIES;
+						hysteresis = "", "", "", "";
+						LENOVO_CANOE_THERMAL_ZONES_PMIH010X_TZ_TRIPS_TRIP1_PROPERTIES_2;
 					};
 					lenovo_42: display-test-config1 {
 						LENOVO_CANOE_THERMAL_ZONES_XO_THERM_TRIPS_ACTIVE_CONFIG0_BODY;
@@ -1589,8 +1863,12 @@
 				};
 				cooling-maps {
 					therm_cdev0 {
+						trip = <&lenovo_40>;
+						cooling-device = <&APC1_MX_CX_PAUSE 0x1 0x1 &APC0_MX_CX_PAUSE 0x1 0x1 &cdsp_sw 0x5 0xffffffff &msm_gpu 0x5 0xffffffff>;
 					};
 					therm_cdev1 {
+						trip = <&lenovo_41>;
+						cooling-device = <&cpu3_hotplug 0x1 0x1 &cpu4_hotplug 0x1 0x1 &cpu5_hotplug 0x1 0x1 &cpu6_hotplug 0x1 0x1 &cpu7_hotplug 0x1 0x1 &modem_lte_dsc 0xff 0xff &modem_nr_scg_dsc 0xff 0xff>;
 					};
 					display_cdev1 {
 						trip = <&lenovo_42>;
@@ -1607,7 +1885,9 @@
 				};
 			};
 			ap-therm {
+				thermal-sensors = <&lenovo_6 0x144>;
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_AP_THERM_TRIPS_BODY;
 				};
 			};
 			rear-cam-ntc {
@@ -1617,36 +1897,45 @@
 				};
 			};
 			wlan-therm {
+				thermal-sensors = <&lenovo_6 0x146>;
 				trips {
 					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			fast-chg-therm {
+				thermal-sensors = <&lenovo_6 0x14b>;
 				trips {
 					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			top-chg-therm {
+				thermal-sensors = <&lenovo_6 0x274d>;
 				trips {
 					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			batt-pack-therm {
+				thermal-sensors = <&lenovo_6 0x2744>;
 				trips {
 					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			usb1-conn-therm {
+				thermal-sensors = <&lenovo_6 0x2747>;
 				trips {
 					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			batt2-pack-therm {
+				thermal-sensors = <&lenovo_6 0x274c>;
 				trips {
 					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			usb2-conn-therm {
+				polling-delay-passive = "", "", "", "";
+				polling-delay = "", "", "", "";
+				thermal-sensors = <&lenovo_6 0x148>;
 				trips {
 					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
@@ -1658,11 +1947,17 @@
 				};
 			};
 			quiet-therm {
+				polling-delay-passive = "", "", "", "";
+				polling-delay = "", "", "", "";
+				thermal-sensors = <&lenovo_6 0x14c>;
 				trips {
 					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			ufs-therm {
+				polling-delay-passive = "", "", "", "";
+				polling-delay = "", "", "", "";
+				thermal-sensors = <&lenovo_6 0x274b>;
 				trips {
 					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
@@ -1676,6 +1971,9 @@
 				};
 			};
 			lcm-thermal {
+				polling-delay-passive = "", "", "", "";
+				polling-delay = "", "", "", "";
+				thermal-sensors = <&lenovo_6 0x47>;
 				trips {
 					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};

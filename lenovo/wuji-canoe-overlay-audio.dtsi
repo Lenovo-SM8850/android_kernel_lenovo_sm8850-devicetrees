@@ -25,6 +25,7 @@
 				clocks = <&lenovo_288 0x0>;
 				clock-names = "rx_mclk2_2x_clk";
 				qcom,default-clk-id = <0x5>;
+				qcom,rx-bcl-pmic-params = [00 03 48];
 				qcom,rx-swr-gpios = <&lenovo_287>;
 				compatible = "qcom,lpass-cdc-rx-macro";
 				lenovo_32c: rx_swr_master {
