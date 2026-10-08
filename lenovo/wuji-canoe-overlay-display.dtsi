@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0
 // Canoe panel and display fragments.
 	lenovo_245: fragment@75 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 		};
 	};
 	lenovo_246: fragment@77 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_130: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_sl {
 				lenovo_131: qcom,mdss-dsi-display-timings {
@@ -15,6 +17,7 @@
 		};
 	};
 	lenovo_247: fragment@79 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_133: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_cphy {
 				lenovo_134: qcom,mdss-dsi-display-timings {
@@ -29,6 +32,7 @@
 		};
 	};
 	lenovo_248: fragment@81 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_138: qcom,mdss_dsi_nt37801_wqhd_plus_vid {
 				lenovo_139: qcom,mdss-dsi-display-timings {
@@ -39,6 +43,7 @@
 		};
 	};
 	lenovo_249: fragment@83 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_13b: qcom,mdss_dsi_nt37801_wqhd_plus_vid_sl {
 				qcom,panel-supply-entries {
@@ -57,6 +62,7 @@
 		};
 	};
 	lenovo_24a: fragment@85 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_13e: qcom,mdss_dsi_nt37801_wqhd_plus_vid_cphy {
 				lenovo_13f: qcom,mdss-dsi-display-timings {
@@ -67,6 +73,7 @@
 		};
 	};
 	lenovo_24b: fragment@87 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_141: qcom,mdss_dsi_nt37801_amoled_dsc_10b_cmd {
 				lenovo_142: qcom,mdss-dsi-display-timings {
@@ -77,6 +84,7 @@
 		};
 	};
 	lenovo_24c: fragment@89 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_144: qcom,mdss_dsi_nt37801_amoled_dsc_10b_vid {
 				lenovo_145: qcom,mdss-dsi-display-timings {
@@ -87,6 +95,7 @@
 		};
 	};
 	lenovo_24d: fragment@91 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_147: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_spr {
 				lenovo_148: qcom,mdss-dsi-display-timings {
@@ -97,6 +106,7 @@
 		};
 	};
 	lenovo_24e: fragment@93 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_14a: qcom,mdss_dsi_nt37801_wqhd_plus_vid_spr {
 				lenovo_14b: qcom,mdss-dsi-display-timings {
@@ -107,6 +117,7 @@
 		};
 	};
 	lenovo_24f: fragment@95 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_14d: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_cmd {
 				lenovo_14e: qcom,mdss-dsi-display-timings {
@@ -117,6 +128,7 @@
 		};
 	};
 	lenovo_250: fragment@97 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_150: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_cmd_cphy {
 				lenovo_151: qcom,mdss-dsi-display-timings {
@@ -127,6 +139,7 @@
 		};
 	};
 	lenovo_251: fragment@99 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_153: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_vid {
 				lenovo_154: qcom,mdss-dsi-display-timings {
@@ -137,6 +150,7 @@
 		};
 	};
 	lenovo_252: fragment@101 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_156: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_vid_cphy {
 				lenovo_157: qcom,mdss-dsi-display-timings {
@@ -147,6 +161,7 @@
 		};
 	};
 	lenovo_253: fragment@103 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_159: qcom,mdss_dsi_nt37801_fhd_plus_cmd {
 				lenovo_15a: qcom,mdss-dsi-display-timings {
@@ -165,6 +180,7 @@
 		};
 	};
 	lenovo_254: fragment@105 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_160: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_ddicspr {
 				lenovo_161: qcom,mdss-dsi-display-timings {
@@ -175,6 +191,7 @@
 		};
 	};
 	lenovo_255: fragment@107 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_163: qcom,mdss_dsi_nt37801_wqhd_plus_vid_ddicspr {
 				lenovo_164: qcom,mdss-dsi-display-timings {
@@ -185,6 +202,7 @@
 		};
 	};
 	lenovo_256: fragment@109 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_166: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_cphy_spr {
 				lenovo_167: qcom,mdss-dsi-display-timings {
@@ -199,6 +217,7 @@
 		};
 	};
 	lenovo_257: fragment@111 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_16b: qcom,mdss_dsi_nt37801_wqhd_plus_vid_cphy_spr {
 				lenovo_16c: qcom,mdss-dsi-display-timings {
@@ -209,6 +228,7 @@
 		};
 	};
 	lenovo_258: fragment@113 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_16e: qcom,mdss_dsi_nt37802_amoled_video_psr_vhm {
 				lenovo_16f: qcom,mdss-dsi-display-timings {
@@ -223,6 +243,7 @@
 		};
 	};
 	lenovo_259: fragment@115 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_173: qcom,mdss_dsi_nt37802_wqhd_plus_cmd_cphy {
 				lenovo_174: qcom,mdss-dsi-display-timings {
@@ -233,6 +254,7 @@
 		};
 	};
 	lenovo_25a: fragment@117 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_176: qcom,mdss_dsi_sharp_4k_dsc_cmd {
 				lenovo_177: qcom,mdss-dsi-display-timings {
@@ -243,6 +265,7 @@
 		};
 	};
 	lenovo_25b: fragment@119 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_179: qcom,mdss_dsi_sharp_4k_dsc_video {
 				lenovo_17a: qcom,mdss-dsi-display-timings {
@@ -253,6 +276,7 @@
 		};
 	};
 	lenovo_25c: fragment@121 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_17c: qcom,mdss_dsi_sharp_qhd_plus_dsc_cmd {
 				lenovo_17d: qcom,mdss-dsi-display-timings {
@@ -263,6 +287,7 @@
 		};
 	};
 	lenovo_25d: fragment@123 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_17f: qcom,mdss_dsi_sharp_qhd_plus_dsc_video {
 				lenovo_180: qcom,mdss-dsi-display-timings {
@@ -273,6 +298,7 @@
 		};
 	};
 	lenovo_25e: fragment@125 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_182: qcom,mdss_dsi_cmd_sim_panel_au {
 				lenovo_183: qcom,mdss-dsi-display-timings {
@@ -283,6 +309,7 @@
 		};
 	};
 	lenovo_25f: fragment@127 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_185: qcom,mdss_dsi_sim_cmd {
 				lenovo_186: qcom,mdss-dsi-display-timings {
@@ -333,6 +360,7 @@
 		};
 	};
 	lenovo_260: fragment@129 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_19c: qcom,mdss_dsi_sim_dsc_10b_cmd {
 				lenovo_19d: qcom,mdss-dsi-display-timings {
@@ -365,6 +393,7 @@
 		};
 	};
 	lenovo_261: fragment@131 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1aa: qcom,mdss_dsi_sim_dsc_375_cmd {
 				lenovo_1ab: qcom,mdss-dsi-display-timings {
@@ -377,6 +406,7 @@
 		};
 	};
 	lenovo_262: fragment@133 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1ae: qcom,mdss_dsi_dual_sim_cmd {
 				lenovo_1af: qcom,mdss-dsi-display-timings {
@@ -399,6 +429,7 @@
 		};
 	};
 	lenovo_263: fragment@135 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1b7: qcom,mdss_dsi_dual_sim_dsc_375_cmd {
 				lenovo_1b8: qcom,mdss-dsi-display-timings {
@@ -449,6 +480,7 @@
 		};
 	};
 	lenovo_264: fragment@137 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1ce: qcom,mdss_dsi_dual_sim_video {
 				lenovo_1cf: qcom,mdss-dsi-display-timings {
@@ -459,6 +491,7 @@
 		};
 	};
 	lenovo_265: fragment@139 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1d1: qcom,mdss_dsi_dual_3840x2400_120hz_sim_video {
 				lenovo_1d2: qcom,mdss-dsi-display-timings {
@@ -469,6 +502,7 @@
 		};
 	};
 	lenovo_266: fragment@141 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1d4: qcom,mdss_dsi_sim_sec_hd_cmd {
 				lenovo_1d5: qcom,mdss-dsi-display-timings {
@@ -479,6 +513,7 @@
 		};
 	};
 	lenovo_267: fragment@143 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1d7: qcom,mdss_dsi_sim_video {
 				lenovo_1d8: qcom,mdss-dsi-display-timings {
@@ -489,6 +524,7 @@
 		};
 	};
 	lenovo_268: fragment@145 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1da: qcom,mdss_dsi_sim_sl_video_vhm {
 				lenovo_1db: qcom,mdss-dsi-display-timings {
@@ -499,6 +535,7 @@
 		};
 	};
 	lenovo_269: fragment@147 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1dd: qcom,mdss_dsi_ss_video_psr_vid_vhm {
 				lenovo_1de: qcom,mdss-dsi-display-timings {
@@ -509,6 +546,7 @@
 		};
 	};
 	lenovo_26a: fragment@149 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1e0: qcom,mdss_dsi_vtdr6130_fhd_plus_120hz_cmd {
 				lenovo_1e1: qcom,mdss-dsi-display-timings {
@@ -523,6 +561,7 @@
 		};
 	};
 	lenovo_26b: fragment@151 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1e5: qcom,mdss_dsi_vtdr6130_fhd_plus_120hz_vid {
 				lenovo_1e6: qcom,mdss-dsi-display-timings {
@@ -533,6 +572,7 @@
 		};
 	};
 	lenovo_26c: fragment@153 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1e8: qcom,mdss_dsi_vtdr6130_nodsc_fhd_plus_60hz_cmd {
 				lenovo_1e9: qcom,mdss-dsi-display-timings {
@@ -543,6 +583,7 @@
 		};
 	};
 	lenovo_26d: fragment@155 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1eb: qcom,mdss_dsi_vtdr6130_fhd_plus_cmd {
 				lenovo_1ec: qcom,mdss-dsi-display-timings {
@@ -559,6 +600,7 @@
 		};
 	};
 	lenovo_26e: fragment@157 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1f1: qcom,mdss_dsi_vtdr6130_fhd_plus_vid {
 				lenovo_1f2: qcom,mdss-dsi-display-timings {
@@ -569,6 +611,7 @@
 		};
 	};
 	lenovo_26f: fragment@159 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1f4: qcom,mdss_dsi_vtdr6130_qsync_fhd_plus_144hz_cmd {
 				lenovo_1f5: qcom,mdss-dsi-display-timings {
@@ -579,6 +622,7 @@
 		};
 	};
 	lenovo_270: fragment@161 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1f7: qcom,mdss_dsi_vtdr6130_qsync_fhd_plus_144hz_video {
 				lenovo_1f8: qcom,mdss-dsi-display-timings {
@@ -589,6 +633,7 @@
 		};
 	};
 	lenovo_271: fragment@163 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1fa: qcom,mdss_dsi_dual_rdp370f_rgb_video {
 				lenovo_1fb: qcom,mdss-dsi-display-timings {
@@ -599,6 +644,7 @@
 		};
 	};
 	lenovo_272: fragment@165 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_1fd: qcom,mdss_dsi_rdp370f_rgb_video {
 				lenovo_1fe: qcom,mdss-dsi-display-timings {
@@ -609,6 +655,7 @@
 		};
 	};
 	lenovo_273: fragment@167 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 			lenovo_200: qcom,mdss_dsi_ext_bridge_1080p {
 				lenovo_201: qcom,mdss-dsi-display-timings {
@@ -619,18 +666,22 @@
 		};
 	};
 	lenovo_274: fragment@169 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 		};
 	};
 	lenovo_275: fragment@171 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 		};
 	};
 	lenovo_276: fragment@173 {
+		target = <&mdss_mdp>;
 		__overlay__ {
 		};
 	};
 	lenovo_277: fragment@175 {
+		target = <&tlmm>;
 		__overlay__ {
 			lenovo_20f: pmx_sde {
 			};
@@ -641,6 +692,7 @@
 		};
 	};
 	lenovo_278: fragment@177 {
+		target = <&soc>;
 		__overlay__ {
 			lenovo_22f: dsi_panel_pwr_supply_vtdr {
 				#size-cells = "", "", "", "";
@@ -666,25 +718,43 @@
 				lenovo_237: qcom,panel-supply-entry@0 {
 				};
 			};
+			lenovo_110: qcom,dsi-display-primary {
+			};
+			lenovo_111: qcom,dsi-display-secondary {
+			};
 		};
 	};
 	lenovo_279: fragment@179 {
+		target = <&soc>;
 		__overlay__ {
+			lenovo_112: qcom,wb-display@0 {
+			};
+			lenovo_113: qcom,wb-display@1 {
+			};
 			lenovo_23a: disp_rdump_region@0xfc800000 {
 			};
 		};
 	};
 	lenovo_27a: fragment@181 {
+		target = <&reserved_memory>;
 		__overlay__ {
 			lenovo_23b: splash_region {
+				label = "cont_splash_region";
+				reg = <0x0 0xfc800000 0x0 0x2b00000>;
 			};
 			lenovo_23c: demura_region_0 {
+				label = "demura hfc region 0";
+				reg = "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "";
 			};
 			lenovo_23d: demura_region_1 {
+				label = "demura hfc region 1";
+				reg = "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "";
 			};
 		};
 	};
 	lenovo_27b: fragment@183 {
+		target = <&mdss_mdp>;
 		__overlay__ {
+			connectors = <&lenovo_110 &lenovo_111 &smmu_sde_unsec &smmu_sde_sec &lenovo_112 &lenovo_113 &sde_dp &sde_cesta>;
 		};
 	};

@@ -1,73 +1,407 @@
 // SPDX-License-Identifier: GPL-2.0
 // Canoe input and sensor fragments.
 	lenovo_27c: fragment@185 {
+		target = <&soc>;
 		__overlay__ {
 		};
 	};
 	lenovo_27d: fragment@187 {
+		target = <&soc>;
 		__overlay__ {
 		};
 	};
 	lenovo_27e: fragment@189 {
+		target = <&soc>;
 		__overlay__ {
 		};
 	};
 	lenovo_27f: fragment@191 {
+		target = <&soc>;
 		__overlay__ {
 		};
 	};
 	lenovo_280: fragment@193 {
+		target = <&qupv3_se19_spi>;
 		__overlay__ {
 			touch@0 {
 			};
 		};
 	};
 	lenovo_281: fragment@195 {
+		target = <&battery_charger>;
 		__overlay__ {
 		};
 	};
 	lenovo_282: fragment@197 {
+		target = <&soc>;
 		__overlay__ {
 			goodix_fp {
 			};
 		};
 	};
 	lenovo_354: fragment@198 {
+		target = <&lpi_tlmm>;
 		__overlay__ {
-			lenovo_316: ext_mclk1_c_active {
+			lenovo_2bf: lpi_i2s0_sck_active {
 				mux {
+					function = "func2";
+					pins = "gpio0";
 				};
 				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio0";
+				};
+			};
+			lenovo_2c5: lpi_i2s0_sck_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio0";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio0";
+				};
+			};
+			lenovo_2c0: lpi_i2s0_ws_active {
+				mux {
+					function = "func2";
+					pins = "gpio1";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio1";
+				};
+			};
+			lenovo_2c6: lpi_i2s0_ws_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio1";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio1";
+				};
+			};
+			lenovo_2c1: lpi_i2s0_data0_active {
+				mux {
+					function = "func2";
+					pins = "gpio2";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio2";
+				};
+			};
+			lenovo_2c7: lpi_i2s0_data0_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio2";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio2";
+				};
+			};
+			lenovo_2c2: lpi_i2s0_data1_active {
+				mux {
+					function = "func2";
+					pins = "gpio3";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio3";
+				};
+			};
+			lenovo_2c8: lpi_i2s0_data1_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio3";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio3";
+				};
+			};
+			lenovo_2c3: lpi_i2s0_data2_active {
+				mux {
+					function = "func2";
+					pins = "gpio4";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio4";
+				};
+			};
+			lenovo_2c9: lpi_i2s0_data2_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio4";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio4";
+				};
+			};
+			lenovo_316: ext_mclk1_c_active {
+				mux {
+					function = "func2";
+					pins = "gpio5";
+				};
+				config {
+					pins = "gpio5";
 				};
 			};
 			lenovo_317: ext_mclk1_c_sleep {
 				mux {
+					function = "func2";
+					pins = "gpio5";
 				};
 				config {
+					pins = "gpio5";
+				};
+			};
+			lenovo_2c4: lpi_i2s0_data3_active {
+				mux {
+					function = "func3";
+					pins = "gpio5";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio5";
+				};
+			};
+			lenovo_2ca: lpi_i2s0_data3_sleep {
+				mux {
+					function = "func3";
+					pins = "gpio5";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio5";
+				};
+			};
+			lenovo_2cb: lpi_i2s1_clk_active {
+				mux {
+					function = "func2";
+					pins = "gpio6";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio6";
+				};
+			};
+			lenovo_2cf: lpi_i2s1_clk_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio6";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio6";
+				};
+			};
+			lenovo_2cc: lpi_i2s1_ws_active {
+				mux {
+					function = "func2";
+					pins = "gpio7";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio7";
+				};
+			};
+			lenovo_2d0: lpi_i2s1_ws_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio7";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio7";
+				};
+			};
+			lenovo_2cd: lpi_i2s1_data0_active {
+				mux {
+					function = "func2";
+					pins = "gpio8";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio8";
+				};
+			};
+			lenovo_2d1: lpi_i2s1_data0_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio8";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio8";
+				};
+			};
+			lenovo_2ce: lpi_i2s1_data1_active {
+				mux {
+					function = "func2";
+					pins = "gpio9";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio9";
+				};
+			};
+			lenovo_2d2: lpi_i2s1_data1_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio9";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio9";
 				};
 			};
 			lenovo_318: ext_mclk1_b_active {
 				mux {
+					function = "func3";
+					pins = "gpio9";
 				};
 				config {
+					pins = "gpio9";
 				};
 			};
 			lenovo_319: ext_mclk1_b_sleep {
 				mux {
+					function = "func3";
+					pins = "gpio9";
 				};
 				config {
+					pins = "gpio9";
+				};
+			};
+			lenovo_2d3: lpi_i2s2_clk_active {
+				mux {
+					function = "func1";
+					pins = "gpio10";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio10";
+				};
+			};
+			lenovo_2d7: lpi_i2s2_clk_sleep {
+				mux {
+					function = "func1";
+					pins = "gpio10";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio10";
+				};
+			};
+			lenovo_2d4: lpi_i2s2_ws_active {
+				mux {
+					function = "func1";
+					pins = "gpio11";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio11";
+				};
+			};
+			lenovo_2d8: lpi_i2s2_ws_sleep {
+				mux {
+					function = "func1";
+					pins = "gpio11";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio11";
+				};
+			};
+			lenovo_2db: lpi_i2s3_clk_active {
+				mux {
+					function = "func2";
+					pins = "gpio12";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio12";
+				};
+			};
+			lenovo_2df: lpi_i2s3_clk_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio12";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio12";
+				};
+			};
+			lenovo_2dc: lpi_i2s3_ws_active {
+				mux {
+					function = "func2";
+					pins = "gpio13";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio13";
+				};
+			};
+			lenovo_2e0: lpi_i2s3_ws_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio13";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio13";
 				};
 			};
 			lenovo_31a: ext_mclk1_a_active {
 				mux {
+					function = "func3";
+					pins = "gpio13";
 				};
 				config {
+					pins = "gpio13";
 				};
 			};
 			lenovo_31b: ext_mclk1_a_sleep {
 				mux {
+					function = "func3";
+					pins = "gpio13";
 				};
 				config {
+					pins = "gpio13";
 				};
 			};
 			lenovo_31c: lpass_lpi_dbg_clk_active {
@@ -84,67 +418,288 @@
 			};
 			lenovo_31e: ext_mclk1_d_active {
 				mux {
+					function = "func2";
+					pins = "gpio14";
 				};
 				config {
+					pins = "gpio14";
 				};
 			};
 			lenovo_31f: ext_mclk1_d_sleep {
 				mux {
+					function = "func2";
+					pins = "gpio14";
 				};
 				config {
+					pins = "gpio14";
+				};
+			};
+			lenovo_2d5: lpi_i2s2_data0_active {
+				mux {
+					function = "func1";
+					pins = "gpio15";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio15";
+				};
+			};
+			lenovo_2d9: lpi_i2s2_data0_sleep {
+				mux {
+					function = "func1";
+					pins = "gpio15";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio15";
+				};
+			};
+			lenovo_2d6: lpi_i2s2_data1_active {
+				mux {
+					function = "func1";
+					pins = "gpio16";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio16";
+				};
+			};
+			lenovo_2da: lpi_i2s2_data1_sleep {
+				mux {
+					function = "func1";
+					pins = "gpio16";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio16";
+				};
+			};
+			lenovo_2dd: lpi_i2s3_data0_active {
+				mux {
+					function = "func2";
+					pins = "gpio17";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio17";
+				};
+			};
+			lenovo_2e1: lpi_i2s3_data0_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio17";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio17";
+				};
+			};
+			lenovo_2de: lpi_i2s3_data1_active {
+				mux {
+					function = "func2";
+					pins = "gpio18";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio18";
+				};
+			};
+			lenovo_2e2: lpi_i2s3_data1_sleep {
+				mux {
+					function = "func2";
+					pins = "gpio18";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio18";
+				};
+			};
+			lenovo_2b7: lpi_i2s4_clk_active {
+				mux {
+					function = "func1";
+					pins = "gpio19";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio19";
+				};
+			};
+			lenovo_2bb: lpi_i2s4_clk_sleep {
+				mux {
+					function = "func1";
+					pins = "gpio19";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio19";
 				};
 			};
 			lenovo_320: slimbus_clk_active {
 				mux {
+					function = "func2";
+					pins = "gpio19";
 				};
 				config {
+					pins = "gpio19";
 				};
 			};
 			lenovo_321: slimbus_clk_sleep {
 				mux {
+					function = "func2";
+					pins = "gpio19";
 				};
 				config {
+					pins = "gpio19";
+				};
+			};
+			lenovo_2b8: lpi_i2s4_ws_active {
+				mux {
+					function = "func1";
+					pins = "gpio20";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio20";
+				};
+			};
+			lenovo_2bc: lpi_i2s4_ws_sleep {
+				mux {
+					function = "func1";
+					pins = "gpio20";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio20";
 				};
 			};
 			lenovo_322: slimbus_data_active {
 				mux {
+					function = "func2";
+					pins = "gpio20";
 				};
 				config {
+					pins = "gpio20";
 				};
 			};
 			lenovo_323: slimbus_data_sleep {
 				mux {
+					function = "func2";
+					pins = "gpio20";
 				};
 				config {
+					pins = "gpio20";
+				};
+			};
+			lenovo_2b9: lpi_i2s4_data0_active {
+				mux {
+					function = "func1";
+					pins = "gpio21";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio21";
+				};
+			};
+			lenovo_2bd: lpi_i2s4_data0_sleep {
+				mux {
+					function = "func1";
+					pins = "gpio21";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio21";
+				};
+			};
+			lenovo_2ba: lpi_i2s4_data1_active {
+				mux {
+					function = "func1";
+					pins = "gpio22";
+				};
+				config {
+					output-high;
+					drive-strength = <0x8>;
+					pins = "gpio22";
+				};
+			};
+			lenovo_2be: lpi_i2s4_data1_sleep {
+				mux {
+					function = "func1";
+					pins = "gpio22";
+				};
+				config {
+					input-enable;
+					drive-strength = <0x2>;
+					pins = "gpio22";
 				};
 			};
 			lenovo_324: ext_mclk1_e_active {
 				mux {
+					function = "func2";
+					pins = "gpio22";
 				};
 				config {
+					pins = "gpio22";
 				};
 			};
 			lenovo_325: ext_mclk1_e_sleep {
 				mux {
+					function = "func2";
+					pins = "gpio22";
 				};
 				config {
+					pins = "gpio22";
 				};
 			};
 		};
 	};
 	lenovo_355: fragment@200 {
+		target = <&soc>;
 		__overlay__ {
+			lenovo_286: va_core_clk {
+				#clock-cells = <0x1>;
+				compatible = "qcom,audio-ref-clk";
+			};
 			lenovo_326: wsa_core_clk {
 				#clock-cells = <0x1>;
 			};
 			lenovo_327: wsa2_core_clk {
 				#clock-cells = <0x1>;
 			};
+			lenovo_284: rx_core_clk {
+				#clock-cells = <0x1>;
+				compatible = "qcom,audio-ref-clk";
+			};
+			lenovo_285: rx_core_tx_clk {
+				#clock-cells = <0x1>;
+				compatible = "qcom,audio-ref-clk";
+			};
+			lenovo_283: tx_core_clk {
+				#clock-cells = <0x1>;
+				compatible = "qcom,audio-ref-clk";
+			};
 			lenovo_328: wsa_core_tx_clk {
 				#clock-cells = <0x1>;
 			};
 			lenovo_329: wsa2_core_tx_clk {
 				#clock-cells = <0x1>;
+			};
+			lenovo_288: rx_mclk2_2x_clk {
+				#clock-cells = <0x1>;
+				compatible = "qcom,audio-ref-clk";
 			};
 		};
 	};

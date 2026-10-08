@@ -1,12 +1,17 @@
 // SPDX-License-Identifier: GPL-2.0
 // Canoe connectivity and camera fragments.
 	lenovo_bf: fragment@38 {
+		target = <&tlmm>;
 		__overlay__ {
 			nfc {
 				lenovo_ba: nfc_int_active {
 					mux {
+						function = "gpio";
+						pins = "gpio75";
 					};
 					config {
+						drive-strength = <0x2>;
+						pins = "gpio75";
 					};
 				};
 				lenovo_bc: nfc_int_suspend {
@@ -17,8 +22,12 @@
 				};
 				lenovo_bb: nfc_enable_active {
 					mux {
+						function = "gpio";
+						pins = "gpio34", "gpio35";
 					};
 					config {
+						drive-strength = <0x2>;
+						pins = "gpio34", "gpio35";
 					};
 				};
 				lenovo_bd: nfc_enable_suspend {
@@ -31,16 +40,19 @@
 		};
 	};
 	lenovo_ce: fragment@42 {
+		target = <&tlmm>;
 		__overlay__ {
 			cnss_pins {
 			};
 		};
 	};
 	lenovo_cf: fragment@44 {
+		target = <&reserved_memory>;
 		__overlay__ {
 		};
 	};
 	lenovo_d0: fragment@46 {
+		target = <&soc>;
 		__overlay__ {
 			lenovo_cc: qcom,cnss-peach@b0000000 {
 			};
@@ -49,52 +61,96 @@
 		};
 	};
 	lenovo_d1: fragment@48 {
+		target = <&pcie_rp>;
 		__overlay__ {
 			#size-cells = <0x2>;
 			#address-cells = <0x3>;
 		};
 	};
 	lenovo_d4: fragment@49 {
+		target = <&soc>;
 		__overlay__ {
 			lenovo_d2: qcom,hw-fence {
+				qcom,hw-fence-client-type-ife0 = <0x1 0x1 0x80 0x1>;
+				qcom,hw-fence-client-type-vpu = <0x1 0x2 0x320 0x0>;
+				qcom,hw-fence-client-type-ipe = <0x1 0x2 0x320 0x0>;
+				qcom,hw-fence-client-type-dpu = <0x6 0x2 0x80 0x1>;
+				qcom,hw-fence-ipc-ver = <0x30102>;
+				qcom,qtime-reg = <0xc221000 0x1000>;
+				qcom,ipcc-reg = <0x1100000 0x400000>;
+				qcom,hw-fence-queue-entries = <0x320>;
+				qcom,hw-fence-table-entries = "", "", " ";
+				shbuf_soccp_va = <0xd4e23000>;
+				soccp_controller = <&soccp_pas>;
+				dma-coherent;
+				iommus = <&apps_smmu 0x562 0x1>;
 				#interrupt-cells = <0x1>;
+				interrupt-controller;
+				interrupts = <0x0 0x46 0x4>;
+				status = "ok";
+				compatible = "qcom,msm-hw-fence";
 			};
 		};
 	};
 	lenovo_d5: fragment@51 {
+		target = <&soc>;
 		__overlay__ {
 			lenovo_d3: qcom,hfi-core {
+				qcom,fw_image_name = "dcp.mbn";
+				memory-region = <&dcp_mem>;
+				qcom,pas-id = <0x3f>;
+				qcom,device-map-addr-reg = <0x88000000 0x8000000>;
+				reg-names = "swi_dev0";
+				reg = <0x0 0x9cb1000 0x0 0x1000>;
+				dma-coherent;
+				iommus = <&apps_smmu 0x19a3 0x0>;
+				qcom,smem-state-names = "stop", "ping", "wdog", "fatal";
+				qcom,smem-states = <&dcp_smp2p_out 0x0 &dcp_smp2p_out 0x8 &dcp_smp2p_out 0xb &dcp_smp2p_out 0xc>;
+				interrupt-names = "dcp_power_notify_irq", "dcp_event_notify_irq", "apss_power_notify_irq", "apss_event_notify_irq", "dcp_wdog_bus_error_irq", "smp2p_fatal_irq", "smp2p_err_service_ready_irq", "smp2p_dcp_clock_ready_irq", "smp2p_dcp_pong_irq", "smp2p_dcp_stop_ack_irq";
+				interrupts-extended = <&ipcc_mproc 0xe 0x5 0x1 &ipcc_mproc 0xe 0x6 0x1 &ipcc_mproc 0x6 0x5 0x1 &ipcc_mproc 0x6 0x6 0x1 &intc 0x0 0x127 0x4 &dcp_smp2p_in 0x0 0x0 &dcp_smp2p_in 0x1 0x0 &dcp_smp2p_in 0x2 0x0 &dcp_smp2p_in 0x9 0x0 &dcp_smp2p_in 0x3 0x0>;
+				mboxes = <&ipcc_mproc 0xe 0x5 &ipcc_mproc 0xe 0x6 &ipcc_mproc 0x6 0x5 &ipcc_mproc 0x6 0x6>;
+				status = "ok";
+				compatible = "qcom,msm-hfi-core";
 			};
 		};
 	};
 	lenovo_db: fragment@53 {
+		target = <&tlmm>;
 		__overlay__ {
 		};
 	};
 	lenovo_dc: fragment@55 {
+		target = <&soc>;
 		__overlay__ {
 			lenovo_d9: bt_peach {
 			};
 		};
 	};
 	lenovo_dd: fragment@57 {
+		target = <&swr4>;
 		__overlay__ {
 			lenovo_da: btswr-slave {
 			};
 		};
 	};
 	lenovo_de: fragment@59 {
+		target = <&qupv3_se18_4uart>;
 		__overlay__ {
+			status = "ok";
 		};
 	};
 	lenovo_df: fragment@61 {
+		target = <&qupv3_se17_spi>;
 		__overlay__ {
+			status = "ok";
 			spi_cnss {
 			};
 		};
 	};
 	lenovo_f4: fragment@62 {
+		target = <&qupv3_se20_i2c>;
 		__overlay__ {
+			status = "okay";
 			#size-cells = "", "", "", "";
 			#address-cells = <0x1>;
 			i2c_et5907@35 {
@@ -104,18 +160,21 @@
 		};
 	};
 	lenovo_f5: fragment@67 {
+		target = <&soc>;
 		__overlay__ {
 			qcom,cam-res-mgr {
 			};
 		};
 	};
 	lenovo_f6: fragment@69 {
+		target = <&cam_cci0>;
 		__overlay__ {
 			qcom,cam-sensor0 {
 			};
 		};
 	};
 	lenovo_f7: fragment@71 {
+		target = <&cam_cci2>;
 		__overlay__ {
 			qcom,cam-sensor1 {
 			};
