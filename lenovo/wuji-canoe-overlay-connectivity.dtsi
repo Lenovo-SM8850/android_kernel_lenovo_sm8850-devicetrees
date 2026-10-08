@@ -17,9 +17,13 @@
 				};
 				lenovo_bc: nfc_int_suspend {
 					mux {
+						function = "gpio";
+						pins = "gpio75";
 					};
 					config {
 						bias-pull-down;
+						drive-strength = <0x2>;
+						pins = "gpio75";
 					};
 				};
 				lenovo_bb: nfc_enable_active {
@@ -35,9 +39,13 @@
 				};
 				lenovo_bd: nfc_enable_suspend {
 					mux {
+						function = "gpio";
+						pins = "gpio34", "gpio35";
 					};
 					config {
 						bias-disable;
+						drive-strength = <0x2>;
+						pins = "gpio34", "gpio35";
 					};
 				};
 			};
@@ -135,6 +143,7 @@
 				interrupt-names = "dcp_power_notify_irq", "dcp_event_notify_irq", "apss_power_notify_irq", "apss_event_notify_irq", "dcp_wdog_bus_error_irq", "smp2p_fatal_irq", "smp2p_err_service_ready_irq", "smp2p_dcp_clock_ready_irq", "smp2p_dcp_pong_irq", "smp2p_dcp_stop_ack_irq";
 				interrupts-extended = <&ipcc_mproc 0xe 0x5 0x1 &ipcc_mproc 0xe 0x6 0x1 &ipcc_mproc 0x6 0x5 0x1 &ipcc_mproc 0x6 0x6 0x1 &intc 0x0 0x127 0x4 &dcp_smp2p_in 0x0 0x0 &dcp_smp2p_in 0x1 0x0 &dcp_smp2p_in 0x2 0x0 &dcp_smp2p_in 0x9 0x0 &dcp_smp2p_in 0x3 0x0>;
 				mboxes = <&ipcc_mproc 0xe 0x5 &ipcc_mproc 0xe 0x6 &ipcc_mproc 0x6 0x5 &ipcc_mproc 0x6 0x6>;
+				depends-on-supply = <&qcom_smp2p_dcp>;
 				status = "ok";
 				compatible = "qcom,msm-hfi-core";
 			};

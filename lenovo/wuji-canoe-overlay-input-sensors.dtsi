@@ -427,6 +427,7 @@
 		target = <&qupv3_se19_spi>;
 		__overlay__ {
 			touch@0 {
+				panel = <&lenovo_128 &lenovo_129>;
 			};
 		};
 	};
