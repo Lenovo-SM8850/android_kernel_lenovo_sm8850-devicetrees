@@ -1,0 +1,123 @@
+// SPDX-License-Identifier: GPL-2.0
+// Canoe connectivity and camera fragments.
+	lenovo_bf: fragment@38 {
+		__overlay__ {
+			nfc {
+				lenovo_ba: nfc_int_active {
+					mux {
+					};
+					config {
+					};
+				};
+				lenovo_bc: nfc_int_suspend {
+					mux {
+					};
+					config {
+					};
+				};
+				lenovo_bb: nfc_enable_active {
+					mux {
+					};
+					config {
+					};
+				};
+				lenovo_bd: nfc_enable_suspend {
+					mux {
+					};
+					config {
+					};
+				};
+			};
+		};
+	};
+	lenovo_ce: fragment@42 {
+		__overlay__ {
+			cnss_pins {
+			};
+		};
+	};
+	lenovo_cf: fragment@44 {
+		__overlay__ {
+		};
+	};
+	lenovo_d0: fragment@46 {
+		__overlay__ {
+			lenovo_cc: qcom,cnss-peach@b0000000 {
+			};
+			lenovo_cd: qcom,cnss-vendor-wlan-wonder {
+			};
+		};
+	};
+	lenovo_d1: fragment@48 {
+		__overlay__ {
+			#size-cells = <0x2>;
+			#address-cells = <0x3>;
+		};
+	};
+	lenovo_d4: fragment@49 {
+		__overlay__ {
+			lenovo_d2: qcom,hw-fence {
+				#interrupt-cells = <0x1>;
+			};
+		};
+	};
+	lenovo_d5: fragment@51 {
+		__overlay__ {
+			lenovo_d3: qcom,hfi-core {
+			};
+		};
+	};
+	lenovo_db: fragment@53 {
+		__overlay__ {
+		};
+	};
+	lenovo_dc: fragment@55 {
+		__overlay__ {
+			lenovo_d9: bt_peach {
+			};
+		};
+	};
+	lenovo_dd: fragment@57 {
+		__overlay__ {
+			lenovo_da: btswr-slave {
+			};
+		};
+	};
+	lenovo_de: fragment@59 {
+		__overlay__ {
+		};
+	};
+	lenovo_df: fragment@61 {
+		__overlay__ {
+			spi_cnss {
+			};
+		};
+	};
+	lenovo_f4: fragment@62 {
+		__overlay__ {
+			#size-cells = "", "", "", "";
+			#address-cells = <0x1>;
+			i2c_et5907@35 {
+				lenovo_f3: ldo_6 {
+				};
+			};
+		};
+	};
+	lenovo_f5: fragment@67 {
+		__overlay__ {
+			qcom,cam-res-mgr {
+			};
+		};
+	};
+	lenovo_f6: fragment@69 {
+		__overlay__ {
+			qcom,cam-sensor0 {
+			};
+		};
+	};
+	lenovo_f7: fragment@71 {
+		__overlay__ {
+			qcom,cam-sensor1 {
+			};
+		};
+	};

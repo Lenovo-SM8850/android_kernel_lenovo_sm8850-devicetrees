@@ -1,0 +1,690 @@
+// SPDX-License-Identifier: GPL-2.0
+// Canoe panel and display fragments.
+	lenovo_245: fragment@75 {
+		__overlay__ {
+		};
+	};
+	lenovo_246: fragment@77 {
+		__overlay__ {
+			lenovo_130: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_sl {
+				lenovo_131: qcom,mdss-dsi-display-timings {
+					lenovo_132: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_247: fragment@79 {
+		__overlay__ {
+			lenovo_133: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_cphy {
+				lenovo_134: qcom,mdss-dsi-display-timings {
+					lenovo_135: timing@0 {
+					};
+					lenovo_136: timing@1 {
+					};
+					lenovo_137: timing@2 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_248: fragment@81 {
+		__overlay__ {
+			lenovo_138: qcom,mdss_dsi_nt37801_wqhd_plus_vid {
+				lenovo_139: qcom,mdss-dsi-display-timings {
+					lenovo_13a: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_249: fragment@83 {
+		__overlay__ {
+			lenovo_13b: qcom,mdss_dsi_nt37801_wqhd_plus_vid_sl {
+				qcom,panel-supply-entries {
+					qcom,panel-supply-entry@0 {
+					};
+					qcom,panel-supply-entry@1 {
+					};
+					qcom,panel-supply-entry@2 {
+					};
+				};
+				lenovo_13c: qcom,mdss-dsi-display-timings {
+					lenovo_13d: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_24a: fragment@85 {
+		__overlay__ {
+			lenovo_13e: qcom,mdss_dsi_nt37801_wqhd_plus_vid_cphy {
+				lenovo_13f: qcom,mdss-dsi-display-timings {
+					lenovo_140: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_24b: fragment@87 {
+		__overlay__ {
+			lenovo_141: qcom,mdss_dsi_nt37801_amoled_dsc_10b_cmd {
+				lenovo_142: qcom,mdss-dsi-display-timings {
+					lenovo_143: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_24c: fragment@89 {
+		__overlay__ {
+			lenovo_144: qcom,mdss_dsi_nt37801_amoled_dsc_10b_vid {
+				lenovo_145: qcom,mdss-dsi-display-timings {
+					lenovo_146: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_24d: fragment@91 {
+		__overlay__ {
+			lenovo_147: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_spr {
+				lenovo_148: qcom,mdss-dsi-display-timings {
+					lenovo_149: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_24e: fragment@93 {
+		__overlay__ {
+			lenovo_14a: qcom,mdss_dsi_nt37801_wqhd_plus_vid_spr {
+				lenovo_14b: qcom,mdss-dsi-display-timings {
+					lenovo_14c: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_24f: fragment@95 {
+		__overlay__ {
+			lenovo_14d: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_cmd {
+				lenovo_14e: qcom,mdss-dsi-display-timings {
+					lenovo_14f: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_250: fragment@97 {
+		__overlay__ {
+			lenovo_150: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_cmd_cphy {
+				lenovo_151: qcom,mdss-dsi-display-timings {
+					lenovo_152: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_251: fragment@99 {
+		__overlay__ {
+			lenovo_153: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_vid {
+				lenovo_154: qcom,mdss-dsi-display-timings {
+					lenovo_155: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_252: fragment@101 {
+		__overlay__ {
+			lenovo_156: qcom,mdss_dsi_nt37801_qsync_wqhd_plus_vid_cphy {
+				lenovo_157: qcom,mdss-dsi-display-timings {
+					lenovo_158: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_253: fragment@103 {
+		__overlay__ {
+			lenovo_159: qcom,mdss_dsi_nt37801_fhd_plus_cmd {
+				lenovo_15a: qcom,mdss-dsi-display-timings {
+					lenovo_15b: timing@0 {
+					};
+					lenovo_15c: timing@1 {
+					};
+					lenovo_15d: timing@2 {
+					};
+					lenovo_15e: timing@3 {
+					};
+					lenovo_15f: timing@4 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_254: fragment@105 {
+		__overlay__ {
+			lenovo_160: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_ddicspr {
+				lenovo_161: qcom,mdss-dsi-display-timings {
+					lenovo_162: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_255: fragment@107 {
+		__overlay__ {
+			lenovo_163: qcom,mdss_dsi_nt37801_wqhd_plus_vid_ddicspr {
+				lenovo_164: qcom,mdss-dsi-display-timings {
+					lenovo_165: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_256: fragment@109 {
+		__overlay__ {
+			lenovo_166: qcom,mdss_dsi_nt37801_wqhd_plus_cmd_cphy_spr {
+				lenovo_167: qcom,mdss-dsi-display-timings {
+					lenovo_168: timing@0 {
+					};
+					lenovo_169: timing@1 {
+					};
+					lenovo_16a: timing@2 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_257: fragment@111 {
+		__overlay__ {
+			lenovo_16b: qcom,mdss_dsi_nt37801_wqhd_plus_vid_cphy_spr {
+				lenovo_16c: qcom,mdss-dsi-display-timings {
+					lenovo_16d: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_258: fragment@113 {
+		__overlay__ {
+			lenovo_16e: qcom,mdss_dsi_nt37802_amoled_video_psr_vhm {
+				lenovo_16f: qcom,mdss-dsi-display-timings {
+					lenovo_170: timing@0 {
+					};
+					lenovo_171: timing@1 {
+					};
+					lenovo_172: timing@2 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_259: fragment@115 {
+		__overlay__ {
+			lenovo_173: qcom,mdss_dsi_nt37802_wqhd_plus_cmd_cphy {
+				lenovo_174: qcom,mdss-dsi-display-timings {
+					lenovo_175: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_25a: fragment@117 {
+		__overlay__ {
+			lenovo_176: qcom,mdss_dsi_sharp_4k_dsc_cmd {
+				lenovo_177: qcom,mdss-dsi-display-timings {
+					lenovo_178: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_25b: fragment@119 {
+		__overlay__ {
+			lenovo_179: qcom,mdss_dsi_sharp_4k_dsc_video {
+				lenovo_17a: qcom,mdss-dsi-display-timings {
+					lenovo_17b: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_25c: fragment@121 {
+		__overlay__ {
+			lenovo_17c: qcom,mdss_dsi_sharp_qhd_plus_dsc_cmd {
+				lenovo_17d: qcom,mdss-dsi-display-timings {
+					lenovo_17e: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_25d: fragment@123 {
+		__overlay__ {
+			lenovo_17f: qcom,mdss_dsi_sharp_qhd_plus_dsc_video {
+				lenovo_180: qcom,mdss-dsi-display-timings {
+					lenovo_181: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_25e: fragment@125 {
+		__overlay__ {
+			lenovo_182: qcom,mdss_dsi_cmd_sim_panel_au {
+				lenovo_183: qcom,mdss-dsi-display-timings {
+					lenovo_184: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_25f: fragment@127 {
+		__overlay__ {
+			lenovo_185: qcom,mdss_dsi_sim_cmd {
+				lenovo_186: qcom,mdss-dsi-display-timings {
+					lenovo_187: timing@0 {
+					};
+					lenovo_188: timing@1 {
+					};
+					lenovo_189: timing@2 {
+					};
+					lenovo_18a: timing@3 {
+					};
+					lenovo_18b: timing@4 {
+					};
+					lenovo_18c: timing@5 {
+					};
+					lenovo_18d: timing@6 {
+					};
+					lenovo_18e: timing@7 {
+					};
+					lenovo_18f: timing@8 {
+					};
+					lenovo_190: timing@9 {
+					};
+					lenovo_191: timing@10 {
+					};
+					lenovo_192: timing@11 {
+					};
+					lenovo_193: timing@12 {
+					};
+					lenovo_194: timing@13 {
+					};
+					lenovo_195: timing@14 {
+					};
+					lenovo_196: timing@15 {
+					};
+					lenovo_197: timing@16 {
+					};
+					lenovo_198: timing@17 {
+					};
+					lenovo_199: timing@18 {
+					};
+					lenovo_19a: timing@19 {
+					};
+					lenovo_19b: timing@20 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_260: fragment@129 {
+		__overlay__ {
+			lenovo_19c: qcom,mdss_dsi_sim_dsc_10b_cmd {
+				lenovo_19d: qcom,mdss-dsi-display-timings {
+					lenovo_19e: timing@0 {
+					};
+					lenovo_19f: timing@1 {
+					};
+					lenovo_1a0: timing@2 {
+					};
+					lenovo_1a1: timing@3 {
+					};
+					lenovo_1a2: timing@4 {
+					};
+					lenovo_1a3: timing@5 {
+					};
+					lenovo_1a4: timing@6 {
+					};
+					lenovo_1a5: timing@7 {
+					};
+					lenovo_1a6: timing@8 {
+					};
+					lenovo_1a7: timing@9 {
+					};
+					lenovo_1a8: timing@10 {
+					};
+					lenovo_1a9: timing@11 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_261: fragment@131 {
+		__overlay__ {
+			lenovo_1aa: qcom,mdss_dsi_sim_dsc_375_cmd {
+				lenovo_1ab: qcom,mdss-dsi-display-timings {
+					lenovo_1ac: timing@0 {
+					};
+					lenovo_1ad: timing@1 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_262: fragment@133 {
+		__overlay__ {
+			lenovo_1ae: qcom,mdss_dsi_dual_sim_cmd {
+				lenovo_1af: qcom,mdss-dsi-display-timings {
+					lenovo_1b0: timing@0 {
+					};
+					lenovo_1b1: timing@1 {
+					};
+					lenovo_1b2: timing@2 {
+					};
+					lenovo_1b3: timing@3 {
+					};
+					lenovo_1b4: timing@4 {
+					};
+					lenovo_1b5: timing@5 {
+					};
+					lenovo_1b6: timing@6 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_263: fragment@135 {
+		__overlay__ {
+			lenovo_1b7: qcom,mdss_dsi_dual_sim_dsc_375_cmd {
+				lenovo_1b8: qcom,mdss-dsi-display-timings {
+					lenovo_1b9: timing@0 {
+					};
+					lenovo_1ba: timing@1 {
+					};
+					lenovo_1bb: timing@2 {
+					};
+					lenovo_1bc: timing@3 {
+					};
+					lenovo_1bd: timing@4 {
+					};
+					lenovo_1be: timing@5 {
+					};
+					lenovo_1bf: timing@6 {
+					};
+					lenovo_1c0: timing@7 {
+					};
+					lenovo_1c1: timing@8 {
+					};
+					lenovo_1c2: timing@9 {
+					};
+					lenovo_1c3: timing@10 {
+					};
+					lenovo_1c4: timing@11 {
+					};
+					lenovo_1c5: timing@12 {
+					};
+					lenovo_1c6: timing@13 {
+					};
+					lenovo_1c7: timing@14 {
+					};
+					lenovo_1c8: timing@15 {
+					};
+					lenovo_1c9: timing@16 {
+					};
+					lenovo_1ca: timing@17 {
+					};
+					lenovo_1cb: timing@18 {
+					};
+					lenovo_1cc: timing@19 {
+					};
+					lenovo_1cd: timing@20 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_264: fragment@137 {
+		__overlay__ {
+			lenovo_1ce: qcom,mdss_dsi_dual_sim_video {
+				lenovo_1cf: qcom,mdss-dsi-display-timings {
+					lenovo_1d0: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_265: fragment@139 {
+		__overlay__ {
+			lenovo_1d1: qcom,mdss_dsi_dual_3840x2400_120hz_sim_video {
+				lenovo_1d2: qcom,mdss-dsi-display-timings {
+					lenovo_1d3: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_266: fragment@141 {
+		__overlay__ {
+			lenovo_1d4: qcom,mdss_dsi_sim_sec_hd_cmd {
+				lenovo_1d5: qcom,mdss-dsi-display-timings {
+					lenovo_1d6: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_267: fragment@143 {
+		__overlay__ {
+			lenovo_1d7: qcom,mdss_dsi_sim_video {
+				lenovo_1d8: qcom,mdss-dsi-display-timings {
+					lenovo_1d9: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_268: fragment@145 {
+		__overlay__ {
+			lenovo_1da: qcom,mdss_dsi_sim_sl_video_vhm {
+				lenovo_1db: qcom,mdss-dsi-display-timings {
+					lenovo_1dc: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_269: fragment@147 {
+		__overlay__ {
+			lenovo_1dd: qcom,mdss_dsi_ss_video_psr_vid_vhm {
+				lenovo_1de: qcom,mdss-dsi-display-timings {
+					lenovo_1df: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_26a: fragment@149 {
+		__overlay__ {
+			lenovo_1e0: qcom,mdss_dsi_vtdr6130_fhd_plus_120hz_cmd {
+				lenovo_1e1: qcom,mdss-dsi-display-timings {
+					lenovo_1e2: timing@0 {
+					};
+					lenovo_1e3: timing@1 {
+					};
+					lenovo_1e4: timing@2 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_26b: fragment@151 {
+		__overlay__ {
+			lenovo_1e5: qcom,mdss_dsi_vtdr6130_fhd_plus_120hz_vid {
+				lenovo_1e6: qcom,mdss-dsi-display-timings {
+					lenovo_1e7: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_26c: fragment@153 {
+		__overlay__ {
+			lenovo_1e8: qcom,mdss_dsi_vtdr6130_nodsc_fhd_plus_60hz_cmd {
+				lenovo_1e9: qcom,mdss-dsi-display-timings {
+					lenovo_1ea: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_26d: fragment@155 {
+		__overlay__ {
+			lenovo_1eb: qcom,mdss_dsi_vtdr6130_fhd_plus_cmd {
+				lenovo_1ec: qcom,mdss-dsi-display-timings {
+					lenovo_1ed: timing@0 {
+					};
+					lenovo_1ee: timing@1 {
+					};
+					lenovo_1ef: timing@2 {
+					};
+					lenovo_1f0: timing@3 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_26e: fragment@157 {
+		__overlay__ {
+			lenovo_1f1: qcom,mdss_dsi_vtdr6130_fhd_plus_vid {
+				lenovo_1f2: qcom,mdss-dsi-display-timings {
+					lenovo_1f3: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_26f: fragment@159 {
+		__overlay__ {
+			lenovo_1f4: qcom,mdss_dsi_vtdr6130_qsync_fhd_plus_144hz_cmd {
+				lenovo_1f5: qcom,mdss-dsi-display-timings {
+					lenovo_1f6: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_270: fragment@161 {
+		__overlay__ {
+			lenovo_1f7: qcom,mdss_dsi_vtdr6130_qsync_fhd_plus_144hz_video {
+				lenovo_1f8: qcom,mdss-dsi-display-timings {
+					lenovo_1f9: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_271: fragment@163 {
+		__overlay__ {
+			lenovo_1fa: qcom,mdss_dsi_dual_rdp370f_rgb_video {
+				lenovo_1fb: qcom,mdss-dsi-display-timings {
+					lenovo_1fc: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_272: fragment@165 {
+		__overlay__ {
+			lenovo_1fd: qcom,mdss_dsi_rdp370f_rgb_video {
+				lenovo_1fe: qcom,mdss-dsi-display-timings {
+					lenovo_1ff: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_273: fragment@167 {
+		__overlay__ {
+			lenovo_200: qcom,mdss_dsi_ext_bridge_1080p {
+				lenovo_201: qcom,mdss-dsi-display-timings {
+					lenovo_202: timing@0 {
+					};
+				};
+			};
+		};
+	};
+	lenovo_274: fragment@169 {
+		__overlay__ {
+		};
+	};
+	lenovo_275: fragment@171 {
+		__overlay__ {
+		};
+	};
+	lenovo_276: fragment@173 {
+		__overlay__ {
+		};
+	};
+	lenovo_277: fragment@175 {
+		__overlay__ {
+			lenovo_20f: pmx_sde {
+			};
+			lenovo_218: pmx_sde_te {
+			};
+			lenovo_221: pmx_sde_esync {
+			};
+		};
+	};
+	lenovo_278: fragment@177 {
+		__overlay__ {
+			lenovo_22f: dsi_panel_pwr_supply_vtdr {
+				#size-cells = "", "", "", "";
+				#address-cells = <0x1>;
+				lenovo_230: qcom,panel-supply-entry@0 {
+				};
+				lenovo_231: qcom,panel-supply-entry@1 {
+				};
+				lenovo_232: qcom,panel-supply-entry@2 {
+				};
+			};
+			lenovo_233: dsi_panel_pwr_supply_avdd {
+				#size-cells = "", "", "", "";
+				#address-cells = <0x1>;
+				lenovo_234: qcom,panel-supply-entry@0 {
+				};
+				lenovo_235: qcom,panel-supply-entry@1 {
+				};
+			};
+			lenovo_236: dsi_panel_pwr_supply_raontech {
+				#size-cells = "", "", "", "";
+				#address-cells = <0x1>;
+				lenovo_237: qcom,panel-supply-entry@0 {
+				};
+			};
+		};
+	};
+	lenovo_279: fragment@179 {
+		__overlay__ {
+			lenovo_23a: disp_rdump_region@0xfc800000 {
+			};
+		};
+	};
+	lenovo_27a: fragment@181 {
+		__overlay__ {
+			lenovo_23b: splash_region {
+			};
+			lenovo_23c: demura_region_0 {
+			};
+			lenovo_23d: demura_region_1 {
+			};
+		};
+	};
+	lenovo_27b: fragment@183 {
+		__overlay__ {
+		};
+	};

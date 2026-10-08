@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: GPL-2.0
+// Lenovo TB324ZC: gen6 Canoe v2 base and QTI techpacks.
+// Reuse shared Canoe techpack includes; Wuji board data is defined below.
+/dts-v1/;
+#include "../qcom/canoe-v2.dtsi"
+#include "../qcom/canoe-pmic-overlay.dtsi"
+#include "canoe-base-techpacks-before-ipa.dtsi"
+// Data/canoe-ipa.dts: modem/AP IPA init and SMMU context banks.
+#include <dt-bindings/clock/qcom,rpmh.h>
+#include "../qcom/data/canoe-ipa.dtsi"
+#include "canoe-base-techpacks-after-ipa.dtsi"
+#include "canoe-common-base.dtsi"
+&ipa_hw {
+	// Preserve the stock board's SVS2 vote and uC HOLB monitoring.
+};
+
+/ {
+};
+
+&{/soc/qcom,kgsl-3d0@3d00000} {
+};
+
+&{/soc} {
+	smem_mailbox {
+	};
+};
+
+&{/soc/rsc@18900000/drv@2/rpmh-regulator-l8b-e0} {
+};
+
+&{/soc/rsc@18900000/drv@2/rpmh-regulator-l8b-e0/regulator-pmh0101-l8} {
+};
+
+&{/soc/rsc@18900000/drv@2/rpmh-regulator-l11b-e0/regulator-pmh0101-l11} {
+};

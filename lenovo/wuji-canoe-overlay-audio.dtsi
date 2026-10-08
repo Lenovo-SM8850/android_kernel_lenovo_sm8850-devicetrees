@@ -1,0 +1,121 @@
+// SPDX-License-Identifier: GPL-2.0
+#include "canoe-common-components.dtsi"
+// Canoe audio and amplifier fragments.
+	lenovo_356: fragment@202 {
+		__overlay__ {
+			#size-cells = <0x1>;
+			#address-cells = <0x1>;
+			lenovo_32a: lpass-cdc-clk-rsc-mngr {
+			};
+			lenovo_32b: rx-macro@6AC0000 {
+				lenovo_32c: rx_swr_master {
+					#size-cells = "", "", "", "";
+					#address-cells = <0x2>;
+					lenovo_32d: swr_haptics@f0170220 {
+					};
+				};
+			};
+			lenovo_342: va-macro@7660000 {
+				lenovo_343: va_swr_master {
+					#size-cells = "", "", "", "";
+					#address-cells = <0x2>;
+				};
+			};
+			lenovo_344: tx-macro@6AE0000 {
+			};
+		};
+	};
+	lenovo_357: fragment@204 {
+		__overlay__ {
+		};
+	};
+	lenovo_358: fragment@206 {
+		__overlay__ {
+		};
+	};
+	lenovo_359: fragment@208 {
+		__overlay__ {
+		};
+	};
+	lenovo_35a: fragment@210 {
+		__overlay__ {
+		};
+	};
+	lenovo_35b: fragment@212 {
+		__overlay__ {
+			lenovo_345: fm_i2s1_pinctrl {
+				#gpio-cells = "", "", "", "";
+			};
+			lenovo_346: tert_mi2s_pinctrl {
+				#gpio-cells = "", "", "", "";
+			};
+			lenovo_347: quat_mi2s_pinctrl {
+				#gpio-cells = "", "", "", "";
+			};
+			lenovo_348: quin_mi2s_pinctrl {
+				#gpio-cells = "", "", "", "";
+			};
+			lenovo_349: sen_mi2s_pinctrl {
+				#gpio-cells = "", "", "", "";
+			};
+			lenovo_34a: sep_mi2s_pinctrl {
+				#gpio-cells = "", "", "", "";
+			};
+			lenovo_34b: cdc_dmic45_pinctrl {
+				#gpio-cells = "", "", "", "";
+			};
+			lenovo_34c: cdc_dmic67_pinctrl {
+				#gpio-cells = "", "", "", "";
+			};
+		};
+	};
+	lenovo_35c: fragment@214 {
+		__overlay__ {
+		};
+	};
+	lenovo_35d: fragment@216 {
+		__overlay__ {
+		};
+	};
+	lenovo_35e: fragment@218 {
+		__overlay__ {
+		};
+	};
+	lenovo_35f: fragment@220 {
+		__overlay__ {
+			lenovo_34d: wcd939x-codec {
+				lenovo_34e: qcom,wcd-mb1-reg {
+				};
+				lenovo_34f: qcom,wcd-mb2-reg {
+				};
+				lenovo_350: qcom,wcd-mb3-reg {
+				};
+				lenovo_351: qcom,wcd-mb4-reg {
+				};
+			};
+			lenovo_352: wcd9378-codec {
+			};
+			lenovo_353: wcd937x-codec {
+			};
+		};
+	};
+	lenovo_360: fragment@222 {
+		__overlay__ {
+		};
+	};
+	lenovo_361: fragment@224 {
+		__overlay__ {
+			port@0 {
+			};
+			port@1 {
+			};
+		};
+	};
+	lenovo_362: fragment@228 {
+		__overlay__ {
+			aw882xx_smartpa@34 {
+			};
+			aw882xx_smartpa@37 {
+			};
+		};
+	};

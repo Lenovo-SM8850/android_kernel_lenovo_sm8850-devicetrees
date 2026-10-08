@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-2.0
+// NFC/eSE fragments omitted: hardware is not fitted.
+/dts-v1/;
+/plugin/;
+
+/ {
+	#include "wuji-canoe-overlay-pmic-storage.dtsi"
+	#include "wuji-canoe-overlay-connectivity.dtsi"
+	#include "wuji-canoe-overlay-display.dtsi"
+	#include "wuji-canoe-overlay-input-sensors.dtsi"
+	#include "wuji-canoe-overlay-audio.dtsi"
+
+};

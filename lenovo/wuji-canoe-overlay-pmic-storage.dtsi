@@ -1,0 +1,827 @@
+// SPDX-License-Identifier: GPL-2.0
+#include "canoe-common-components.dtsi"
+// Canoe power, charging, and storage fragments.
+	fragment@0 {
+		__overlay__ {
+			lenovo_48: pmk8850@0 {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				pmic-ecid@100 {
+				};
+				lenovo_49: sdam@7000 {
+					#address-cells = <0x1>;
+					#size-cells = <0x1>;
+				};
+				lenovo_4a: sdam@7100 {
+					#address-cells = <0x1>;
+					#size-cells = <0x1>;
+					lenovo_4b: bob1-off-mode-enable@50 {
+					};
+					lenovo_4e: fmd_cont_after_pon@9c {
+					};
+				};
+				lenovo_51: sdam@9a00 {
+					#address-cells = <0x1>;
+					#size-cells = <0x1>;
+				};
+				pon_hlos@1300 {
+					pwrkey {
+					};
+					resin {
+					};
+				};
+				lenovo_52: sdam@b600 {
+					lenovo_53: usb-mode@50 {
+					};
+				};
+				lenovo_54: pinctrl@b800 {
+					#gpio-cells = <0x2>;
+					#interrupt-cells = <0x2>;
+					lenovo_55: lcd-bl-pwm-default-state {
+					};
+					lenovo_56: xoagg-therm-default-state {
+					};
+					lcm_therm {
+					};
+				};
+				lenovo_57: rtc@6100 {
+				};
+				pmk8850-pwm {
+					#address-cells = <0x1>;
+					#size-cells = <0>;
+					#pwm-cells = <0x2>;
+				};
+				lenovo_5a: qcom,voltage-adj-device {
+				};
+				btl {
+				};
+				qcom,power-telemetry-data-share-device {
+				};
+			};
+			pmh0101@1 {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				pmic-ecid@100 {
+				};
+				lenovo_5b: pinctrl@8800 {
+					#gpio-cells = <0x2>;
+					#interrupt-cells = <0x2>;
+					lenovo_5c: qtm-therm-default-state {
+					};
+					lenovo_5d: cam-sensor-1p8-rst0-active-state {
+					};
+					lenovo_5e: cam-sensor-1p8-rst0-suspend-state {
+					};
+					lenovo_5f: pmh0101-bidir-lvl-shifter1-state {
+					};
+					lenovo_60: pmh0101-bidir-lvl-shifter2-state {
+					};
+					lenovo_61: pmh0101-bidir-lvl-shifter3-state {
+					};
+					lenovo_62: pmh0101-bidir-lvl-shifter4-state {
+					};
+					flash_led_ntc {
+					};
+					quiet_therm {
+					};
+					fast_chg_therm {
+					};
+				};
+				lenovo_63: led-controller {
+					#address-cells = <0x1>;
+					#size-cells = <0>;
+					#pwm-cells = <0x2>;
+					led@1 {
+					};
+					led@2 {
+					};
+					led@3 {
+					};
+				};
+				lenovo_64: led-controller@ee00 {
+					lenovo_66: led-1 {
+					};
+					lenovo_67: led-2 {
+					};
+				};
+			};
+			lenovo_68: pmh0110@3 {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				pmic-ecid@100 {
+				};
+			};
+			lenovo_69: pmh0110@5 {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				pmic-ecid@100 {
+				};
+			};
+			lenovo_6a: pmh0110@6 {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				pmic-ecid@100 {
+				};
+				lenovo_6b: pinctrl@8800 {
+					#gpio-cells = <0x2>;
+					#interrupt-cells = <0x2>;
+				};
+			};
+			lenovo_6c: pmh0110@8 {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				pmic-ecid@100 {
+				};
+			};
+		};
+	};
+	fragment@1 {
+		__overlay__ {
+			qcom,pmd802x@4 {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				pmic-ecid@100 {
+				};
+				lenovo_71: amoled-ecm@f900 {
+				};
+				lenovo_72: qcom-amoled {
+					#address-cells = <0x1>;
+					#size-cells = <0>;
+					lenovo_73: ibb@f800 {
+					};
+					lenovo_74: elvdd@f900 {
+					};
+					lenovo_75: oledb@fa00 {
+					};
+				};
+			};
+			qcom,pmih010x@7 {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				pmic-ecid@100 {
+				};
+				lenovo_76: pinctrl@8800 {
+					#gpio-cells = <0x2>;
+					#interrupt-cells = <0x2>;
+					ufs_therm {
+					};
+					fcam_ntc {
+					};
+					top_chg_therm {
+					};
+					batt2_pack_therm {
+					};
+				};
+				lenovo_77: eusb2-repeater@fd00 {
+				};
+				lenovo_78: qcom,hv-haptics@f000 {
+					effect_0 {
+					};
+					effect_1 {
+					};
+					effect_2 {
+					};
+					effect_3 {
+					};
+					effect_4 {
+					};
+					effect_5 {
+					};
+					primitive_0 {
+					};
+					primitive_1 {
+					};
+					primitive_2 {
+					};
+					primitive_3 {
+					};
+					primitive_4 {
+					};
+					primitive_5 {
+					};
+					primitive_6 {
+					};
+					primitive_7 {
+					};
+					primitive_8 {
+					};
+				};
+				lenovo_7a: bcl@4900 {
+					#thermal-sensor-cells = <0x1>;
+				};
+			};
+			pmh0104@9 {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				pmic-ecid@100 {
+				};
+			};
+			qcom,pmr735d@a {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				lenovo_7c: pmic-ecid@100 {
+				};
+				lenovo_7d: pinctrl@8800 {
+					#gpio-cells = <0x2>;
+					#interrupt-cells = <0x2>;
+				};
+			};
+			lenovo_7e: qcom,pm8010@4 {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				lenovo_7f: pm8010e-temp-alarm@2400 {
+					#thermal-sensor-cells = "", "", "", "";
+				};
+			};
+			lenovo_80: qcom,pm8010@c {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				pmic-ecid@100 {
+				};
+			};
+			lenovo_81: qcom,pm8010@d {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				pmic-ecid@100 {
+				};
+			};
+		};
+	};
+	fragment@2 {
+		__overlay__ {
+			reboot_reason {
+			};
+			pmic-pon-log {
+			};
+			lenovo_82: regulator-ocp-notifer {
+			};
+		};
+	};
+	fragment@3 {
+		__overlay__ {
+			power-zones {
+				soc {
+					cpu-m {
+					};
+					cpu-m-spare {
+					};
+					cpu-l {
+					};
+					cpu-l-spare {
+					};
+					gpu {
+					};
+					gpu-spare {
+					};
+					nsp {
+					};
+					nsp-spare {
+					};
+					debug-0 {
+					};
+					debug-1 {
+					};
+					debug-2 {
+					};
+					debug-3 {
+					};
+					debug-4 {
+					};
+					debug-5 {
+					};
+					debug-6 {
+					};
+					debug-7 {
+					};
+					debug-8 {
+					};
+					debug-9 {
+					};
+					debug-10 {
+					};
+					debug-11 {
+					};
+					debug-12 {
+					};
+				};
+			};
+		};
+	};
+	fragment@4 {
+		__overlay__ {
+			socd {
+				trips {
+					thermal-engine-trip {
+					};
+					thermal-hal-trip {
+					};
+					lenovo_83: socd-trip {
+					};
+				};
+				cooling-maps {
+				};
+			};
+			pmih010x-ibat-lvl0 {
+				trips {
+					lenovo_84: ibat-lvl0 {
+					};
+				};
+			};
+			pmih010x-ibat-lvl1 {
+				trips {
+					lenovo_85: ibat-lvl1 {
+					};
+				};
+			};
+			pmih010x-bcl-lvl0 {
+				trips {
+					thermal-engine-trip {
+					};
+					thermal-hal-trip {
+					};
+				};
+				cooling-maps {
+					lbat_lvl0 {
+					};
+				};
+			};
+			pmih010x-bcl-lvl1 {
+				trips {
+					thermal-engine-trip {
+					};
+					thermal-hal-trip {
+					};
+				};
+				cooling-maps {
+					lbat_lvl1 {
+					};
+				};
+			};
+			pmih010x-bcl-lvl2 {
+				trips {
+					thermal-engine-trip {
+					};
+					thermal-hal-trip {
+					};
+				};
+				cooling-maps {
+					lbat_gpu2 {
+					};
+				};
+			};
+			pmh0101-bcl-lvl0 {
+				trips {
+				};
+				cooling-maps {
+					vph_lvl0 {
+					};
+				};
+			};
+			pmh0101-bcl-lvl1 {
+				trips {
+				};
+				cooling-maps {
+					vph_lvl1 {
+					};
+				};
+			};
+			pmh0101-bcl-lvl2 {
+				trips {
+				};
+				cooling-maps {
+					vph_gpu2 {
+					};
+				};
+			};
+			lenovo_86: pmih010x_tz {
+				trips {
+					lenovo_87: trip0 {
+					};
+					lenovo_88: trip1 {
+					};
+					lenovo_89: trip2 {
+					};
+				};
+			};
+			lenovo_8a: pmh0101_tz {
+				trips {
+					lenovo_8b: trip0 {
+					};
+					lenovo_8c: trip1 {
+					};
+					lenovo_8d: trip2 {
+					};
+				};
+			};
+			lenovo_8e: pmh0110_d_tz {
+				trips {
+					lenovo_8f: trip1 {
+					};
+					lenovo_90: trip2 {
+					};
+				};
+				cooling-maps {
+					d_hvx {
+					};
+				};
+			};
+			lenovo_91: pmh0110_f_tz {
+				trips {
+					lenovo_92: trip1 {
+					};
+					lenovo_93: trip2 {
+					};
+				};
+				cooling-maps {
+					f_gpu {
+					};
+				};
+			};
+			lenovo_94: pmh0110_g_tz {
+				trips {
+					lenovo_95: trip1 {
+					};
+					lenovo_96: trip2 {
+					};
+				};
+				cooling-maps {
+					g_apc {
+					};
+				};
+			};
+			lenovo_97: pmh0110_i_tz {
+				trips {
+					lenovo_98: trip1 {
+					};
+					lenovo_99: trip2 {
+					};
+				};
+				cooling-maps {
+					i_apc {
+					};
+				};
+			};
+			lenovo_9a: pmd802x_tz {
+				trips {
+					lenovo_9b: trip0 {
+					};
+					lenovo_9c: trip1 {
+					};
+					lenovo_9d: trip2 {
+					};
+				};
+			};
+			lenovo_9e: pmih010x_lite_tz {
+				trips {
+					lenovo_9f: trip0 {
+					};
+					lenovo_a0: trip1 {
+					};
+					lenovo_a1: trip2 {
+					};
+				};
+			};
+			lenovo_a2: pmh0104_tz {
+				trips {
+					lenovo_a3: trip0 {
+					};
+					lenovo_a4: trip1 {
+					};
+					lenovo_a5: trip2 {
+					};
+				};
+			};
+			lenovo_a6: pmr735d_tz {
+				trips {
+					lenovo_a7: trip0 {
+					};
+					lenovo_a8: trip1 {
+					};
+					lenovo_a9: trip2 {
+					};
+				};
+			};
+			lenovo_aa: pm8010m_tz {
+				trips {
+					lenovo_ab: trip0 {
+					};
+					lenovo_ac: trip1 {
+					};
+					lenovo_ad: trip2 {
+					};
+				};
+			};
+			lenovo_ae: pm8010n_tz {
+				trips {
+					lenovo_af: trip0 {
+					};
+					lenovo_b0: trip1 {
+					};
+					lenovo_b1: trip2 {
+					};
+				};
+			};
+			vbat {
+				trips {
+					lenovo_b2: vbat-lvl0 {
+					};
+					lenovo_b3: vbat-lvl1 {
+					};
+					lenovo_b4: vbat-lvl2 {
+					};
+				};
+			};
+		};
+	};
+	fragment@5 {
+		__overlay__ {
+			gpio_keys {
+				vol_up {
+				};
+			};
+		};
+	};
+	fragment@6 {
+		__overlay__ {
+		};
+	};
+	fragment@7 {
+		__overlay__ {
+		};
+	};
+	fragment@8 {
+		__overlay__ {
+		};
+	};
+	fragment@9 {
+		__overlay__ {
+		};
+	};
+	fragment@10 {
+		__overlay__ {
+		};
+	};
+	fragment@11 {
+		__overlay__ {
+			#address-cells = <0x1>;
+			#size-cells = <0>;
+			lenovo_b5: redriver@1c {
+			};
+		};
+	};
+	fragment@12 {
+		__overlay__ {
+		};
+	};
+	fragment@13 {
+		__overlay__ {
+			ports {
+				port@0 {
+				};
+				port@1 {
+				};
+			};
+		};
+	};
+	fragment@14 {
+		__overlay__ {
+			connector {
+				ports {
+					#address-cells = <0x1>;
+					#size-cells = <0>;
+					port@0 {
+					};
+					port@1 {
+					};
+				};
+			};
+			connector1 {
+				ports {
+					port@0 {
+					};
+					port@1 {
+					};
+				};
+			};
+		};
+	};
+	fragment@15 {
+		__overlay__ {
+			#address-cells = <0x1>;
+			#size-cells = <0>;
+		};
+	};
+	fragment@16 {
+		__overlay__ {
+		};
+	};
+	fragment@17 {
+		__overlay__ {
+		};
+	};
+	fragment@18 {
+		__overlay__ {
+			goodix_fp {
+			};
+		};
+	};
+	fragment@19 {
+		__overlay__ {
+			touch@0 {
+			};
+		};
+	};
+	fragment@20 {
+		__overlay__ {
+		};
+	};
+	fragment@21 {
+		__overlay__ {
+			haptic_hv_l@5A {
+			};
+			haptic_hv_r@5B {
+			};
+		};
+	};
+	fragment@22 {
+		__overlay__ {
+			sys_temp_support {
+			};
+		};
+	};
+	fragment@23 {
+		__overlay__ {
+			xo-therm {
+				trips {
+					active-config0 {
+					};
+					active-config1 {
+					};
+					shutdown-trip {
+					};
+				};
+				cooling-maps {
+					therm_cdev0 {
+					};
+					therm_cdev1 {
+					};
+					display_cdev1 {
+					};
+					display_cdev2 {
+					};
+					display_cdev3 {
+					};
+				};
+			};
+			ap-therm {
+				trips {
+				};
+			};
+			rear-cam-ntc {
+				trips {
+				};
+			};
+			wlan-therm {
+				trips {
+				};
+			};
+			fast-chg-therm {
+				trips {
+				};
+			};
+			top-chg-therm {
+				trips {
+				};
+			};
+			batt-pack-therm {
+				trips {
+				};
+			};
+			usb1-conn-therm {
+				trips {
+				};
+			};
+			batt2-pack-therm {
+				trips {
+				};
+			};
+			usb2-conn-therm {
+				trips {
+				};
+			};
+			flash-led-ntc {
+				trips {
+				};
+			};
+			quiet-therm {
+				trips {
+				};
+			};
+			ufs-therm {
+				trips {
+				};
+			};
+			fcam-ntc {
+				trips {
+				};
+			};
+			lcm-thermal {
+				trips {
+				};
+			};
+		};
+	};
+	fragment@24 {
+		__overlay__ {
+			i2c@104 {
+				#address-cells = <0x1>;
+				#size-cells = <0>;
+				smb1501@68 {
+				};
+				smb1501@69 {
+				};
+				cps4061@30 {
+				};
+			};
+		};
+	};
+	fragment@25 {
+		__overlay__ {
+		};
+	};
+	fragment@26 {
+		__overlay__ {
+		};
+	};
+	fragment@27 {
+		__overlay__ {
+			sgm66075@77 {
+			};
+		};
+	};
+	fragment@28 {
+		__overlay__ {
+		};
+	};
+	fragment@29 {
+		__overlay__ {
+		};
+	};
+	fragment@30 {
+		__overlay__ {
+		};
+	};
+	fragment@31 {
+		__overlay__ {
+			aw22xxx_led@6a {
+				aw22xxx,led {
+				};
+			};
+		};
+	};
+	fragment@32 {
+		__overlay__ {
+		};
+	};
+	fragment@33 {
+		__overlay__ {
+			qcom_ramoops {
+			};
+			swtp {
+			};
+		};
+	};
+	fragment@34 {
+		__overlay__ {
+			rpmh-regulator-l13b-e0 {
+			};
+		};
+	};
+	fragment@35 {
+		__overlay__ {
+			lenovo_b9: qcom,qbt_handler {
+			};
+		};
+	};
+	fragment@36 {
+		__overlay__ {
+			qcom,pmd802x@4 {
+			};
+			qcom,pm8010@4 {
+			};
+			qcom,pm8010@c {
+			};
+			qcom,pm8010@d {
+			};
+		};
+	};
+	fragment@37 {
+		__overlay__ {
+			pmd802x@4 {
+			};
+			pm8010@c {
+			};
+			pm8010@d {
+			};
+		};
+	};

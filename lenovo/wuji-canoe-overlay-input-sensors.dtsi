@@ -1,0 +1,150 @@
+// SPDX-License-Identifier: GPL-2.0
+// Canoe input and sensor fragments.
+	lenovo_27c: fragment@185 {
+		__overlay__ {
+		};
+	};
+	lenovo_27d: fragment@187 {
+		__overlay__ {
+		};
+	};
+	lenovo_27e: fragment@189 {
+		__overlay__ {
+		};
+	};
+	lenovo_27f: fragment@191 {
+		__overlay__ {
+		};
+	};
+	lenovo_280: fragment@193 {
+		__overlay__ {
+			touch@0 {
+			};
+		};
+	};
+	lenovo_281: fragment@195 {
+		__overlay__ {
+		};
+	};
+	lenovo_282: fragment@197 {
+		__overlay__ {
+			goodix_fp {
+			};
+		};
+	};
+	lenovo_354: fragment@198 {
+		__overlay__ {
+			lenovo_316: ext_mclk1_c_active {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_317: ext_mclk1_c_sleep {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_318: ext_mclk1_b_active {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_319: ext_mclk1_b_sleep {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_31a: ext_mclk1_a_active {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_31b: ext_mclk1_a_sleep {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_31c: lpass_lpi_dbg_clk_active {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_31d: lpass_lpi_dbg_clk_sleep {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_31e: ext_mclk1_d_active {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_31f: ext_mclk1_d_sleep {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_320: slimbus_clk_active {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_321: slimbus_clk_sleep {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_322: slimbus_data_active {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_323: slimbus_data_sleep {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_324: ext_mclk1_e_active {
+				mux {
+				};
+				config {
+				};
+			};
+			lenovo_325: ext_mclk1_e_sleep {
+				mux {
+				};
+				config {
+				};
+			};
+		};
+	};
+	lenovo_355: fragment@200 {
+		__overlay__ {
+			lenovo_326: wsa_core_clk {
+				#clock-cells = <0x1>;
+			};
+			lenovo_327: wsa2_core_clk {
+				#clock-cells = <0x1>;
+			};
+			lenovo_328: wsa_core_tx_clk {
+				#clock-cells = <0x1>;
+			};
+			lenovo_329: wsa2_core_tx_clk {
+				#clock-cells = <0x1>;
+			};
+		};
+	};
