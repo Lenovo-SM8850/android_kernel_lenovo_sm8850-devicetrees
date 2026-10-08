@@ -182,7 +182,19 @@
 			#size-cells = "", "", "", "";
 			#address-cells = <0x1>;
 			i2c_et5907@35 {
+				lenovo_e3: ldo_1 {
+				};
+				lenovo_ec: ldo_2 {
+				};
+				lenovo_ed: ldo_3 {
+				};
+				lenovo_e4: ldo_4 {
+				};
+				lenovo_e1: ldo_5 {
+				};
 				lenovo_f3: ldo_6 {
+				};
+				lenovo_e2: ldo_7 {
 				};
 			};
 		};
@@ -190,21 +202,138 @@
 	lenovo_f5: fragment@67 {
 		target = <&soc>;
 		__overlay__ {
+			lenovo_eb: qcom,camera-flash1 {
+				status = "ok";
+				leds = <&lenovo_65>;
+				compatible = "qcom,camera-flash";
+				cell-index = <0x1>;
+			};
 			qcom,cam-res-mgr {
+				status = "ok";
+				compatible = "qcom,cam-res-mgr";
 			};
 		};
 	};
 	lenovo_f6: fragment@69 {
 		target = <&cam_cci0>;
 		__overlay__ {
+			lenovo_ea: qcom,actuator0 {
+				status = "ok";
+				rgltr-load-current = "", "", "", "", "", "", "", "";
+				rgltr-max-voltage = <0x2b2eb0 0x1b7740>;
+				rgltr-min-voltage = <0x2b2eb0 0x1b7740>;
+				rgltr-cntrl-support;
+				regulator-names = "cam_vaf", "cam_vio";
+				cam_vio-supply = <&lenovo_e2>;
+				cam_vaf-supply = <&lenovo_e1>;
+				cci-master = "", "", "", "";
+				compatible = "qcom,actuator";
+				cell-index = "", "", "", "";
+			};
+			lenovo_e9: qcom,eeprom0 {
+				status = "ok";
+				clock-rates = <0x124f800>;
+				clock-cntl-level = "nominal";
+				clock-names = "cam_clk";
+				clocks = <&rpmhcc 0x11>;
+				cci-master = "", "", "", "";
+				gpio-req-tbl-label = "CAM_RESET0_1P8";
+				gpio-req-tbl-flags = "", "", "", "";
+				gpio-req-tbl-num = "", "", "", "";
+				gpio-reset = "", "", "", "";
+				gpios = <&lenovo_6d 0xb 0x0>;
+				pinctrl-1 = <&lenovo_e7 &lenovo_e8>;
+				pinctrl-0 = <&lenovo_e5 &lenovo_e6>;
+				pinctrl-names = "cam_default", "cam_suspend";
+				gpio-no-mux = "", "", "", "";
+				rgltr-load-current = "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "";
+				rgltr-max-voltage = <0x1b7740 0x120930 0x2b2eb0 0x2b2eb0>;
+				rgltr-min-voltage = <0x1b7740 0x120930 0x2b2eb0 0x2b2eb0>;
+				rgltr-cntrl-support;
+				regulator-names = "cam_vio", "cam_vdig", "cam_vana", "cam_vaf";
+				cam_vaf-supply = <&lenovo_e1>;
+				cam_vana-supply = <&lenovo_e4>;
+				power-domains = <&camcc 0x5>;
+				cam_vdig-supply = <&lenovo_e3>;
+				cam_vio-supply = <&lenovo_e2>;
+				compatible = "qcom,eeprom";
+				cell-index = "", "", "", "";
+			};
 			qcom,cam-sensor0 {
+				status = "ok";
+				clock-rates = <0x124f800>;
+				clock-cntl-level = "nominal";
+				clock-names = "cam_clk";
+				clocks = <&rpmhcc 0x11>;
+				cci-master = "", "", "", "";
+				gpio-req-tbl-label = "CAM_RESET0_1P8";
+				gpio-req-tbl-flags = "", "", "", "";
+				gpio-req-tbl-num = "", "", "", "";
+				gpio-reset = "", "", "", "";
+				gpios = <&lenovo_6d 0xb 0x0>;
+				pinctrl-1 = <&lenovo_e7 &lenovo_e8>;
+				pinctrl-0 = <&lenovo_e5 &lenovo_e6>;
+				pinctrl-names = "cam_default", "cam_suspend";
+				gpio-no-mux = "", "", "", "";
+				rgltr-load-current = "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "";
+				rgltr-max-voltage = <0x1b7740 0x120930 0x2b2eb0 0x2b2eb0>;
+				rgltr-min-voltage = <0x1b7740 0x120930 0x2b2eb0 0x2b2eb0>;
+				rgltr-cntrl-support;
+				regulator-names = "cam_vio", "cam_vdig", "cam_vana", "cam_vaf";
+				cam_vaf-supply = <&lenovo_e1>;
+				cam_vana-supply = <&lenovo_e4>;
+				power-domains = <&camcc 0x5>;
+				cam_vdig-supply = <&lenovo_e3>;
+				cam_vio-supply = <&lenovo_e2>;
+				led-flash-src = <&lenovo_eb>;
+				actuator-src = <&lenovo_ea>;
+				eeprom-src = <&lenovo_e9>;
+				sensor-position-yaw = <0xb4>;
+				sensor-position-pitch = "", "", "", "";
+				sensor-position-roll = <0x5a>;
+				csiphy-sd-index = <0x3>;
+				compatible = "qcom,cam-sensor";
+				cell-index = "", "", "", "";
 			};
 		};
 	};
 	lenovo_f7: fragment@71 {
 		target = <&cam_cci2>;
 		__overlay__ {
+			lenovo_f2: qcom,eeprom1 {
+			};
 			qcom,cam-sensor1 {
+				status = "ok";
+				clock-rates = <0x124f800>;
+				clock-cntl-level = "nominal";
+				clock-names = "cam_clk";
+				clocks = <&rpmhcc 0x11>;
+				cci-master = <0x1>;
+				gpio-req-tbl-label = "CAM_RESET1_1P8";
+				gpio-req-tbl-flags = "", "", "", "";
+				gpio-req-tbl-num = "", "", "", "";
+				gpio-reset = "", "", "", "";
+				gpios = <&lenovo_6d 0xc 0x0>;
+				pinctrl-1 = <&lenovo_f0 &lenovo_f1>;
+				pinctrl-0 = <&lenovo_ee &lenovo_ef>;
+				pinctrl-names = "cam_default", "cam_suspend";
+				gpio-no-mux = "", "", "", "";
+				rgltr-load-current = "", "", "", "", "", "", "", "", "", "", "", "";
+				rgltr-max-voltage = <0x1b7740 0x1397a0 0x2bf200>;
+				rgltr-min-voltage = <0x1b7740 0x1397a0 0x2bf200>;
+				rgltr-cntrl-support;
+				regulator-names = "cam_vio", "cam_vdig", "cam_vana";
+				cam_vana-supply = <&lenovo_ed>;
+				power-domains = <&camcc 0x5>;
+				cam_vdig-supply = <&lenovo_ec>;
+				cam_vio-supply = <&lenovo_e2>;
+				eeprom-src = <&lenovo_f2>;
+				sensor-position-yaw = "", "", "", "";
+				sensor-position-pitch = "", "", "", "";
+				sensor-position-roll = <0x10e>;
+				csiphy-sd-index = <0x2>;
+				compatible = "qcom,cam-sensor";
+				cell-index = <0x1>;
 			};
 		};
 	};

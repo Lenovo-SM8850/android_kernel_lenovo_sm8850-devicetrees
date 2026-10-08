@@ -134,6 +134,28 @@
 						lenovo_3f: lcm_therm_default {
 						};
 					};
+					lenovo_e5: cam_sensor_mclk0_1p8_active {
+						power-source = "", "", "", "";
+						output-enable;
+						function = "func2";
+						pins = "gpio1";
+					};
+					lenovo_e7: cam_sensor_mclk0_1p8_suspend {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
+						function = "func2";
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES_2;
+					};
+					lenovo_ee: cam_sensor_mclk1_1p8_active {
+						power-source = "", "", "", "";
+						output-enable;
+						function = "func2";
+						pins = "gpio8";
+					};
+					lenovo_f0: cam_sensor_mclk1_1p8_suspend {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
+						function = "func2";
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK1_1P8_SUSPEND_PROPERTIES;
+					};
 				};
 				lenovo_57: rtc@6100 {
 					compatible = "qcom,pmk8350-rtc";
@@ -251,18 +273,29 @@
 					pmh0101_skin_therm {
 					};
 					pmh0101_rear_cam_ntc {
+						reg = <0x145>;
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_REAR_CAM_NTC_PROPERTIES;
+						qcom,adc-tm-type = <0x1>;
 					};
 					pmh0101_wlan_therm {
 					};
 					pmh0101_usb2_conn_therm {
 					};
 					pmh0101_flash_led_ntc {
+						reg = <0x14a>;
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMH0101_FLASH_LED_NTC_PROPERTIES;
+						qcom,pre-scaling = <0x1 0x1>;
+						qcom,adc-tm-type = <0x1>;
 					};
 					pmh0101_quiet_therm {
 					};
 					pmih010x_ufs_therm {
 					};
 					pmih010x_fcam_ntc {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_FCAM_NTC_PROPERTIES;
+						qcom,pre-scaling = <0x1 0x1>;
+						qcom,adc-tm-type = <0x1>;
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_VADC_9000_PMIH010X_UFS_THERM_PROPERTIES_2;
 					};
 					pmk8850_lcm_therm {
 					};
@@ -312,31 +345,51 @@
 					interrupt-controller;
 					#interrupt-cells = <0x2>;
 					lenovo_5c: qtm-therm-default-state {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 					};
 					lenovo_1: pa-therm2-default-state {
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 					};
 					lenovo_5d: cam-sensor-1p8-rst0-active-state {
+						pins = "gpio4";
+						function = "normal";
+						qcom,drive-strength = <0x2>;
+						input-disable;
+						output-enable;
+						output-high;
+						power-source = "", "", "", "";
 					};
 					lenovo_5e: cam-sensor-1p8-rst0-suspend-state {
+						pins = "gpio4";
+						function = "normal";
+						qcom,drive-strength = <0x2>;
+						input-disable;
+						output-enable;
+						output-low;
 					};
 					lenovo_5f: pmh0101-bidir-lvl-shifter1-state {
 						pins = "gpio11", "gpio12";
 						function = "normal";
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 					};
 					lenovo_60: pmh0101-bidir-lvl-shifter2-state {
 						pins = "gpio13", "gpio14";
 						function = "normal";
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 					};
 					lenovo_61: pmh0101-bidir-lvl-shifter3-state {
 						pins = "gpio15", "gpio16";
 						function = "normal";
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 					};
 					lenovo_62: pmh0101-bidir-lvl-shifter4-state {
 						pins = "gpio17", "gpio18";
 						function = "normal";
+						LENOVO_CANOE_SPMI0_BUS_PMK8850_0_PINCTRL_B800_CAM_SENSOR_MCLK0_1P8_SUSPEND_PROPERTIES;
 					};
 					flash_led_ntc {
 						lenovo_38: flash_led_ntc_default {
+							pins = "gpio1";
 							bias-high-impedance;
 						};
 					};
@@ -552,7 +605,12 @@
 					interrupt-controller;
 					#interrupt-cells = <0x2>;
 					lenovo_e0: cam_ldo_en_gpio {
+						qcom,drive-strength = <0x2>;
+						power-source = <0x1>;
 						bias-disable;
+						output-high;
+						function = "normal";
+						pins = "gpio9";
 					};
 				};
 			};
@@ -579,11 +637,42 @@
 					#gpio-cells = <0x2>;
 					interrupt-controller;
 					#interrupt-cells = <0x2>;
+					lenovo_ef: cam-sensor-1p8-rst1-active-state {
+						pins = "gpio12";
+						function = "normal";
+						qcom,drive-strength = <0x2>;
+						input-disable;
+						output-enable;
+						output-high;
+						power-source = "", "", "", "";
+					};
+					lenovo_f1: cam-sensor-1p8-rst1-suspend-state {
+						pins = "gpio12";
+						function = "normal";
+						qcom,drive-strength = <0x2>;
+						input-disable;
+						output-enable;
+						output-low;
+					};
 					lenovo_34: touch_avdd_active {
 						bias-disable;
 					};
 					lenovo_35: touch_avdd_sleep {
 						bias-disable;
+					};
+					lenovo_e6: cam-sensor-1p8-rst0-active-state {
+						power-source = "", "", "", "";
+						output-enable;
+						input-disable;
+						qcom,drive-strength = <0x2>;
+						function = "normal";
+						pins = "gpio11";
+					};
+					lenovo_e8: cam-sensor-1p8-rst0-suspend-state {
+						LENOVO_CANOE_SPMI0_BUS_PMH0110_8_PINCTRL_8800_CAM_SENSOR_1P8_RST0_SUSPEND_STATE_PROPERTIES;
+						qcom,drive-strength = <0x2>;
+						function = "normal";
+						LENOVO_CANOE_SPMI0_BUS_PMH0110_8_PINCTRL_8800_CAM_SENSOR_1P8_RST0_SUSPEND_STATE_PROPERTIES_2;
 					};
 				};
 			};
@@ -681,6 +770,7 @@
 					};
 					fcam_ntc {
 						lenovo_3c: fcam_ntc_default {
+							LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_PINCTRL_8800_FCAM_NTC_FCAM_NTC_DEFAULT_BODY;
 						};
 					};
 					top_chg_therm {
@@ -1418,55 +1508,73 @@
 				};
 			};
 			rear-cam-ntc {
+				thermal-sensors = <&lenovo_6 0x145>;
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			wlan-therm {
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			fast-chg-therm {
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			top-chg-therm {
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			batt-pack-therm {
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			usb1-conn-therm {
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			batt2-pack-therm {
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			usb2-conn-therm {
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			flash-led-ntc {
+				thermal-sensors = <&lenovo_6 0x14a>;
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			quiet-therm {
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			ufs-therm {
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			fcam-ntc {
+				polling-delay-passive = "", "", "", "";
+				polling-delay = "", "", "", "";
+				thermal-sensors = <&lenovo_6 0x275e>;
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 			lcm-thermal {
 				trips {
+					LENOVO_CANOE_THERMAL_ZONES_FLASH_LED_NTC_TRIPS_BODY;
 				};
 			};
 		};
