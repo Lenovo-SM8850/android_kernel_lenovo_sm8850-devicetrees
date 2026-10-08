@@ -1115,20 +1115,26 @@
 	fragment@8 {
 		target = <&ufsphy_mem>;
 		__overlay__ {
+			LENOVO_CANOE_UFSPHY_MEM_BODY;
 		};
 	};
 	fragment@9 {
 		target = <&ufshc_mem>;
 		__overlay__ {
+			LENOVO_CANOE_UFS_MEMORY_PROPERTIES;
 		};
 	};
 	fragment@10 {
 		target = <&sdhc_2>;
 		__overlay__ {
+			LENOVO_CANOE_SDHC_2_PROPERTIES;
 			qcom,vdd-io-current-level = <0x0 0x55f0>;
 			pinctrl-names = "default", "sleep";
+			LENOVO_CANOE_SDHC_2_PROPERTIES_2;
 			cd-gpios = <&tlmm 0x37 0x1>;
+			LENOVO_CANOE_SDHC_2_PROPERTIES_3;
 			qcom,external-fb-clk;
+			LENOVO_CANOE_SDHC_2_PROPERTIES_4;
 		};
 	};
 	fragment@11 {
