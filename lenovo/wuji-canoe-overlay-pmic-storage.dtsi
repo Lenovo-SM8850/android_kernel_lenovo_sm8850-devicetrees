@@ -115,6 +115,7 @@
 				lenovo_52: sdam@b600 {
 					LENOVO_CANOE_SPMI0_BUS_PMK8850_0_SDAM_B600_PROPERTIES;
 					lenovo_53: usb-mode@50 {
+						reg = <0x50 0x1>;
 					};
 				};
 				lenovo_5: sdam@b700 {
@@ -626,6 +627,13 @@
 					interrupt-controller;
 					#interrupt-cells = <0x2>;
 					eusb2_reset_ctrl {
+						lenovo_32: eusb2_reset_ctrl_default {
+							LENOVO_CANOE_SPMI0_BUS_PMH0110_5_PINCTRL_8800_EUSB2_RESET_CTRL_EUSB2_RESET_CTRL_DEFAULT_PROPERTIES;
+							function = "normal";
+							LENOVO_CANOE_SPMI0_BUS_PMH0110_5_PINCTRL_8800_EUSB2_RESET_CTRL_EUSB2_RESET_CTRL_DEFAULT_PROPERTIES_2;
+							power-source = <0x1>;
+							qcom,drive-strength = <0x2>;
+						};
 					};
 					lenovo_125: sde-disp0-rst-1p2-active-state {
 						power-source = <0x2>;
@@ -857,6 +865,8 @@
 					};
 				};
 				lenovo_77: eusb2-repeater@fd00 {
+					LENOVO_CANOE_SPMI1_BUS_QCOM_PMIH010X_7_EUSB2_REPEATER_FD00_PROPERTIES;
+					qcom,param-override-seq = <0x2 0x54>;
 				};
 				lenovo_78: qcom,hv-haptics@f000 {
 					compatible = "qcom,hv-haptics";
@@ -1016,7 +1026,18 @@
 					interrupt-controller;
 					#interrupt-cells = <0x2>;
 					lenovo_d6: bt_uwb_en {
+						power-source = <0x1>;
 						bias-disable;
+						output-enable;
+						input-disable;
+						function = "normal";
+						pins = "gpio5";
+					};
+					lenovo_d8: bt_fmd_clk_en {
+						power-source = <0x1>;
+						LENOVO_CANOE_SPMI1_BUS_PMH0104_9_PINCTRL_8800_BT_FMD_CLK_EN_PROPERTIES;
+						function = "normal";
+						LENOVO_CANOE_SPMI1_BUS_PMH0104_9_PINCTRL_8800_BT_FMD_CLK_EN_PROPERTIES_2;
 					};
 				};
 			};
@@ -1678,6 +1699,7 @@
 		target = <&pcie>;
 		__overlay__ {
 			power-domains = <&gcc 0x1>;
+			LENOVO_CANOE_PCIE_PROPERTIES;
 		};
 	};
 	fragment@8 {
@@ -1726,6 +1748,7 @@
 	fragment@12 {
 		target = <&usb_qmp_dp_phy>;
 		__overlay__ {
+			LENOVO_CANOE_USB_QMP_DP_PHY_BODY;
 		};
 	};
 	fragment@13 {
@@ -1773,6 +1796,16 @@
 			#address-cells = <0x1>;
 			#size-cells = <0>;
 			lenovo_33: eusb2_repeater@4f {
+				status = "ok";
+				compatible = "nxp,eusb2-repeater";
+				reg = <0x4f>;
+				vdd18-supply = <&L15B_E0>;
+				vdd3-supply = <&L5B_E0>;
+				reset-gpio = <&lenovo_31 0xe 0x0>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&lenovo_32>;
+				qcom,param-override-seq-c1 = <0x30 0x6 0x2 0x7 0x64 0x8 0x3 0xa>;
+				qcom,param-override-seq-c2 = <0x30 0x6 0x2 0x7 0x64 0x8 0x3 0xa>;
 			};
 		};
 	};
@@ -1786,6 +1819,7 @@
 		target = <&eusb2_phy0>;
 		__overlay__ {
 			dummy-supply = <&lenovo_33>;
+			usb-repeater = <&lenovo_33>;
 		};
 	};
 	fragment@18 {
@@ -2095,6 +2129,7 @@
 		target = <&soc>;
 		__overlay__ {
 			lenovo_b9: qcom,qbt_handler {
+				status = "disabled";
 			};
 		};
 	};
