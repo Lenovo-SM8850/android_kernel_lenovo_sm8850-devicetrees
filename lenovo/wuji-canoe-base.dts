@@ -18,7 +18,9 @@
 };
 
 / {
+	lenovo,cellular-hardware-info;
 	model = "Qualcomm Technologies, Inc. Canoe v2 SoC";
+	compatible = "lenovo,wuji", "qcom,canoe";
 	qcom,msm-id = <0x294 0x20000>;
 	qcom,board-id = <0 0>;
 };
