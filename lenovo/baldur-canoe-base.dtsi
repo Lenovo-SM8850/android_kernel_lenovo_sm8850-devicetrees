@@ -118,7 +118,7 @@
 };
 
 &{/soc/apps-smmu@15000000/nsp_qtb@7d3000} {
-	qcom,iova-width = <0x22>;
+	qcom,iova-width = <0x28>;
 };
 
 &{/soc/arbiter@c400000/spmi@c426000/pmk8850@0/vadc@9000/pmh0101_qtm_therm} {
