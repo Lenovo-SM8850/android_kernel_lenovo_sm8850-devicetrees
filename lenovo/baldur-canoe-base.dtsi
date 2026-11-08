@@ -253,6 +253,10 @@
 	interconnect-names = "rproc_ddr\0rproc_cnoc";
 };
 
+&{/soc/ipclite} {
+	global_par_custom_val = <0x30>;
+};
+
 &{/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a94000} {
 	status = "okay";
 };
