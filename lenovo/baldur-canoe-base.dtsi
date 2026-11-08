@@ -4,9 +4,6 @@
 // TB323FU base entry 17 and overlay entry 40 deltas over the QTI CanoeP v2 techpack set.
 
 /delete-node/ &{/reserved-memory/ramoops-region};
-/delete-node/ &{/soc/funnel@11163000/in-ports};
-/delete-node/ &{/soc/qcom,gpu-coresight-cx};
-/delete-node/ &{/soc/qcom,gpu-coresight-gx};
 /delete-node/ &{/soc/qcom,mdss_dsi_ctrl0@9ac0000/qcom,ctrl-supply-entries/qcom,ctrl-supply-entry@1};
 /delete-node/ &{/soc/qcom,mdss_dsi_ctrl1@9ac3000/qcom,ctrl-supply-entries/qcom,ctrl-supply-entry@1};
 /delete-node/ &{/soc/qcom,mdss_dsi_phy0@9ac1500/qcom,phy-supply-entries/qcom,phy-supply-entry@1};
@@ -132,43 +129,62 @@
 	/delete-property/ status;
 };
 
-&{/soc/audio-qmi/in-ports} {
-	/delete-property/ #address-cells;
-	/delete-property/ #size-cells;
-};
-
-&{/soc/audio_etm0/out-ports} {
-	/delete-property/ #address-cells;
-	/delete-property/ #size-cells;
-};
-
 &{/soc/clock-controller@3d90000} {
 	clock-names = "bi_tcxo\0gpll0_out_main\0gpll0_out_main_div";
 	clocks = <&rpmhcc 0x0 &gcc 0x23 &gcc 0x24>;
 };
 
 &{/soc/funnel@11163000} {
-	status = "disabled";
+	status = "ok";
+
+	in-ports {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		port@0 {
+			reg = <0x00>;
+
+			funnel_gfx_in_gx_dbgc: endpoint {
+				remote-endpoint = <&gx_dbgc_out_funnel_gfx>;
+			};
+		};
+
+		port@1 {
+			reg = <0x01>;
+
+			funnel_gfx_in_cx_dbgc: endpoint {
+				remote-endpoint = <&cx_dbgc_out_funnel_gfx>;
+			};
+		};
+	};
 };
 
-&{/soc/lpass-stm/out-ports} {
-	/delete-property/ #address-cells;
-	/delete-property/ #size-cells;
-};
+&{/soc} {
+	qcom,gpu-coresight-cx {
+		compatible = "qcom,gpu-coresight-cx";
+		coresight-name = "coresight-gfx-cx";
 
-&{/soc/modem0-qmi/in-ports} {
-	/delete-property/ #address-cells;
-	/delete-property/ #size-cells;
-};
+		out-ports {
+			port {
+				cx_dbgc_out_funnel_gfx: endpoint {
+					remote-endpoint = <&funnel_gfx_in_cx_dbgc>;
+				};
+			};
+		};
+	};
 
-&{/soc/modem2-etm0/out-ports} {
-	/delete-property/ #address-cells;
-	/delete-property/ #size-cells;
-};
+	qcom,gpu-coresight-gx {
+		compatible = "qcom,gpu-coresight-gx";
+		coresight-name = "coresight-gfx";
 
-&{/soc/modem_etm0/out-ports} {
-	/delete-property/ #address-cells;
-	/delete-property/ #size-cells;
+		out-ports {
+			port {
+				gx_dbgc_out_funnel_gfx: endpoint {
+					remote-endpoint = <&funnel_gfx_in_gx_dbgc>;
+				};
+			};
+		};
+	};
 };
 
 &{/soc/pcie@1c00000} {
@@ -206,13 +222,25 @@
 };
 
 &{/soc/qcom,kgsl-3d0@3d00000} {
-	/delete-property/ qcom,gpu-qdss-stm;
-	reg = <0x00 0x3d00000 0x00 0x40000 0x00 0x3d50000 0x00 0x10000 0x00 0x3d61000 0x00 0x3000 0x00 0x3d9e000 0x00 0x2000 0x00 0x11100000 0x00 0x80000>;
-	reg-names = "kgsl_3d0_reg_memory\0rscc\0cx_dbgc\0cx_misc\0qdss_gfx";
+	reg = <0x00 0x3d00000 0x00 0x40000 0x00 0x3d50000 0x00 0x10000 0x00 0x3d61000 0x00 0x3000 0x00 0x3d9e000 0x00 0x2000 0x00 0x11100000 0x00 0x80000 0x00 0x10048000 0x00 0x8000 0x00 0x11305000 0x00 0x1000>;
+	reg-names = "kgsl_3d0_reg_memory\0rscc\0cx_dbgc\0cx_misc\0qdss_gfx\0qdss_etr\0qdss_tmc";
+	nvmem-cell-names = "gpu_debug_bus_bin\0debugbus_en\0gpu_niden_en\0speed_bin";
+	nvmem-cells = <&gpu_debug_bus_bin &debugbus_en &gpu_niden_en &gpu_speed_bin>;
 };
 
 &{/soc/qcom,mdss_dsi_ctrl0@9ac0000} {
 	/delete-property/ vdda-1p2-parent-supply;
+};
+&{/soc/qfprom@221c8000} {
+	debugbus_en: debugbus_en@783 {
+		reg = <0x783 0x01>;
+		bits = <0x01 0x01>;
+	};
+
+	gpu_niden_en: gpu_niden_en@783 {
+		reg = <0x783 0x01>;
+		bits = <0x06 0x01>;
+	};
 };
 
 &{/soc/qcom,mdss_dsi_ctrl1@9ac3000} {
@@ -266,31 +294,6 @@
 
 &{/soc/tlmm-vm-test} {
 	tlmm-vm-gpio-list = <&tlmm 0x56 0x0 &tlmm 0x57 0x0 &tlmm 0x61 0x0 &tlmm 0x62 0x0 &tlmm 0x30 0x0 &tlmm 0x31 0x0 &tlmm 0x32 0x0 &tlmm 0x33 0x0 &tlmm 0x9e 0x0 &tlmm 0x42 0x0 &tlmm 0x64 0x0 &tlmm 0x8 0x0 &tlmm 0x9 0x0 &tlmm 0xa 0x0 &tlmm 0xb 0x0 &tlmm 0x58 0x0>;
-};
-
-&{/soc/tpdm@11334000/out-ports} {
-	/delete-property/ #address-cells;
-	/delete-property/ #size-cells;
-};
-
-&{/soc/tpdm@11346000/out-ports} {
-	/delete-property/ #address-cells;
-	/delete-property/ #size-cells;
-};
-
-&{/soc/tpdm@11350000/out-ports} {
-	/delete-property/ #address-cells;
-	/delete-property/ #size-cells;
-};
-
-&{/soc/tpdm@11351000/out-ports} {
-	/delete-property/ #address-cells;
-	/delete-property/ #size-cells;
-};
-
-&{/soc/turing-etm0/out-ports} {
-	/delete-property/ #address-cells;
-	/delete-property/ #size-cells;
 };
 
 // The current DTBO replaces these endpoint handles without rewriting all
