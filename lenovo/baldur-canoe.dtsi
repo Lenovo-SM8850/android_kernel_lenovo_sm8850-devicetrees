@@ -13062,6 +13062,26 @@
 
 };
 
+&swr0 {
+	qcom,swr-master-version = <0x2000000>;
+};
+
+&swr1 {
+	qcom,swr-master-version = <0x2000000>;
+};
+
+&swr2 {
+	qcom,swr-master-version = <0x2000000>;
+};
+
+&swr3 {
+	qcom,swr-master-version = <0x2000000>;
+};
+
+&swr4 {
+	qcom,swr-master-version = <0x2000000>;
+};
+
 &tlmm {
 
 	cnss_bt_sw_ctrl: cnss_wlan_sw_ctrl {
