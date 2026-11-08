@@ -1,12 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "canoe-common-components.dtsi"
 #include "canoe-common-base.dtsi"
-// TB323FU_CN_OPEN_USER_Q00020.0_A16_ZUXOS_2.0.12.088_ST_260610 base entry 12 delta over the QTI CanoeP v2 techpack set.
+// TB323FU base entry 17 and overlay entry 40 deltas over the QTI CanoeP v2 techpack set.
 
-/delete-node/ &{/ddr-regions};
-/delete-node/ &{/reserved-memory/hypervisor_extended_heap_region@0xc3dd0000};
 /delete-node/ &{/reserved-memory/ramoops-region};
-/delete-node/ &{/reserved-memory/reserved_region@80e00000};
 /delete-node/ &{/soc/funnel@11163000/in-ports};
 /delete-node/ &{/soc/qcom,gpu-coresight-cx};
 /delete-node/ &{/soc/qcom,gpu-coresight-gx};
@@ -19,13 +16,6 @@
 &{/} {
 	product_region: product_region {
 		build_region = "PRC";
-	};
-};
-
-&{/reserved-memory} {
-	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@80e00000 {
-		no-map;
-		reg = <0x00 0x80e00000 0x00 0x400000>;
 	};
 };
 
