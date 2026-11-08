@@ -4,7 +4,6 @@
 // TB323FU base entry 17 and overlay entry 40 deltas over the QTI CanoeP v2 techpack set.
 
 /delete-node/ &{/reserved-memory/ramoops-region};
-/delete-node/ &{/soc/qmi-tmd-devices/modem/modem_bcl_mtpl_dsc};
 
 &{/} {
 	product_region: product_region {

@@ -1496,7 +1496,7 @@
 
 			lbat_lvl0 {
 				trip = <&b_bcl_lvl0>;
-				cooling-device = <&modem_bcl 0x00 0x01 &msm_gpu 0x00 0x01>;
+				cooling-device = <&modem_bcl_mtpl_dsc 0x00 0x01 &modem_bcl 0x00 0x01 &msm_gpu 0x00 0x01>;
 			};
 		};
 	};
@@ -1530,7 +1530,7 @@
 
 			lbat_lvl1 {
 				trip = <&b_bcl_lvl1>;
-				cooling-device = <&modem_bcl 0x00 0x02 &msm_gpu 0x00 0x02>;
+				cooling-device = <&modem_bcl_mtpl_dsc 0x00 0x02 &modem_bcl 0x00 0x02 &msm_gpu 0x00 0x02>;
 			};
 		};
 	};
