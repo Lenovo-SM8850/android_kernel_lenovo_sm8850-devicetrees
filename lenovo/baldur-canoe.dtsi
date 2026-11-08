@@ -11991,6 +11991,38 @@
 		qcom,codec-ext-clk-src = <0x13>;
 		compatible = "qcom,audio-ref-clk";
 	};
+
+	clock_audio_va_2: va_npl_clk {
+		#clock-cells = <0x01>;
+		qcom,codec-lpass-clk-id = <0x308>;
+		qcom,codec-lpass-ext-clk-freq = <0x124f800>;
+		qcom,codec-ext-clk-src = <0x0a>;
+		compatible = "qcom,audio-ref-clk";
+	};
+
+	clock_audio_rx_2: rx_npl_clk {
+		#clock-cells = <0x01>;
+		qcom,codec-lpass-clk-id = <0x30f>;
+		qcom,codec-lpass-ext-clk-freq = <0x1588800>;
+		qcom,codec-ext-clk-src = <0x06>;
+		compatible = "qcom,audio-ref-clk";
+	};
+
+	clock_audio_tx_2: tx_npl_clk {
+		#clock-cells = <0x01>;
+		qcom,codec-lpass-clk-id = <0x30d>;
+		qcom,codec-lpass-ext-clk-freq = <0x124f800>;
+		qcom,codec-ext-clk-src = <0x08>;
+		compatible = "qcom,audio-ref-clk";
+	};
+
+	wsa881x_analog_clk: wsa_ana_clk {
+		#clock-cells = <0x01>;
+		qcom,codec-lpass-clk-id = <0x301>;
+		qcom,codec-lpass-ext-clk-freq = <0x927c00>;
+		qcom,codec-ext-clk-src = <0x14>;
+		compatible = "qcom,audio-ref-clk";
+	};
 };
 
 &lpass_cdc {
