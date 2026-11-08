@@ -4,10 +4,6 @@
 // TB323FU base entry 17 and overlay entry 40 deltas over the QTI CanoeP v2 techpack set.
 
 /delete-node/ &{/reserved-memory/ramoops-region};
-/delete-node/ &{/soc/qcom,mdss_dsi_ctrl0@9ac0000/qcom,ctrl-supply-entries/qcom,ctrl-supply-entry@1};
-/delete-node/ &{/soc/qcom,mdss_dsi_ctrl1@9ac3000/qcom,ctrl-supply-entries/qcom,ctrl-supply-entry@1};
-/delete-node/ &{/soc/qcom,mdss_dsi_phy0@9ac1500/qcom,phy-supply-entries/qcom,phy-supply-entry@1};
-/delete-node/ &{/soc/qcom,mdss_dsi_phy1@9ac4500/qcom,phy-supply-entries/qcom,phy-supply-entry@1};
 /delete-node/ &{/soc/qmi-tmd-devices/modem/modem_bcl_mtpl_dsc};
 
 &{/} {
@@ -228,9 +224,6 @@
 	nvmem-cells = <&gpu_debug_bus_bin &debugbus_en &gpu_niden_en &gpu_speed_bin>;
 };
 
-&{/soc/qcom,mdss_dsi_ctrl0@9ac0000} {
-	/delete-property/ vdda-1p2-parent-supply;
-};
 &{/soc/qfprom@221c8000} {
 	debugbus_en: debugbus_en@783 {
 		reg = <0x783 0x01>;
@@ -243,17 +236,8 @@
 	};
 };
 
-&{/soc/qcom,mdss_dsi_ctrl1@9ac3000} {
-	/delete-property/ vdda-1p2-parent-supply;
-};
 
-&{/soc/qcom,mdss_dsi_phy0@9ac1500} {
-	/delete-property/ vdda-0p9-parent-supply;
-};
 
-&{/soc/qcom,mdss_dsi_phy1@9ac4500} {
-	/delete-property/ vdda-0p9-parent-supply;
-};
 
 &{/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a94000} {
 	status = "okay";
