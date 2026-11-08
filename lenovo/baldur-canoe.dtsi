@@ -13044,6 +13044,24 @@
 	};
 };
 
+&spf_core_platform {
+	wsa881x_analog_clk_gpio: wsa_clk {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active\0aud_sleep";
+		qcom,lpi-gpios;
+		#gpio-cells = <0x00>;
+	};
+};
+
+&soc {
+	wsa881x_analog_reset_gpio: wsa_reset_gpio {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active\0aud_sleep";
+		#gpio-cells = <0x00>;
+	};
+
+};
+
 &tlmm {
 
 	cnss_bt_sw_ctrl: cnss_wlan_sw_ctrl {
