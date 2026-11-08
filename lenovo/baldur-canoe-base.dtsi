@@ -126,8 +126,8 @@
 };
 
 &{/soc/clock-controller@3d90000} {
-	clock-names = "bi_tcxo\0gpll0_out_main\0gpll0_out_main_div";
-	clocks = <&rpmhcc 0x0 &gcc 0x23 &gcc 0x24>;
+	clock-names = "bi_tcxo\0gpll0_out_main\0gpll0_out_main_div\0gcc_gpu_gemnoc_gfx_clk";
+	clocks = <&rpmhcc 0x0 &gcc 0x23 &gcc 0x24 &gcc 0x22>;
 };
 
 &{/soc/funnel@11163000} {
