@@ -12985,6 +12985,7 @@
 };
 
 &canoe_snd {
+	qcom,slc-model = "canoe-qrd-slc-snd-card";
 	qcom,upd_ear_pa_reg_addr = <0x3430>;
 	qcom,upd_lpass_reg_addr = <0x6b00418 0x6b14020>;
 	qcom,upd_backends_used = "wsa";
