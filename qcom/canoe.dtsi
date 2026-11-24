@@ -2562,6 +2562,8 @@
 	cdsp_pas: remoteproc-cdsp@32300000 {
 		compatible = "qcom,canoe-cdsp-pas";
 		reg = <0x0 0x32300000 0x0 0x10000>;
+		#address-cells = <2>;
+		#size-cells = <2>;
 		status = "ok";
 
 		cx-supply = <&VDD_CX_LEVEL>;
@@ -2604,6 +2606,8 @@
 		qcom,smem-state-names = "stop";
 
 		remoteproc_cdsp_glink: glink-edge {
+			#address-cells = <2>;
+			#size-cells = <2>;
 			qcom,remote-pid = <5>;
 			transport = "smem";
 			mboxes = <&ipcc_mproc IPCC_MPROC_CDSP
