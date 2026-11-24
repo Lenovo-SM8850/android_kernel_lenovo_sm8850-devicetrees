@@ -1,7 +1,7 @@
 load("//build/kernel/kleaf:kernel.bzl", "kernel_dtstree")
 load("//vendor/lenovo/sm8850-modules/kleaf:repo_paths.bzl", "modules_label")
 
-exports_files(glob(["qcom/*.config"]))
+exports_files(glob(["qcom/*.config"], allow_empty = True))
 
 kernel_dtstree(
     name = "msm_dt",
@@ -25,7 +25,7 @@ kernel_dtstree(
             "**/.*/**",
             "**/*.bazel",
             "**/*.bzl",
-        ],
+        ], allow_empty = True,
     ) + [
         "//common:kernel_aarch64_sources",
         modules_label("qcom/opensource/audio-kernel:dt_binding_headers"),
