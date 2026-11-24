@@ -972,6 +972,8 @@
 	spss_pas: remoteproc-spss@1880000 {
 		compatible = "qcom,canoe-spss-pas";
 		ranges;
+		#address-cells = <2>;
+		#size-cells = <2>;
 		reg = <0x0 0x188101c 0x0 0x4>,
 		      <0x0 0x1881024 0x0 0x4>,
 		      <0x0 0x1881028 0x0 0x4>,
