@@ -1094,6 +1094,8 @@
 		interrupts = <GIC_SPI 266 IRQ_TYPE_LEVEL_HIGH>;
 		cap-based-alloc-and-pwr-collapse;
 		ranges;
+		#address-cells = <2>;
+		#size-cells = <2>;
 
 		scid_heuristics {
 			compatible = "qcom,scid-heuristics";
