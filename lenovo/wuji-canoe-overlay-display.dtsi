@@ -7480,6 +7480,7 @@
 				regulator-min-microvolt = <0x10c8e0>;
 				regulator-name = "display_panel_vdd";
 				compatible = "qti-regulator-fixed";
+				status = "disabled";
 			};
 			lenovo_23a: disp_rdump_region@0xfc800000 {
 				label = "disp_rdump_region";
