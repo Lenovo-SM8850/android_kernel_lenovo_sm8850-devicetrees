@@ -9945,6 +9945,7 @@
 		regulator-min-microvolt = <0x10c8e0>;
 		regulator-name = "display_panel_vdd";
 		compatible = "qti-regulator-fixed";
+		status = "disabled";
 	};
 
 	disp_rdump_memory: disp_rdump_region@0xfc800000 {
