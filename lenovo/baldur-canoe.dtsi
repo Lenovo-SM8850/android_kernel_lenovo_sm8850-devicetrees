@@ -2499,6 +2499,7 @@
 };
 
 &wcd_usbss {
+	status = "disabled";
 	interrupt-parent = <&spmi0_bus>;
 	interrupts = <0x00 0xb6 0x01 IRQ_TYPE_EDGE_BOTH>;
 	interrupt-names = "usb_wcd";
