@@ -47,7 +47,7 @@
 
 		interconnect-names = "usb-ddr", "usb-ipa", "ddr-usb";
 		interconnects = <&aggre1_noc MASTER_USB3 &mc_virt SLAVE_EBI1>,
-				<&aggre1_noc MASTER_USB3 &config_noc SLAVE_IPA_CFG>,
+				<&aggre1_noc MASTER_USB3 &cnoc_main SLAVE_IPA_CFG>,
 				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3>;
 
 		qcom,pm-qos-latency = <2>;
