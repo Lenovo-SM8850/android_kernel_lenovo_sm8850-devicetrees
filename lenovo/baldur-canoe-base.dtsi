@@ -210,6 +210,7 @@
 
 &{/soc/pmic-glink/battery-charger} {
 	compatible = "lenovo,dual-bank-battery-charger-v1", "qcom,battery-charger";
+	qcom,rproc_phandle = <&soccp_pas>;
 };
 
 &{/soc/qcom,dp_display@9ad2000} {
