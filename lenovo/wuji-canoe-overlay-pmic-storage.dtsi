@@ -1940,7 +1940,11 @@
 			LENOVO_CANOE_QUPV3_SE6_I2C_PROPERTIES;
 			haptic_hv_l@5A {
 				LENOVO_CANOE_QUPV3_SE6_I2C_HAPTIC_HV_L_5A_PROPERTIES;
+				lenovo,effect-gain-waveforms = <3 5>;
 				lenovo,fixed-gain-waveform = <5 3>;
+				lenovo,loop-waveforms = <4 45 5 13>;
+				lenovo,constant-waveform-offset = <1>;
+				lenovo,rtp-waveform-start = <6>;
 				LENOVO_CANOE_QUPV3_SE6_I2C_HAPTIC_HV_L_5A_PROPERTIES_2;
 				irq-gpio = <&tlmm 0x63 0x0>;
 				reset-gpio = <&tlmm 0xd8 0x0>;
@@ -1955,6 +1959,11 @@
 			};
 			haptic_hv_r@5B {
 				LENOVO_CANOE_QUPV3_SE6_I2C_HAPTIC_HV_R_5B_PROPERTIES;
+				lenovo,effect-gain-waveforms = <3 5>;
+				lenovo,fixed-gain-waveform = <5 3>;
+				lenovo,loop-waveforms = <4 45 5 13>;
+				lenovo,constant-waveform-offset = <1>;
+				lenovo,rtp-waveform-start = <6>;
 				LENOVO_CANOE_QUPV3_SE6_I2C_HAPTIC_HV_R_5B_PROPERTIES_2;
 				irq-gpio = <&tlmm 0x5f 0x0>;
 				reset-gpio = <&tlmm 0xd7 0x0>;
