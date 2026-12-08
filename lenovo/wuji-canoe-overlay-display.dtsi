@@ -7511,3 +7511,10 @@
 			connectors = <&lenovo_110 &lenovo_111 &smmu_sde_unsec &smmu_sde_sec &lenovo_112 &lenovo_113 &sde_dp &sde_cesta>;
 		};
 	};
+	fragment@184 {
+		target = <&sde_dp>;
+		__overlay__ {
+			qcom,dp-aux-switch = <&lenovo_b5>;
+			qcom,aux-sel-gpio = <&tlmm 0x42 0x0>;
+		};
+	};
