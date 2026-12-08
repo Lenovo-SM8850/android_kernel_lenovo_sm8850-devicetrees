@@ -2146,7 +2146,7 @@
 
 	haptic_hv_l@5A {
 		LENOVO_CANOE_QUPV3_SE6_I2C_HAPTIC_HV_L_5A_PROPERTIES;
-		lenovo,effect-gain-waveforms = <3 5>;
+		lenovo,effect-gain-waveforms = <1 2 3 5>;
 		lenovo,fixed-gain-waveform = <5>;
 		lenovo,loop-waveforms = <4 45 5 13>;
 		lenovo,constant-waveform-offset = <1>;
@@ -2166,7 +2166,7 @@
 
 	haptic_hv_r@5B {
 		LENOVO_CANOE_QUPV3_SE6_I2C_HAPTIC_HV_R_5B_PROPERTIES;
-		lenovo,effect-gain-waveforms = <3 5>;
+		lenovo,effect-gain-waveforms = <1 2 3 5>;
 		lenovo,fixed-gain-waveform = <5>;
 		lenovo,loop-waveforms = <4 45 5 13>;
 		lenovo,constant-waveform-offset = <1>;
